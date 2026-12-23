@@ -1,0 +1,11 @@
+/*
+ * Later layers win, and CSS Modules without a layer win over all of them.
+ * `ui` holds shared components, so a className from a page always overrides them, whatever the load order.
+ */
+@layer tokens, base, ui;
+
+@import './fonts.css' layer(tokens);
+@import './tokens.css' layer(tokens);
+@import './motion.css' layer(tokens);
+@import './base.css' layer(base);
+@import '../components/motion/viewTransitions.css' layer(base);

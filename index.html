@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff5ec" />
+    <!--page-head-->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Runs before the first paint, and before React.
+         1. Turns motion on. Without it, every section shows its final state.
+         2. An image that fails shows nothing instead of a broken-image icon. Its text alternative stays.
+         3. `data-path` is the address this file was built for (scripts/prerender.ts). A host that answers
+            unknown addresses with index.html would show the landing page there, so the page stays hidden
+            until src/main.tsx has rendered the right one. -->
+    <script>
+      (() => {
+        const page = document.documentElement
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+        const setMotion = () => { page.dataset.motion = reduced.matches ? 'off' : 'on' }
+        setMotion()
+        reduced.addEventListener('change', setMotion)
+
+        const onImage = (type, act) =>
+          document.addEventListener(type, ({ target }) => { if (target.tagName === 'IMG') act(target.style) }, true)
+        onImage('error', (style) => style.setProperty('opacity', '0', 'important'))
+        onImage('load', (style) => style.removeProperty('opacity'))
+
+        const { path } = page.dataset
+        if (path && path !== (location.pathname.replace(/\/+$/, '') || '/')) page.hidden = true
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--page-body--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,111 @@
+/*
+ * The full navigation appears at 54rem (864px): there it fits with 71px left between the links and the
+ * buttons, more than the 48px between the wordmark and the links. MobileMenu, StickyCta and SiteFooter
+ * change at the same width.
+ */
+
+/* The header has no background. A page that draws behind it pulls itself up by this height. */
+:root {
+  --site-header-height: 72px;
+}
+
+@media (width >= 54rem) {
+  :root {
+    --site-header-height: 80px;
+  }
+}
+
+.header {
+  position: relative;
+  z-index: 10;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  height: var(--site-header-height);
+}
+
+.wordmark {
+  font: var(--text-site-mobile-subheading);
+  letter-spacing: var(--tracking-subheading);
+}
+
+.nav,
+.signIn {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-left: auto;
+}
+
+/* On touch screens the targets are at least 44px high. What you see keeps its size. */
+.wordmark,
+.signIn,
+.cta {
+  position: relative;
+}
+
+@media (pointer: coarse) {
+  .wordmark::after,
+  .signIn::after,
+  .cta::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  .wordmark::after {
+    inset: -10px calc(-1 * var(--space-8));
+  }
+}
+
+/* Large text on a phone. The hero shows the same button right below, and so does the menu. */
+@media (width < 15rem) {
+  .cta {
+    display: none;
+  }
+}
+
+@media (width >= 54rem) {
+  .wordmark {
+    font: var(--text-site-desktop-subheading);
+  }
+
+  .nav {
+    display: block;
+    margin-left: var(--space-48);
+  }
+
+  .list {
+    display: flex;
+    gap: var(--space-16);
+    margin-inline: calc(-1 * var(--space-8));
+  }
+
+  .link {
+    display: block;
+    padding: var(--space-12) var(--space-8);
+    border-radius: var(--radius-8);
+    font: var(--text-label);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .signIn {
+    display: inline-flex;
+  }
+
+  .actions {
+    gap: var(--space-8);
+  }
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-text-brand);
+  }
+}

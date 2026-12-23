@@ -1,0 +1,71 @@
+.panel {
+  --panel-padding: var(--space-16);
+
+  display: grid;
+  gap: var(--space-12);
+  /* Figma counts the border inside the padding. */
+  padding: calc(var(--panel-padding) - 1px);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-16);
+  background: var(--color-bg-app);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-8);
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--space-24);
+}
+
+/* The amount stays on one line. With large text it moves below its label instead of leaving the panel. */
+.row dt {
+  flex: 1 1 5.5rem;
+}
+
+.row dd {
+  flex: none;
+  margin-left: auto;
+}
+
+.quiet {
+  color: var(--color-text-secondary);
+}
+
+/* Narrower than on the phone frame: the warning keeps its one line on a small tablet. */
+@container (width < 19rem) {
+  .panel {
+    --panel-padding: var(--space-12);
+  }
+}
+
+@container (width >= 22rem) {
+  .panel {
+    --panel-padding: var(--space-20);
+  }
+}
+
+:global(html[data-motion='on']) .panel[data-scene='waiting'] :is(.difference, .warning) {
+  opacity: 0;
+}
+
+:global(html[data-motion='on']) .panel[data-scene='shown'] :is(.difference, .warning) {
+  animation: appear var(--duration-slow) var(--ease-out) var(--counted) backwards;
+}
+
+:global(html[data-motion='on']) .panel[data-scene='shown'] .warning {
+  animation-delay: calc(var(--counted) + 150ms);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

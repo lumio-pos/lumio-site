@@ -1,0 +1,41 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+@layer ui {
+  .illustration {
+    position: relative;
+    aspect-ratio: var(--canvas);
+  }
+
+  /* Artwork that Figma cuts at the canvas. A page can show the part outside with `overflow: visible`. */
+  .clip {
+    overflow: clip;
+  }
+
+  .layer,
+  .slot {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    max-width: none;
+    height: var(--h);
+  }
+
+  .layer {
+    /* Artwork never takes a click from content between the layers. */
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .slot {
+    overflow: clip;
+    border-radius: var(--radius);
+    background: var(--color-bg-surface);
+  }
+
+  .between {
+    position: absolute;
+    inset: 0;
+  }
+}

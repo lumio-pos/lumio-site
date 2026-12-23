@@ -1,0 +1,131 @@
+.section {
+  padding-block: var(--space-64);
+  background: var(--orange-100);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.secondary {
+  color: var(--color-text-secondary);
+}
+
+/* The order rail of a kitchen: tickets hang from it. */
+.rail {
+  height: 16px;
+  margin-top: var(--space-40);
+  background: var(--neutral-900);
+}
+
+.tickets {
+  display: grid;
+  gap: var(--space-32);
+}
+
+.item {
+  position: relative;
+  display: grid;
+}
+
+/* The clip. It overlaps the rail, so it stays outside the mask of the ticket. */
+.item::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  left: calc(50% - 28px);
+  width: 56px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--orange-500);
+}
+
+/* Torn lower edge: teeth of 24 by 8. `round` keeps whole teeth at every width. */
+.ticket {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-24);
+  min-height: 300px;
+  padding: 56px var(--space-32) var(--space-40);
+  background: var(--color-bg-surface);
+  mask:
+    linear-gradient(black, black) top / 100% calc(100% - 8px) no-repeat,
+    conic-gradient(from 123.69deg at 50% 0, transparent 112.62deg, black 0) bottom left / 24px 8px round no-repeat;
+}
+
+/* Figma uses the desktop size on mobile too. */
+.quote {
+  font: var(--text-site-desktop-lead);
+}
+
+.person {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.photo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  background: var(--neutral-300);
+}
+
+.names {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (width >= 48rem) {
+  .tickets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  /* The third of three gets its own row, not half of one. */
+  .item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 64rem) {
+  .tickets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  /* Uneven lengths, as in Figma. */
+  .item:nth-child(3n + 1) .ticket {
+    min-height: 388px;
+  }
+
+  .item:nth-child(3n + 2) .ticket {
+    min-height: 340px;
+  }
+
+  .item:nth-child(3n) .ticket {
+    min-height: 364px;
+  }
+}
+
+@media (width >= 75rem) {
+  .section {
+    padding-block: 112px 128px;
+  }
+
+  .header {
+    gap: var(--space-20);
+  }
+
+  .rail {
+    margin-top: 72px;
+  }
+}

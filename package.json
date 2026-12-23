@@ -1,0 +1,45 @@
+{
+  "name": "lumio-site",
+  "description": "Marketing site of Lumio, a point-of-sale app for coffee shops, eateries and stores.",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "test:e2e": "bun --bun x playwright test",
+    "build:illustrations": "bun scripts/build-illustrations.ts",
+    "build:screens": "bun scripts/build-screens.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@tanstack/react-router": "^1.172.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@tanstack/router-plugin": "^1.170.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "svgo": "^4.1.0",
+    "typescript": "^6",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5"
+  }
+}

@@ -1,0 +1,27 @@
+/* The footer stays at the bottom of the screen on short pages. */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.main {
+  flex: 1 0 auto;
+}
+
+.skipLink {
+  position: fixed;
+  z-index: 100;
+  top: var(--space-8);
+  left: max(var(--space-8), var(--safe-side));
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-on-inverse);
+  font: var(--text-label);
+}
+
+.skipLink:not(:focus) {
+  transform: translateY(-200%);
+}

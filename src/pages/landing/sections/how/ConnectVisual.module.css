@@ -1,0 +1,69 @@
+.root {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+}
+
+.panel {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  /* 12 at the sides, because the code would wrap at 320 with the 20 of Figma. The text is centered.
+     Large text does wrap it, at the hyphen. */
+  padding: var(--space-20) var(--space-12);
+  border-radius: var(--radius-12);
+  text-align: center;
+  background: var(--color-bg-surface);
+}
+
+.secondary {
+  color: var(--color-text-secondary);
+}
+
+/* The desktop size on every screen, as in Figma. */
+.code {
+  font: var(--text-site-desktop-subheading);
+  letter-spacing: var(--tracking-subheading);
+}
+
+@media (forced-colors: active) {
+  .panel {
+    outline: 1px solid;
+  }
+}
+
+/* ---- Motion: the code is typed, then the tablet is connected ---- */
+
+:global(html[data-motion='on']) .root[data-scene='waiting'] .code {
+  clip-path: inset(0 100% 0 0);
+}
+
+:global(html[data-motion='on']) .root[data-scene='waiting'] .badge {
+  opacity: 0;
+}
+
+:global(html[data-motion='on']) .root[data-scene='shown'] .code {
+  animation: uncover var(--duration-slow) var(--ease-out) 150ms backwards;
+}
+
+:global(html[data-motion='on']) .root[data-scene='shown'] .badge {
+  animation: pop var(--duration-slow) var(--ease-spring) 650ms backwards;
+}
+
+@keyframes uncover {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}

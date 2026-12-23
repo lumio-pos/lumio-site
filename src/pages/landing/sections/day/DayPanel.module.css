@@ -1,0 +1,200 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-32);
+  overflow: clip;
+  border-radius: var(--radius-24);
+  scroll-snap-align: start;
+}
+
+/* `--ground` is the color of the ground layer in each artwork. */
+.morning {
+  --ground: var(--orange-300);
+
+  background: var(--orange-100);
+}
+
+.noon {
+  --ground: var(--orange-400);
+
+  background: var(--orange-300);
+}
+
+.afternoon {
+  --ground: var(--orange-600);
+
+  background: var(--orange-500);
+}
+
+.night {
+  --ground: var(--neutral-800);
+
+  color: var(--color-text-on-inverse);
+  background: var(--neutral-900);
+}
+
+.text {
+  /* Holds the hidden text for screen readers. Without this it would widen the page beside the carousel. */
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  padding: 0 var(--space-24) var(--space-16);
+}
+
+/* Keeps two lines in a wide panel, as in Figma. */
+.body {
+  max-width: 320px;
+}
+
+.artwork {
+  position: relative;
+  margin-top: auto;
+}
+
+/* The artwork stops growing at some width. The ground under it always reaches both sides. */
+.artwork::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 8.75%;
+  background: var(--ground);
+}
+
+.illustration {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+@media (width >= 48rem) {
+  .panel {
+    padding-top: var(--space-40);
+    border-radius: 0;
+  }
+
+  /* In line with the text of the other sections. */
+  .text {
+    padding: 0 var(--gutter);
+  }
+
+  .illustration {
+    max-width: 420px;
+  }
+}
+
+@media (width >= 75rem) {
+  .text {
+    /* 16 at 1200, so the longest title stays on one line. 32 from 1440. */
+    padding-inline: clamp(16px, 16px + (100vw - 1200px) * 0.0667, 32px);
+  }
+
+  .illustration {
+    max-width: 480px;
+  }
+}
+
+/* ---- Motion: the shop opens in the morning and closes at night ---- */
+
+.rolledShutter {
+  position: absolute;
+  top: 54.375%;
+  left: 28.8889%;
+  width: 50.5556%;
+  height: 17.1875%;
+  opacity: 0;
+}
+
+.artwork {
+  --shutter-duration: 900ms;
+  --scene-delay: 0ms;
+}
+
+/* Panels that enter together start 200ms apart, in the order of the day. */
+@media (width >= 48rem) {
+  .panel:nth-child(even) .artwork {
+    --scene-delay: 200ms;
+  }
+}
+
+@media (width >= 75rem) {
+  .panel:nth-child(4) .artwork {
+    --scene-delay: 600ms;
+  }
+}
+
+/* Morning: 50 of the 55 units of the layer, so the slats of both parts line up. */
+.morning {
+  --shutter-from: translateY(90.9091%);
+  --shutter-clip-from: inset(0);
+}
+
+/* Night starts as far open as the morning shutter ends: 60 of 115 units. The clip keeps it under the awning. */
+.night {
+  --shutter-from: translateY(-52.1739%);
+  --shutter-clip-from: inset(52.1739% 0 0);
+}
+
+:global(html[data-motion='on']) .artwork[data-scene='waiting'] .shutter {
+  transform: var(--shutter-from);
+  clip-path: var(--shutter-clip-from);
+}
+
+:global(html[data-motion='on']) .artwork[data-scene='waiting'] .rolledShutter {
+  opacity: 1;
+}
+
+:global(html[data-motion='on']) .artwork[data-scene='waiting'] .lights {
+  opacity: 0;
+}
+
+:global(html[data-motion='on']) .artwork[data-scene='shown'] .shutter {
+  animation: roll var(--shutter-duration) var(--ease-in-out) var(--scene-delay) backwards;
+}
+
+:global(html[data-motion='on']) .artwork[data-scene='shown'] .rolledShutter {
+  animation: hold var(--shutter-duration) var(--scene-delay) backwards;
+}
+
+:global(html[data-motion='on']) .artwork[data-scene='shown'] .lights {
+  animation: switch-on var(--duration-slow) var(--ease-out) calc(var(--scene-delay) + var(--shutter-duration)) backwards;
+}
+
+/* Paused and not removed, so a cloud never jumps back when the section leaves the middle of the screen. */
+:global(html[data-motion='on']) .cloud {
+  /* Once, and at most 5s: a longer movement needs a stop button (WCAG 2.2.2). */
+  animation: drift 5s var(--ease-in-out) paused;
+}
+
+:global(html[data-motion='on']) [data-ambient='on'] .cloud {
+  animation-play-state: running;
+}
+
+@keyframes roll {
+  from {
+    transform: var(--shutter-from);
+    clip-path: var(--shutter-clip-from);
+  }
+
+  to {
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes hold {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes switch-on {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  50% {
+    transform: translateX(8px);
+  }
+}

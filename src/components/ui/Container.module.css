@@ -1,0 +1,9 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+@layer ui {
+  .container {
+    width: min(100% - 2 * var(--gutter), var(--content-width));
+    margin-inline: auto;
+  }
+}

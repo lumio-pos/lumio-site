@@ -1,0 +1,139 @@
+.root {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.receipts {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  align-items: end;
+}
+
+.receipt {
+  position: relative;
+  min-height: var(--small);
+  padding-top: 14px;
+}
+
+/*
+ * The paper. The teeth are shares of its width, so every width gets whole teeth of equal size,
+ * and the corners are always tips.
+ */
+.receipt::before {
+  --valley: calc(100% - 5px);
+
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 5px 5px 0 0;
+  background: var(--color-bg-surface);
+  clip-path: polygon(
+    0 0, 100% 0, 100% 100%,
+    87.5% var(--valley), 75% 100%,
+    62.5% var(--valley), 50% 100%,
+    37.5% var(--valley), 25% 100%,
+    12.5% var(--valley), 0 100%
+  );
+}
+
+.print {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+}
+
+.quiet,
+.unit {
+  color: var(--color-text-secondary);
+}
+
+.unit {
+  display: none;
+}
+
+.count {
+  font: var(--text-title-m);
+}
+
+/* Large text: seven columns are too narrow for the numbers, so the receipts lie below each other. */
+@container (width < 11rem) {
+  .receipts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receipt {
+    min-height: 0;
+    padding: var(--space-4) var(--space-12) var(--space-12);
+  }
+
+  .print {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+
+@media (forced-colors: active) {
+  .receipt {
+    outline: 1px solid;
+  }
+}
+
+@container (width >= 30rem) {
+  .receipts {
+    gap: var(--space-12);
+  }
+
+  .receipt {
+    min-height: var(--large);
+    padding-top: var(--space-24);
+  }
+
+  .receipt::before {
+    --valley: calc(100% - 7px);
+
+    border-radius: 6px 6px 0 0;
+    clip-path: polygon(
+      0 0, 100% 0, 100% 100%,
+      91.6667% var(--valley), 83.3333% 100%,
+      75% var(--valley), 66.6667% 100%,
+      58.3333% var(--valley), 50% 100%,
+      41.6667% var(--valley), 33.3333% 100%,
+      25% var(--valley), 16.6667% 100%,
+      8.3333% var(--valley), 0 100%
+    );
+  }
+
+  .unit {
+    display: block;
+  }
+
+  .count {
+    font: var(--text-title-l);
+  }
+
+  /* Still names the list. */
+  .caption {
+    display: none;
+  }
+}
+
+:global(html[data-motion='on']) .receipts[data-scene='waiting'] .receipt {
+  clip-path: inset(0 0 100% 0);
+}
+
+:global(html[data-motion='on']) .receipts[data-scene='shown'] .receipt {
+  animation: print var(--duration-reveal) var(--ease-out) calc(var(--index) * 60ms) backwards;
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}

@@ -1,0 +1,47 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+/*
+ * The start state needs both signals: `data-motion='on'` from the script in the head (motion is
+ * allowed) and `data-scene='waiting'` from the component (measured, and below the screen).
+ * Without either, the content is simply visible.
+ */
+@layer ui {
+  @media screen {
+    :global(html[data-motion='on']) .reveal[data-scene='waiting'],
+    :global(html[data-motion='on']) .group[data-scene='waiting'] > * {
+      opacity: 0;
+    }
+
+    :global(html[data-motion='on']) .reveal[data-scene='shown'] {
+      animation: rise var(--duration-reveal) var(--ease-out) backwards;
+    }
+
+    :global(html[data-motion='on']) .group[data-scene='shown'] > * {
+      animation: fade var(--duration-reveal) var(--ease-out) calc(var(--reveal-index, 7) * 80ms) backwards;
+    }
+
+    /* From the eighth child on, children arrive together: a long queue feels slow. */
+    .group > :nth-child(1) { --reveal-index: 0; }
+    .group > :nth-child(2) { --reveal-index: 1; }
+    .group > :nth-child(3) { --reveal-index: 2; }
+    .group > :nth-child(4) { --reveal-index: 3; }
+    .group > :nth-child(5) { --reveal-index: 4; }
+    .group > :nth-child(6) { --reveal-index: 5; }
+    .group > :nth-child(7) { --reveal-index: 6; }
+  }
+}
+
+/* `translate`, not `transform`: an element keeps its own transform. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

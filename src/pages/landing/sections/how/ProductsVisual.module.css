@@ -1,0 +1,29 @@
+.list {
+  padding: var(--space-4) var(--space-16) var(--space-4) var(--space-8);
+  border-radius: var(--radius-12);
+  background: var(--color-bg-surface);
+}
+
+/* With large text the price moves below the name. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-8);
+  padding-block: var(--space-8);
+}
+
+.thumbnail {
+  flex: none;
+  width: 54px;
+}
+
+.name {
+  flex: 1 1 4.25rem;
+}
+
+.price {
+  flex: none;
+  margin-left: auto;
+  color: var(--color-text-secondary);
+}

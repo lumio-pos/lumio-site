@@ -1,0 +1,162 @@
+/*
+ * Tokens from Figma `Lumio Design System`. Names follow Figma: `bg/app` is `--color-bg-app`.
+ * Only the tokens that the site uses. When you need another one, copy its name and value from Figma, and do
+ * not add a value that Figma does not have, except under "Layout".
+ */
+:root {
+  /* ---- Primitive: color ---- */
+  --orange-50: #fff5ec;
+  --orange-100: #fee8d7;
+  --orange-200: #fed1ab;
+  --orange-300: #feb575;
+  --orange-400: #fea755;
+  --orange-500: #ff9305;
+  --orange-600: #c96800;
+  --orange-700: #a35404;
+
+  --neutral-0: #ffffff;
+  --neutral-50: #fdf9f6;
+  --neutral-100: #f7f3ef;
+  --neutral-200: #e9e5e2;
+  --neutral-300: #d7d3d0;
+  --neutral-500: #837f7d;
+  --neutral-600: #666260;
+  --neutral-700: #4a4744;
+  --neutral-800: #302d2b;
+  --neutral-900: #1d1a18;
+  --neutral-900-a50: rgb(29 26 24 / 50%);
+
+  --green-50: #e4f8e7;
+  --green-700: #057836;
+
+  --yellow-50: #f8f2dc;
+  --yellow-700: #766202;
+
+  /* ---- Primitive: size ---- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  --radius-8: 8px; /* Small elements inside controls: badges, thumbnails. */
+  --radius-12: 12px; /* Buttons and input fields. */
+  --radius-16: 16px; /* Cards and tiles. */
+  --radius-24: 24px; /* Dialogs and sheets. */
+  --radius-full: 999px; /* Chips, round badges. */
+
+  --control-40: 40px;
+  --control-48: 48px;
+  --control-56: 56px;
+
+  /* ---- Semantic: color ---- */
+  --color-bg-app: var(--neutral-50);
+  --color-bg-surface: var(--neutral-0);
+  --color-bg-subtle: var(--neutral-100);
+  --color-bg-selected: var(--orange-50); /* Pair with text-brand. */
+  --color-bg-inverse: var(--neutral-900);
+
+  --color-text-primary: var(--neutral-900);
+  --color-text-secondary: var(--neutral-600);
+  --color-text-brand: var(--orange-700);
+  --color-text-on-primary: var(--neutral-900); /* On action-primary. Always dark, never white. */
+  --color-text-on-inverse: var(--neutral-0);
+
+  --color-border-default: var(--neutral-200);
+  --color-border-control: var(--neutral-500);
+  --color-border-focus: var(--orange-600);
+
+  --color-action-primary: var(--orange-500);
+  --color-action-primary-hover: var(--orange-400);
+  --color-action-primary-pressed: var(--orange-600);
+  --color-action-neutral-hover: var(--neutral-200);
+  --color-action-neutral-pressed: var(--neutral-300);
+
+  /* Status colors always come with an icon. */
+  --color-status-success-fg: var(--green-700);
+  --color-status-success-bg: var(--green-50);
+  --color-status-warning-fg: var(--yellow-700);
+  --color-status-warning-bg: var(--yellow-50);
+
+  --color-overlay-scrim: var(--neutral-900-a50);
+
+  /* ---- Elevation ---- */
+  --elevation-overlay: 0 16px 40px rgb(29 26 24 / 20%), 0 4px 8px rgb(29 26 24 / 8%);
+
+  /*
+   * ---- Text styles ----
+   * Use them through <Text>, or with `font:` where a component owns its text.
+   * Sizes are in rem so they follow the reader's browser setting.
+   */
+  --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', 'Plus Jakarta Sans Fallback Android', system-ui, sans-serif;
+
+  --text-title-l: 600 1.375rem / 1.75rem var(--font-sans);
+  --text-title-m: 600 1.125rem / 1.5rem var(--font-sans);
+  --text-title-s: 600 0.875rem / 1.25rem var(--font-sans);
+  --text-body-l: 400 1rem / 1.5rem var(--font-sans);
+  --text-body-m: 400 0.875rem / 1.25rem var(--font-sans);
+  --text-label: 600 1rem / 1.25rem var(--font-sans);
+  --text-caption: 600 0.75rem / 1rem var(--font-sans);
+
+  /*
+   * Site/Mobile/* and Site/Desktop/* in the site file. The limits in vw count only when the reader enlarges
+   * the text on a narrow screen: the longest word ("hitungannya.", "Rp 199.000") still fits on one line.
+   */
+  --text-site-mobile-display: 800 min(2.875rem, 21.5vw) / min(3.125rem, 23.4vw) var(--font-sans);
+  --text-site-mobile-heading: 800 min(2.125rem, 14vw) / min(2.5rem, 16.5vw) var(--font-sans);
+  --text-site-mobile-subheading: 700 min(1.375rem, 12.5vw) / min(1.75rem, 16vw) var(--font-sans);
+  --text-site-mobile-figure: 800 min(3.25rem, 16.4vw) / min(3.5rem, 17.7vw) var(--font-sans);
+  --text-site-mobile-lead: 400 1.0625rem / 1.75rem var(--font-sans);
+
+  --text-site-desktop-display: 800 5rem / 5.25rem var(--font-sans);
+  --text-site-desktop-subheading: 700 1.75rem / 2.25rem var(--font-sans);
+  --text-site-desktop-figure: 800 4.5rem / 4.75rem var(--font-sans);
+  --text-site-desktop-lead: 400 1.25rem / 2rem var(--font-sans);
+
+  /* Letter spacing is the same on mobile and desktop. Styles not listed have none. */
+  --tracking-display: -0.025em;
+  --tracking-heading: -0.02em;
+  --tracking-subheading: -0.01em;
+  --tracking-figure: -0.025em;
+
+  /* The site styles, following the viewport. */
+  --text-display: var(--text-site-mobile-display);
+  --text-heading: var(--text-site-mobile-heading);
+  --text-subheading: var(--text-site-mobile-subheading);
+  --text-figure: var(--text-site-mobile-figure);
+  --text-lead: var(--text-site-mobile-lead);
+
+  /* ---- Layout: measured on the site frames, Figma has no variable for these ---- */
+  --content-width: 1216px;
+  /* The insets keep the content clear of the notch of a phone on its side. */
+  --safe-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --gutter: max(var(--space-16), var(--safe-side));
+}
+
+@media (width >= 48rem) {
+  :root {
+    /* 32px at 768, 112px at 1440, linear in between. */
+    --gutter: max(clamp(32px, 32px + (100vw - 768px) * 0.119048, 112px), var(--safe-side));
+  }
+}
+
+@media (width >= 75rem) {
+  :root {
+    --text-display: var(--text-site-desktop-display);
+    /*
+     * Fluid from 75rem to 90rem, where they reach the desktop size of Figma (52/58 and 28/36).
+     * At 75rem the columns are still too narrow for the full size, and headings would gain a line.
+     */
+    --text-heading: 800 clamp(2.75rem, 2.75rem + (100vw - 75rem) * 0.033334, 3.25rem) /
+      clamp(3.125rem, 3.125rem + (100vw - 75rem) * 0.033334, 3.625rem) var(--font-sans);
+    --text-subheading: 700 clamp(1.5rem, 1.5rem + (100vw - 75rem) * 0.016667, 1.75rem) /
+      clamp(2rem, 2rem + (100vw - 75rem) * 0.016667, 2.25rem) var(--font-sans);
+    --text-figure: var(--text-site-desktop-figure);
+    --text-lead: var(--text-site-desktop-lead);
+  }
+}

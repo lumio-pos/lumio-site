@@ -1,0 +1,57 @@
+.showcase {
+  display: grid;
+  gap: var(--space-32);
+}
+
+/*
+ * Tablet: the screens are not legible at the size they would have on one shared stage.
+ * Tablet and laptop stack on the left, the tall phone takes both rows on the right.
+ * From 40rem already, because one column of stages that wide would be several screens long.
+ */
+@media (width >= 40rem) {
+  .showcase {
+    /* Width of the left column. The table under the phone takes its height from it. */
+    --column: calc((100cqw - var(--space-24)) * 0.6);
+
+    container-type: inline-size;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-16) var(--space-24);
+  }
+}
+
+@media (width >= 75rem) {
+  .showcase {
+    container-type: normal;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-24);
+  }
+
+  /* The shared stage. The devices lie over it in the same grid cell. */
+  .showcase::before {
+    content: '';
+    grid-row: 1;
+    grid-column: 1 / -1;
+    aspect-ratio: 1216 / 744;
+    border-radius: var(--radius-24);
+    /* Table top and table front, from Figma: 676 and 692 of 744. */
+    background:
+      linear-gradient(
+        transparent 90.8602%,
+        var(--neutral-900) 90.8602% 93.0108%,
+        var(--orange-500) 93.0108%
+      ),
+      var(--orange-200);
+  }
+
+  /* Backdrop: 920x900 with a radius of 300, cut where the table starts. */
+  .showcase::after {
+    content: '';
+    grid-row: 1;
+    grid-column: 1 / -1;
+    width: 75.6579%;
+    height: 83.3333%;
+    margin: 4.6053% 0 0 12.1711%;
+    background: var(--orange-100);
+    border-radius: 32.6087% 32.6087% 0 0 / 48.3871% 48.3871% 0 0;
+  }
+}

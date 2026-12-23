@@ -1,0 +1,297 @@
+.item {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-16);
+}
+
+/* ---- One stage per device. Percentages are shares of the Figma stage: 358x256, phone 358x380. ---- */
+
+.stage {
+  --table-top: 92.1875%;
+  --table-front: 96.0938%;
+
+  position: relative;
+  aspect-ratio: 358 / 256;
+  overflow: clip;
+  background:
+    linear-gradient(
+      transparent var(--table-top),
+      var(--neutral-900) var(--table-top) var(--table-front),
+      var(--orange-500) var(--table-front)
+    ),
+    var(--orange-200);
+  border-radius: var(--radius-24);
+}
+
+/* Backdrop: 300 wide, radius 110. It ends where the table starts. */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 6.25% 8.1006% calc(100% - var(--table-top));
+  background: var(--orange-100);
+  border-radius: 36.6667% 36.6667% 0 0 / 50% 50% 0 0;
+}
+
+.device {
+  position: absolute;
+  top: 12.5%;
+  left: 5.3073%;
+  width: 89.3855%;
+}
+
+.item[data-screen='web'] .stage {
+  --table-top: 89.8438%;
+  --table-front: 93.75%;
+}
+
+.item[data-screen='web'] .device {
+  top: 6.5938%;
+  left: 2.7374%;
+  width: 94.5251%;
+}
+
+.item .front {
+  display: none;
+}
+
+/* Mobile only: the phone comes before the web, and its stage has no table and cuts the phone. */
+.item[data-screen='phone'] .stage {
+  --table-top: 100%;
+  --table-front: 100%;
+
+  aspect-ratio: 358 / 380;
+}
+
+.item[data-screen='phone'] .stage::before {
+  top: 4.2105%;
+  border-radius: 36.6667% 36.6667% 0 0 / 30.2198% 30.2198% 0 0;
+}
+
+.item[data-screen='phone'] .device {
+  top: 9.4737%;
+  left: 20.1899%;
+  width: 59.6201%;
+}
+
+.caption {
+  position: relative;
+  display: flex;
+  gap: var(--space-12);
+}
+
+.icon {
+  color: var(--color-text-brand);
+}
+
+.text {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.description {
+  color: var(--color-text-secondary);
+}
+
+.control {
+  display: none;
+}
+
+@media (width < 40rem) {
+  .item[data-screen='web'] {
+    order: 1;
+  }
+}
+
+/* From here on, stages and captions sit directly in the grid of the showcase. */
+@media (width >= 40rem) {
+  .item {
+    display: contents;
+  }
+}
+
+/* ---- Tablet: two columns that end on the same lines ---- */
+
+@media (40rem <= width < 75rem) {
+  .item[data-screen='tablet'] .caption {
+    margin-bottom: var(--space-16);
+  }
+
+  .item[data-screen='web'] .stage {
+    grid-row: 3;
+  }
+
+  .item[data-screen='web'] .caption {
+    grid-row: 4;
+  }
+
+  /* Tall enough for the whole phone, standing on the same table as the laptop next to it. */
+  .item[data-screen='phone'] .stage {
+    --table: calc(var(--column) * 26 / 358);
+    --table-top: calc(100% - var(--table));
+    --table-front: calc(100% - var(--column) * 16 / 358);
+
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    aspect-ratio: auto;
+  }
+
+  .item[data-screen='phone'] .caption {
+    grid-row: 4;
+    grid-column: 2;
+  }
+
+  .item[data-screen='phone'] .stage::before {
+    top: 12%;
+    bottom: var(--table);
+    border-radius: 110px 110px 0 0;
+  }
+
+  .item[data-screen='phone'] .device {
+    top: auto;
+    bottom: var(--table);
+    left: 10%;
+    width: 80%;
+  }
+}
+
+/* ---- Desktop: all devices on the stage of the showcase. Shares of 1216x744. ---- */
+
+@media (width >= 75rem) {
+  .item .stage,
+  .item[data-screen='phone'] .stage {
+    z-index: 1;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    pointer-events: none;
+    background: none;
+    border-radius: 0;
+  }
+
+  .item .stage::before {
+    display: none;
+  }
+
+  .item[data-screen='web'] .device {
+    top: 11.5591%;
+    left: 11.3487%;
+    width: 77.3026%;
+  }
+
+  .item[data-screen='tablet'] .stage {
+    z-index: 2;
+  }
+
+  .item[data-screen='tablet'] .device {
+    top: 43.6828%;
+    left: 3.2895%;
+    width: 45.2632%;
+  }
+
+  .item[data-screen='phone'] .stage {
+    z-index: 3;
+  }
+
+  .item[data-screen='phone'] .device {
+    top: 24.4624%;
+    left: 76.9737%;
+    width: 18.6974%;
+  }
+
+  .item .front {
+    z-index: 4;
+    display: block;
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+
+  .item .front[data-active] {
+    opacity: 1;
+  }
+
+  /* The device in front also comes a little closer. It stays on the table. */
+  .device {
+    transform-origin: 50% 100%;
+    scale: 1;
+    transition: scale var(--duration-slow) var(--ease-out);
+  }
+
+  .stage[data-active] .device {
+    scale: 1.03;
+  }
+
+  /* The laptop floats 4px above the table in Figma. In front it comes down, or the others show below it. */
+  .item[data-screen='web'] .device {
+    transition-property: scale, translate;
+  }
+
+  .item[data-screen='web'] .stage[data-active] .device {
+    translate: 0 0.68%;
+  }
+
+  /* The copy is added on first use. It starts like the laptop below it, so the two move as one. */
+  @starting-style {
+    .item .front[data-active] {
+      opacity: 0;
+    }
+
+    .item[data-screen='web'] .front[data-active] .device {
+      scale: 1;
+      translate: none;
+    }
+  }
+
+  .caption {
+    grid-row: 2;
+    gap: var(--space-16);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  /* The same press as a button. */
+  .caption:has(.control:active) {
+    transform: scale(0.98);
+  }
+
+  .title {
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .caption[data-active] .title {
+    color: var(--color-text-brand);
+  }
+
+  .control {
+    position: absolute;
+    inset: calc(-1 * var(--space-8));
+    display: block;
+    border-radius: var(--radius-12);
+  }
+}
+
+/* ---- Motion: the devices rise onto the table ---- */
+
+:global(html[data-motion='on']) .stage[data-scene='waiting'] .device {
+  opacity: 0;
+}
+
+:global(html[data-motion='on']) .stage[data-scene='shown'] .device {
+  animation: rise var(--duration-reveal) var(--ease-out) backwards;
+}
+
+@media (width >= 75rem) {
+  :global(html[data-motion='on']) .item[data-screen='tablet'] .stage .device {
+    animation-delay: 100ms;
+  }
+
+  :global(html[data-motion='on']) .item[data-screen='phone'] .stage .device {
+    animation-delay: 200ms;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

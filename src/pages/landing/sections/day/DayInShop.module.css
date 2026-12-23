@@ -1,0 +1,83 @@
+.section {
+  padding-block: var(--space-64);
+  background: var(--color-bg-surface);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.lead {
+  max-width: 560px;
+  color: var(--color-text-secondary);
+}
+
+/* The block padding leaves room for the focus ring, and the margins take it back. */
+.scroller {
+  margin-block: calc(var(--space-40) - var(--space-4)) calc(-1 * var(--space-4));
+  padding-block: var(--space-4);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+}
+
+.scroller:focus-visible {
+  outline-offset: -2px;
+}
+
+/* `max-content` keeps the end padding inside the scroll area after the last card. */
+.panels {
+  /* At 390 a card is 312 wide. On a narrower phone it shrinks, so the next card still shows. */
+  --card-width: min(312px, 100vw - 56px);
+
+  display: grid;
+  grid-auto-columns: var(--card-width);
+  grid-auto-flow: column;
+  gap: var(--space-12);
+  width: max-content;
+  padding-inline: var(--gutter);
+}
+
+@media (width >= 48rem) {
+  .section {
+    padding-block: 96px 0;
+  }
+
+  .scroller {
+    margin-block: var(--space-48) 0;
+    padding-block: 0;
+    overflow: visible;
+  }
+
+  .panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: 0;
+    width: auto;
+    padding-inline: 0;
+  }
+}
+
+@media (width >= 75rem) {
+  .section {
+    padding-top: 112px;
+  }
+
+  .header {
+    gap: var(--space-20);
+  }
+
+  .title {
+    white-space: pre-line;
+  }
+
+  .scroller {
+    margin-top: var(--space-64);
+  }
+
+  .panels {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

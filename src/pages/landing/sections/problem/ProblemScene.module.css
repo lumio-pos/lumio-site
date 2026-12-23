@@ -1,0 +1,105 @@
+/* Mobile: the artwork is a little wider than the screen, and the frame cuts its empty edges. */
+.frame {
+  position: relative;
+  width: min(100vw, 520px);
+  aspect-ratio: 390 / 300;
+  margin-inline: calc(-1 * var(--gutter));
+  overflow: clip;
+}
+
+.art {
+  position: absolute;
+  top: -3.3333%;
+  left: -2.3077%;
+  width: 104.6154%;
+}
+
+.cord {
+  display: none;
+}
+
+/* A large phone: the frame is narrower than the screen, so it stays in the middle. */
+@media (width >= 520px) {
+  .frame {
+    margin-inline: auto;
+  }
+}
+
+@media (width >= 48rem) {
+  .frame {
+    align-self: start;
+    width: auto;
+    aspect-ratio: auto;
+    margin-inline: 0;
+    overflow: visible;
+  }
+
+  .art {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+  }
+
+  /* The lamp hangs from the top of the section. The cord overlaps the artwork by 2px, so no gap shows. */
+  .cord {
+    position: absolute;
+    bottom: calc(100% - 2px);
+    left: calc(50% - 0.1765%);
+    display: block;
+    width: 0.3529%;
+    height: calc(var(--section-top) + 2px);
+    background: var(--neutral-800);
+  }
+}
+
+@media (forced-colors: active) {
+  .cord {
+    background: CanvasText;
+  }
+}
+
+/* ---- Motion ---- */
+
+:global(html[data-motion='on']) .frame[data-scene='waiting'] .light {
+  opacity: 0;
+}
+
+:global(html[data-motion='on']) .frame[data-scene='shown'] .light {
+  animation: light-on var(--duration-reveal) var(--ease-out) 100ms backwards;
+}
+
+@keyframes light-on {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Paused, not removed, when the section leaves the middle of the screen: the papers stop where they are. */
+.paper1,
+.paper2,
+.paper3 {
+  /* Once, and at most 5s: a longer movement needs a stop button (WCAG 2.2.2). */
+  animation: drift 4s var(--ease-in-out) paused;
+}
+
+.paper2 {
+  --drift-y: 6px;
+  --drift-turn: -2deg;
+
+  animation-duration: 4.5s;
+}
+
+.paper3 {
+  animation-duration: 5s;
+}
+
+:global(html[data-motion='on']) .frame[data-ambient='on'] :is(.paper1, .paper2, .paper3) {
+  animation-play-state: running;
+}
+
+@keyframes drift {
+  50% {
+    transform: translateY(var(--drift-y, -6px)) rotate(var(--drift-turn, 2deg));
+  }
+}

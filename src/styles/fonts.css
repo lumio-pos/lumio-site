@@ -1,0 +1,103 @@
+/*
+ * Plus Jakarta Sans, self-hosted. Latin only: the copy uses no character outside this range.
+ * The design uses weights 400, 600, 700 and 800, all served by one variable file.
+ */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Arial, adjusted to take the same room, so the swap does not move the layout.
+ * Measured in Chromium on the page copy at 1000px: size-adjust is the width ratio per weight,
+ * the overrides are the Plus Jakarta Sans ascent (1.038) and descent (0.222) divided by it.
+ */
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 104%;
+  ascent-override: 99.81%;
+  descent-override: 21.35%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  font-weight: 600;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 98.9%;
+  ascent-override: 104.96%;
+  descent-override: 22.45%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 100.07%;
+  ascent-override: 103.73%;
+  descent-override: 22.18%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  font-weight: 800;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 101.25%;
+  ascent-override: 102.52%;
+  descent-override: 21.93%;
+  line-gap-override: 0%;
+}
+
+/*
+ * The same for Android, which has Roboto and no Arial. A family of its own, because Roboto needs other
+ * values: its bold is narrower. Without it the page below the first screen moves when the font arrives.
+ */
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback Android';
+  font-weight: 400;
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 103.93%;
+  ascent-override: 99.87%;
+  descent-override: 21.36%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback Android';
+  font-weight: 600;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 104.64%;
+  ascent-override: 99.20%;
+  descent-override: 21.22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback Android';
+  font-weight: 700;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 105.8%;
+  ascent-override: 98.11%;
+  descent-override: 20.98%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback Android';
+  font-weight: 800;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 106.95%;
+  ascent-override: 97.05%;
+  descent-override: 20.76%;
+  line-gap-override: 0%;
+}

@@ -1,0 +1,22 @@
+<svg width="940" height="592" viewBox="0 0 940 592" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <rect width="940" height="592" fill="#F5F5F5"/>
+ <g id="Device/Laptop">
+  <path id="Lid" d="M50 24C50 10.7452 60.7452 0 74 0H866C879.255 0 890 10.7452 890 24V566H50V24Z" fill="#1D1A18"/>
+  <rect id="Camera" x="466" y="8" width="8" height="4" rx="2" fill="#4A4744"/>
+  <g id="Screen">
+   <g clip-path="url(#clip0_5_4)">
+    <rect x="66" y="18" width="808" height="536" rx="8" fill="white"/>
+   </g>
+  </g>
+  <path id="Base" d="M0 568C0 565.791 1.79086 564 4 564H936C938.209 564 940 565.791 940 568V568C940 577.941 931.941 586 922 586H18C8.05888 586 0 577.941 0 568V568Z" fill="#D7D3D0"/>
+  <path id="Notch" d="M410 564H530V564C530 568.418 526.418 572 522 572H418C413.582 572 410 568.418 410 564V564Z" fill="#E9E5E2"/>
+ </g>
+ <defs>
+  <clipPath id="clip0_5_4">
+   <rect x="66" y="18" width="808" height="536" rx="8" fill="white"/>
+  </clipPath>
+  <clipPath id="clip1_5_4">
+   <rect width="808" height="561.111" fill="white" transform="translate(66 18)"/>
+  </clipPath>
+ </defs>
+</svg>

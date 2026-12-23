@@ -1,0 +1,8 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+@layer ui {
+  .icon {
+    flex: none;
+  }
+}

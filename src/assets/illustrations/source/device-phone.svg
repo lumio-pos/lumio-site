@@ -1,0 +1,14 @@
+<svg width="232" height="504" viewBox="0 0 232 504" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <rect width="232" height="504" fill="#F5F5F5"/>
+ <g id="Device/Phone">
+  <rect id="Body" width="232" height="504" rx="30" fill="#1D1A18"/>
+  <g id="Screen">
+   <rect x="9" y="9" width="214" height="485.5" rx="22" fill="white"/>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="clip0_5_4">
+   <rect width="214" height="475.556" fill="white" transform="translate(9 9)"/>
+  </clipPath>
+ </defs>
+</svg>

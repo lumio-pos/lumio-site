@@ -1,0 +1,43 @@
+.root {
+  display: grid;
+  gap: var(--space-20);
+}
+
+.tiles {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-12);
+}
+
+.wideOnly {
+  display: none;
+}
+
+.pin {
+  /* PinDots answers a key press in `base`. Here the dots tell a story, so they take longer. */
+  --duration-base: var(--duration-slow);
+
+  justify-content: center;
+}
+
+/* Large text: a name does not fit in half the width. */
+@container (width < 11rem) {
+  .tiles {
+    grid-auto-flow: row;
+  }
+}
+
+@container (width >= 30rem) {
+  .root {
+    gap: var(--space-24);
+  }
+
+  .tiles {
+    gap: var(--space-16);
+  }
+
+  .wideOnly {
+    display: flex;
+  }
+}

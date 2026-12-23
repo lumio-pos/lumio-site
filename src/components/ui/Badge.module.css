@@ -1,0 +1,19 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+@layer ui {
+  .badge {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    max-width: 100%;
+    padding: var(--space-4) var(--space-8);
+    border-radius: var(--radius-full);
+    font: var(--text-caption);
+    letter-spacing: 0;
+    color: var(--color-status-success-fg);
+    background: var(--color-status-success-bg);
+  }
+}

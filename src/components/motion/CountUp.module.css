@@ -1,0 +1,33 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+@layer ui {
+  .root {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  /* Still read aloud and still sets the width. */
+  .reserved {
+    opacity: 0;
+  }
+
+  .running {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media print {
+    .reserved {
+      opacity: 1;
+    }
+
+    .running {
+      display: none;
+    }
+  }
+}

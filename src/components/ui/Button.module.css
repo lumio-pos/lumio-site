@@ -1,0 +1,103 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+@layer ui {
+  .button {
+    /* Every variant has a border, so all have the same size. Figma counts it inside the padding. */
+    --border-width: 1px;
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    max-width: 100%;
+    min-height: var(--button-height);
+    /* The vertical padding shows only when the reader enlarges the text. */
+    padding: var(--space-8) calc(var(--button-padding) - var(--border-width));
+    border: var(--border-width) solid var(--button-border, transparent);
+    border-radius: var(--radius-12);
+    font: var(--text-label);
+    letter-spacing: 0;
+    text-align: center;
+    color: var(--button-text);
+    background-color: var(--button-background);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  /* Touch screens keep `:hover` after a tap. */
+  @media (hover: hover) {
+    .button:hover {
+      background-color: var(--button-background-hover);
+    }
+  }
+
+  .button:active {
+    background-color: var(--button-background-pressed);
+    transform: scale(0.98);
+  }
+
+  /* ---- Size ---- */
+  .small {
+    --button-height: var(--control-40);
+    --button-padding: var(--space-16);
+  }
+
+  .large {
+    --button-height: var(--control-56);
+    --button-padding: var(--space-24);
+
+    font: var(--text-title-m);
+  }
+
+  .fullWidth {
+    display: flex;
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
+  /* ---- Variant ---- */
+  .primary {
+    --button-text: var(--color-text-on-primary);
+    --button-background: var(--color-action-primary);
+    --button-background-hover: var(--color-action-primary-hover);
+    --button-background-pressed: var(--color-action-primary-pressed);
+  }
+
+  .secondary {
+    --button-text: var(--color-text-primary);
+    --button-border: var(--color-border-control);
+    --button-background: var(--color-bg-surface);
+    --button-background-hover: var(--color-action-neutral-hover);
+    --button-background-pressed: var(--color-action-neutral-pressed);
+  }
+
+  .ghost {
+    --button-text: var(--color-text-primary);
+    --button-background: transparent;
+    --button-background-hover: var(--color-action-neutral-hover);
+    --button-background-pressed: var(--color-action-neutral-pressed);
+  }
+
+  /* Figma only has the default state. Hover and pressed get lighter, because the button is already the darkest color. */
+  .on-brand {
+    --button-text: var(--color-text-on-inverse);
+    --button-background: var(--color-bg-inverse);
+    --button-background-hover: var(--neutral-800);
+    --button-background-pressed: var(--neutral-700);
+  }
+
+  /* The orange ring is hard to see on the orange surface that this variant is for. */
+  .on-brand:focus-visible {
+    outline-color: var(--color-bg-inverse);
+  }
+
+  /* The site uses 28 here. The library component has 24. */
+  .on-brand.large {
+    --button-padding: 28px;
+  }
+}

@@ -1,0 +1,13 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+@layer ui {
+  .picture {
+    display: contents;
+  }
+
+  .image {
+    width: 100%;
+    height: auto;
+  }
+}

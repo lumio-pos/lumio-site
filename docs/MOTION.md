@@ -1,0 +1,244 @@
+# Motion
+
+Durations and easings are tokens in `src/styles/motion.css`. This page says which one goes where, and what moves in each section.
+
+## 1. Press and hover recipe
+
+For buttons, links and cards. CSS only.
+
+| Part | Hover | Press | Tokens |
+|---|---|---|---|
+| Button | Background changes to its `hover` token. It does not move. | Background changes to its `pressed` token, and the button shrinks to 98%. | `--duration-fast`, `--ease-out` |
+| Text link | Color or underline only. | Nothing extra. | `--duration-fast`, `--ease-out` |
+| Card that is a link or a button | Rises 2px. | Returns to 0. | `--duration-base`, `--ease-out` |
+| Card that only holds text | Nothing. A card that reacts looks clickable. | Nothing. | none |
+
+```css
+.button {
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+/* Touch screens keep `:hover` after a tap, so hover styles are only for a real pointer. */
+@media (hover: hover) {
+  .button:hover {
+    background-color: var(--color-action-primary-hover);
+  }
+}
+
+.button:active {
+  background-color: var(--color-action-primary-pressed);
+  transform: scale(0.98);
+}
+
+.cardLink {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .cardLink:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.cardLink:active {
+  transform: none;
+}
+```
+
+- `:active` comes after `:hover`.
+- Color is the one exception to "transform, opacity and clip-path only". It repaints a small control, not the page.
+- Do not transition `box-shadow`, `width`, `height` or `all`.
+- The focus ring appears at once. Never transition it.
+- Reduced motion needs no extra code: `motion.css` shortens every transition.
+- Do not put a hover movement on the same element as `<Reveal>`. Put it on the child.
+
+## 2. Rules
+
+Motion tells the story of the shop: it opens, it gets busy, the numbers add up, it closes.
+
+1. One signature moment per section. Everything else is still, or uses the plain reveal.
+2. An entrance plays once. Scrolling back does not replay it.
+3. One quiet movement at a time. `useAmbient` gives it to the one section in the middle of the screen, and pauses the others. It plays once and ends within five seconds. Longer or endless movement needs a stop button (WCAG 2.2.2).
+4. The last frame is the Figma frame. Every movement ends exactly there.
+5. Illustrations are never redrawn or recolored. A layer gets `transform`, `opacity` or `clip-path`, nothing else.
+6. Orange marks what matters, so motion does the same: the thing that moves is the point of the section.
+7. The hero headline, text and buttons never start hidden.
+8. A moment starts when most of it is on screen, and shows its result within about a second. At reading speed a card is gone after two.
+9. The footer has no reveal. A thin last block may never reach the trigger line.
+
+### Tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `--duration-fast` | 120ms | Press and hover |
+| `--duration-base` | 200ms | Menus, state changes, old page leaving |
+| `--duration-slow` | 400ms | Small parts: check mark, PIN dot, badge |
+| `--duration-reveal` | 600ms | Sections and artwork entering |
+| `--ease-out` | | Everything that enters |
+| `--ease-in-out` | | A part that travels from one place to another |
+| `--ease-spring` | | Small parts only, never text |
+
+A few signature moments are longer than 600ms. Their length is written in the module of that section, because no other place uses it.
+
+## 3. What each section does
+
+Layer names are those in `src/assets/illustrations/`. "Final" means the Figma frame. With reduced motion every section shows "final" from the start. "Share" is how much of the element must be on screen; the lowest 8% of the screen does not count, unless a trigger says otherwise.
+
+### Hero
+
+| | |
+|---|---|
+| Signature | The cashier taps the tablet, and the tablet answers. `tapping-arm` lifts 3° at the shoulder, lands, and presses 2px together with `tablet` and its screen. |
+| Trigger | From 54rem: page load, after 900ms. Below: when 80% of the scene is on screen, after 200ms, because on a phone the arm starts below the screen. Once. |
+| Tokens | Lift and landing `--duration-slow` each, `--ease-in-out`. Press `--duration-base` each way, `--ease-out`. |
+| Quiet part | The lamps sway: 0°, 1.6°, -1°, 0.5°, 0°. 3s, once, 150ms apart. They start and end at rest. |
+| Ambient | From 75rem: `customer-front` and `customer-back` breathe once, 0.5% in height (2px) from the feet, 4s, 1s apart. `hero-mobile` has no customers, so nothing moves there. |
+
+### Problem
+
+| | |
+|---|---|
+| Signature | The lamp goes on: `light` fades in. |
+| Trigger | Half of the picture on screen, after 100ms. Once. |
+| Tokens | `--duration-reveal`, `--ease-out`. One soft switch, no flicker. |
+| Follow-up | Each check mark pops from 60%, `--duration-slow`, `--ease-spring`, when the seam of its card enters. 120ms apart from 48rem. The card does not move. |
+| Ambient | `paper-1` to `paper-3` drift 6px and 2° and back, once, 4 to 5s, `--ease-in-out`. |
+
+### Screens
+
+| | |
+|---|---|
+| Entrance | Laptop, tablet and phone rise 24px onto the table, 100ms apart from 75rem. `--duration-reveal`, `--ease-out`. |
+| Answer | From 75rem a caption brings its device to the front, 3% larger, `--duration-slow`. A pointer or keyboard focus previews it, a click keeps it. The caption presses to 98% like a button. |
+
+### Feature cards
+
+| | |
+|---|---|
+| Signature | Seven receipts print, Monday to Sunday, with `clip-path`. 60ms apart, `--duration-reveal`, `--ease-out`. Starts at a share of 25%. |
+| Cash card | "Dihitung" counts for 600ms, then "Selisih" appears, and the warning 150ms later. From 75rem it starts 200ms late, because the receipts share its row. |
+| Cup | `layers` fills from the bottom, 900ms, `--ease-in-out`, then the ice drops, 80ms apart. Share 30%. |
+| PIN | The four filled dots appear one by one, 120ms apart. Share 60%. |
+| Ambient | None. The section is dense already. |
+
+### A day at the shop
+
+| | |
+|---|---|
+| Signature | At 07.00 `shutter` goes up. At 21.30 it comes down and `lights` go on. |
+| Trigger | Half of the artwork on screen. Panels that share a row start 200ms apart, in the order of the day; night starts 600ms after morning from 75rem. On a phone each panel starts when it is swiped in. |
+| Tokens | Shutter 900ms, `--ease-in-out`. Lights `--duration-slow`, `--ease-out`. |
+| Ambient | The clouds move 8px and back, once, 5s. |
+
+### How it works
+
+| | |
+|---|---|
+| Signature | From 48rem a line draws from step 1 to step 3 with the scroll. Its end stays at 60% of the screen height. |
+| Trigger | `animation-timeline`, behind `@supports`. Other browsers draw it once, 1.2s. |
+| End point | The code is uncovered from left to right after 150ms, then the "Kasir A terhubung" badge pops at 650ms. Share 60%. |
+| Rest | The example panels use the plain reveal. The heading does not, because step 1 stands next to it and is still. |
+
+### Proof
+
+| | |
+|---|---|
+| Signature | `magnifier-arm` moves over the receipt: from -7° at the shoulder to 0°. 1s, `--ease-in-out`. Share 60%. Once. |
+| Rows | Plain `<Reveal>` per row. The figures do not count. |
+
+### Final call to action
+
+| | |
+|---|---|
+| Signature | The receipt comes out of the printer with the scroll, the total last. The button never waits for it. |
+| From 48rem, on screens at least 720px high | The paper moves up behind the slot, with `animation-timeline`. It is complete before the section reaches the top, so a jump to `/#harga` shows all of it. Other browsers print it once, 1.6s. |
+| Below 48rem, or lower than 720px | The receipt and the printer do not fit on one screen, so an animation would end before the printer is visible. The printer is `position: sticky` at the bottom of the screen instead, and the scroll pulls the paper out of it. Nothing is animated, and it works in every browser. After a jump to `/#harga` the top of the receipt is out, and scrolling shows the rest. |
+| Low and wide, such as a phone on its side | The same, but the whole printer would fill the screen. Only its top 80px show until the page reaches its place. |
+
+### Route changes
+
+The old page fades out above the complete new page, `--duration-base`, `--ease-out`. Pixels that are the same on both pages do not change, so the header stays still. Section links on the same page scroll and do not fade. Styles: `src/components/motion/viewTransitions.css`.
+
+### Traps
+
+- A lazy image that `clip-path` hides completely counts as off screen, and the browser does not load it. Start at 99.5%, as the cup does.
+- Write a scroll-driven animation on a pseudo-element or with a named timeline as longhands, or set `animation-timeline` after the shorthand, and check the built CSS. The minifier rewrites these.
+- Watch a moment as a recording of a real scroll. Frames of a paused animation hide a wrong trigger and an image that is not loaded.
+
+## 4. Rejected
+
+| Idea | Why |
+|---|---|
+| Counting numbers on the seven receipts | A printed number does not change. Seven counters next to seven moving papers is noise. |
+| Counting "Rp 199.000", "30 hari" and "7 hari" | The section asks for trust. A price should not run through wrong values. |
+| PIN tiles that can be chosen | It looks like a sign-in and does nothing. A button must do what it promises. |
+| A ripple or glow on the tablet | It would add artwork that Figma does not have. |
+| A flickering lamp | Unpleasant, and a risk for people sensitive to flashes. |
+| Parallax and pinned sections | They take over the scroll and work badly on phones. |
+| Text split into letters or words | Slower to read, and worse for screen readers. |
+| Lamps that swing all the time | Endless movement needs a stop button, and it would run next to the breathing customers. |
+| Hover effects on feature cards | They are not links. |
+| Replaying entrances when scrolling back | The visitor is re-reading and should not wait again. |
+
+## 5. Primitives
+
+Import from `@/components/motion`. Hooks: `@/hooks/useInView`, `@/hooks/useReducedMotion`, `@/hooks/useMediaQuery`.
+
+```tsx
+<Reveal>…</Reveal>             // a div that rises 24px and fades in
+<RevealGroup>…</RevealGroup>   // a ul whose items fade in 80ms apart, up to 8 steps
+<CountUp value={1232000} format={formatRupiah} scene={scene} delay={0} duration={600} />
+
+const { ref, scene } = useScene()        // 'idle' | 'waiting' | 'shown', plays once
+const { ref, ambient } = useAmbient()    // 'on' | 'off', for the one quiet movement of a section
+const { ref, inView } = useInView({ threshold: 0.8 })   // true from the first time on
+const reduced = useReducedMotion()
+```
+
+A custom entrance in a section:
+
+```tsx
+<ol ref={ref} className={styles.receipts} data-scene={scene}>
+```
+
+```css
+:global(html[data-motion='on']) .receipts[data-scene='waiting'] .receipt {
+  clip-path: inset(0 0 100% 0);
+}
+
+:global(html[data-motion='on']) .receipts[data-scene='shown'] .receipt {
+  animation: print var(--duration-reveal) var(--ease-out) backwards;
+}
+```
+
+How the start state stays safe:
+
+- `idle` is what the first render shows, and it is the final state. That covers no JavaScript, late JavaScript, and prerendered HTML.
+- After mount the observer measures once. Only a block below the screen becomes `waiting`. A block that is already visible stays `idle`, so it neither flashes nor delays the largest paint.
+- The hidden style also needs `html[data-motion='on']`, which the script in the head of `index.html` sets when reduced motion is off.
+
+`CountUp` keeps the final text in the page for screen readers and for the width. The running number is drawn on top, aligned to the right, with tabular numerals, and is hidden from screen readers. It follows the `scene` of its parent, so several parts can start together.
+
+### Why there is no animation library
+
+CSS does all of the plan: keyframes for the lamps, `animation-timeline` for the two scroll-linked moments, `position: sticky` for the receipt on phones, `--ease-spring` for the pops, and one small `requestAnimationFrame` loop in `CountUp`. So there is no `MotionProvider` and no `motion` package.
+
+## 6. References
+
+The ideas in the third column are our own. They were prompted by the title, tags or description of these references, not by the animations, which **were not watched**. So the table does not say what a reference looks like.
+
+| Reference | What was visible | Idea |
+|---|---|---|
+| [Print Reciept, Vysak A S for Myntra](https://dribbble.com/shots/5858619-Print-Reciept) | Title, and a description: after payment the user can ask for a printed receipt, and an animation gives feedback on the printing | Printing as the sign that something is finished: final call to action |
+| "Interactive Add to Bag Receipt Unroll Animation", Waqar H. Syed, on [Interactive Receipt](https://dribbble.com/search/interactive-receipt) | Title only | Receipts that come out as paper: features |
+| "Coca - POS Landing Page Animation", Sans Brothers, on [Pos Landing Page](https://dribbble.com/search/pos-landing-page) | Title and tags (animation, cashier, chart, restaurant) | None taken. Shows that the subject is common. |
+| "KASA POS - Dashboard Interaction", Odama, on [Pos System](https://dribbble.com/tags/pos-system) | Title and tags (after effect, cashier, payment) | The tap on the tablet as the main action: hero |
+| [Bento grid cards hover animations, Constantine Smirnoff](https://dribbble.com/shots/23760633-Bento-grid-cards-hover-animations) | Title | Considered and rejected: our cards are not links |
+| [Micro animation on bento grid, Shojol Islam](https://dribbble.com/shots/23350394-Micro-animation-on-bento-grid) | Title and tags (micro-interaction, counter, Lottie) | One small movement per card, and one counter only |
+| [Bento Animation, AI Sales CRM](https://www.behance.net/gallery/257357247/Bento-Animation-AI-Sales-CRM-SaaS-Landing-Page) | Title, and a description: five features in a bento grid, animated frame by frame | Each card explains its own feature |
+| [Marketing Ops Assessment Landing Page, DARWIN.](https://dribbble.com/shots/27034161-Marketing-Ops-Actionable-Assessment-Landing-Page) | Description: reveal steps one at a time, one focus per state | The line that leads from step to step |
+| [Mobile landing page scroll animations, Jeroen Rood](https://dribbble.com/shots/5436806-Mobile-landing-page-scroll-animations) | Description: scroll animation should be more subtle on small screens | Short distances, no parallax |
+| [Coffee Break Animation, Kürşat Ünsal](https://www.behance.net/gallery/78806417/Coffee-Break-Animation) | Title, and the note that it is a looping character illustration | One calm character loop: hero |
+| [Finexa Banking Platform](https://www.behance.net/gallery/232233127/Finexa-Banking-Platform-UIUX) | Tags and a description that mentions subtle motion | Confirms the calm direction |

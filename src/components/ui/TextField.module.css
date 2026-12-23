@@ -1,0 +1,32 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+@layer ui {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0;
+    font: var(--text-body-m);
+    letter-spacing: 0;
+    color: var(--color-text-primary);
+  }
+
+  .field {
+    /* Figma counts the border inside the padding. */
+    --border-width: 1px;
+
+    width: 100%;
+    /* Taller when the reader enlarges the text. */
+    min-height: var(--control-40);
+    padding: calc(max(var(--space-4), (var(--control-40) - 1.5rem) / 2) - var(--border-width))
+      calc(var(--space-12) - var(--border-width));
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border-control);
+    border-radius: var(--radius-12);
+    font: var(--text-body-l);
+    overflow-wrap: anywhere;
+    color: var(--color-text-primary);
+    background: var(--color-bg-surface);
+  }
+}

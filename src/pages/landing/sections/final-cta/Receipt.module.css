@@ -1,0 +1,68 @@
+.receipt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-40);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+/* Figma uses the desktop size on mobile too. */
+.large {
+  font: var(--text-site-desktop-subheading);
+}
+
+.subtitle {
+  color: var(--color-text-secondary);
+}
+
+.block {
+  position: relative;
+}
+
+/* Dashed line in the middle of the gap. The tile starts and ends in a dash, and `round` fits whole tiles. */
+.block::before {
+  content: '';
+  position: absolute;
+  inset: -22px 0 auto;
+  height: 2px;
+  background: linear-gradient(
+      90deg,
+      var(--neutral-300) 2px,
+      transparent 2px calc(100% - 2px),
+      var(--neutral-300) calc(100% - 2px)
+    )
+    0 0 / 10px 2px round;
+}
+
+.lines,
+.block:has(> .lines) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+/* A long label wraps beside its value. With large text the value moves below it instead of leaving the paper. */
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  column-gap: var(--space-8);
+}
+
+.line dt {
+  flex: 1 1 6rem;
+  text-wrap: balance;
+}
+
+.total {
+  align-items: center;
+}
+
+.value {
+  margin-left: auto;
+}

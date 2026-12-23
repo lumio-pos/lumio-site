@@ -1,0 +1,101 @@
+.root {
+  display: flex;
+  gap: var(--space-20);
+  align-items: center;
+}
+
+/* Gives way before the ingredients do, so their names stay on one line. Only names that are too long wrap. */
+.cup {
+  flex: 0 9999 150.8px;
+  min-width: 72px;
+}
+
+.ingredients {
+  display: grid;
+  flex: 0 1 auto;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.ingredient {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Large text: the ingredients need the full width. */
+@container (width < 14rem) {
+  .root {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cup {
+    flex: none;
+    width: 150.8px;
+  }
+}
+
+@container (width >= 22rem) {
+  .root {
+    gap: var(--space-24);
+  }
+
+  .cup {
+    flex-basis: 176.8px;
+  }
+
+  .ingredients {
+    gap: var(--space-20);
+  }
+}
+
+.ice1 {
+  --order: 0;
+}
+
+.ice2 {
+  --order: 1;
+}
+
+.ice3 {
+  --order: 2;
+}
+
+.ice4 {
+  --order: 3;
+}
+
+/* Not 100%: a lazy image that is clipped away completely counts as off screen and does not load. */
+:global(html[data-motion='on']) .root[data-scene='waiting'] .coffee {
+  clip-path: inset(99.5% 0 0 0);
+}
+
+:global(html[data-motion='on']) .root[data-scene='waiting'] .ice {
+  opacity: 0;
+}
+
+:global(html[data-motion='on']) .root[data-scene='shown'] .coffee {
+  animation: fill 900ms var(--ease-in-out) backwards;
+}
+
+/* The glass is almost full when the ice drops in. */
+:global(html[data-motion='on']) .root[data-scene='shown'] .ice {
+  animation: drop var(--duration-slow) var(--ease-spring) calc(750ms + var(--order) * 80ms) backwards;
+}
+
+@keyframes fill {
+  from {
+    clip-path: inset(99.5% 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}

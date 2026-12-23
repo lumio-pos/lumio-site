@@ -1,0 +1,29 @@
+/* Motion tokens. The design system has none, so these belong to the site. */
+:root {
+  --duration-fast: 120ms; /* Press and hover feedback. */
+  --duration-base: 200ms; /* State changes: menus, accordions, color. */
+  --duration-slow: 400ms; /* Small parts that move. */
+  --duration-reveal: 600ms; /* Sections and artwork entering. */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* Entering, and answers to a tap. */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* Moving from one place to another. */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* A small overshoot. Small parts only, never text. */
+}
+
+/*
+ * Animations jump to their end instead of being removed: an animation with `forwards` keeps its final frame,
+ * and `animationend` / `transitionend` still fire. Scroll-driven animations fall back to the clock for the same reason.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    animation-timeline: auto !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

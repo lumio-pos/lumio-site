@@ -1,0 +1,64 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+@layer ui {
+  .display {
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .heading {
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .subheading {
+    font: var(--text-subheading);
+    letter-spacing: var(--tracking-subheading);
+  }
+
+  .figure {
+    font: var(--text-figure);
+    letter-spacing: var(--tracking-figure);
+  }
+
+  .lead {
+    font: var(--text-lead);
+    letter-spacing: 0;
+  }
+
+  .title-l {
+    font: var(--text-title-l);
+    letter-spacing: 0;
+  }
+
+  .title-m {
+    font: var(--text-title-m);
+    letter-spacing: 0;
+  }
+
+  .title-s {
+    font: var(--text-title-s);
+    letter-spacing: 0;
+  }
+
+  .body-l {
+    font: var(--text-body-l);
+    letter-spacing: 0;
+  }
+
+  .body-m {
+    font: var(--text-body-m);
+    letter-spacing: 0;
+  }
+
+  .label {
+    font: var(--text-label);
+    letter-spacing: 0;
+  }
+
+  .caption {
+    font: var(--text-caption);
+    letter-spacing: 0;
+  }
+}

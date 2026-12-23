@@ -1,0 +1,136 @@
+/*
+ * Two compositions. Below 54rem, where the header is also compact: text, artwork, facts, from top to bottom.
+ * From 54rem: the text stands in the shop, and the artwork is the background of the whole section.
+ * Below 480px of height, a phone on its side, the first one is used at every width: it starts with the text,
+ * so the first button is on screen. In px, or a large font size would count as a low screen. HeroScene and
+ * HeroFacts have the same condition.
+ */
+.hero {
+  position: relative;
+  /* The surface runs under the header, which comes first in the page and has no background. */
+  margin-top: calc(-1 * var(--site-header-height));
+  overflow: clip;
+  background: var(--orange-50);
+}
+
+.content {
+  position: relative;
+  display: grid;
+  gap: var(--space-24);
+  padding-block: calc(var(--site-header-height) + var(--space-24)) var(--space-16);
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.title {
+  white-space: pre-line;
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.note {
+  margin-top: calc(var(--space-12) - var(--space-24));
+  color: var(--color-text-secondary);
+}
+
+@media (width >= 30rem) {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+/* The display style jumps from 46 to 80 at 75rem. The headline is the hero, so here it grows in between. */
+@media (40rem <= width < 75rem) {
+  .title {
+    font-size: calc(2.875rem + (100vw - 40rem) * 0.0607);
+    line-height: 1.07;
+  }
+
+  .copy {
+    max-width: 36rem;
+  }
+}
+
+/* A phone on its side. */
+@media (width >= 40rem) and (height < 480px) {
+  .content {
+    gap: var(--space-16);
+    padding-block: calc(var(--site-header-height) + var(--space-8)) var(--space-16);
+  }
+
+  .copy {
+    gap: var(--space-8);
+    max-width: 44rem;
+  }
+
+  .title {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    white-space: normal;
+  }
+
+  .note {
+    margin-top: calc(-1 * var(--space-8));
+  }
+}
+
+@media (width >= 54rem) and (height >= 480px) {
+  .hero {
+    /* One Figma pixel of the artwork. The scene scales around the counter, never the text. */
+    --px: calc(var(--scene-width) / 1440);
+    --scene-width: min(1440px, 979px + (100vw - 864px) * 1.376);
+    /* From the tablet to the right edge of the screen, in Figma pixels. The customers do not fit here. */
+    --scene-span: 590;
+    --scene-right: calc(-190 * var(--px));
+
+    /* The counter and the floor. The scene hangs on the bottom edge, so it moves down when the text needs room. */
+    padding-bottom: calc(250 * var(--px));
+  }
+
+  .content {
+    align-content: start;
+    gap: var(--space-32);
+    /* Top of the counter in Figma. In rem, because the text above it grows with the font size of the reader. */
+    min-height: 43.125rem;
+    /* On a low laptop screen the text moves up, so the buttons stay on the first screen. */
+    padding-block: calc(var(--site-header-height) + clamp(var(--space-16), 100svh - 37rem, var(--space-48)))
+      var(--space-48);
+  }
+
+  .copy {
+    gap: var(--space-24);
+  }
+
+  /* The text ends 36px before the tablet. */
+  .copy,
+  .actions {
+    max-width: calc(100% + var(--gutter) - var(--scene-span) * var(--px) - 36px);
+  }
+
+  .note {
+    display: none;
+  }
+}
+
+/* For the same reason. The display style has a line height of 1.05. */
+@media (width >= 54rem) and (480px <= height < 640px) {
+  .title {
+    font-size: min(2.875rem + (100vw - 40rem) * 0.0607, 5rem, 12.6svh);
+    line-height: 1.05;
+  }
+}
+
+@media (width >= 75rem) and (height >= 480px) {
+  .hero {
+    --scene-width: min(1440px, 1130px + (100vw - 1200px) * 1.2917);
+    --scene-span: 780;
+    --scene-right: max(0px, (100cqi - 1440px) / 2);
+  }
+}

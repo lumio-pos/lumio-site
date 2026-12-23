@@ -1,0 +1,32 @@
+/*
+ * Route changes: the old page fades out above the new one, which is already complete. Nothing slides.
+ * Two fades at once would let the background shine through. This way every pixel that is the same on
+ * both pages, such as the header, does not change at all.
+ * `src/lib/pageTransition.ts` starts the transition with the type `page`, and only when the path changes.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html:active-view-transition-type(page)::view-transition-old(root) {
+    z-index: 1;
+    mix-blend-mode: normal;
+    animation: page-leave var(--duration-base) var(--ease-out) both;
+  }
+
+  html:active-view-transition-type(page)::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+  }
+}

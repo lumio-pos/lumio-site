@@ -1,0 +1,51 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+@layer ui {
+  .tile {
+    /* Figma counts the border inside the padding. */
+    --border-width: 1px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-12);
+    min-width: 0;
+    min-height: 176px;
+    padding: calc(var(--space-16) - var(--border-width));
+    border: var(--border-width) solid var(--color-border-default);
+    border-radius: var(--radius-16);
+    text-align: center;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-surface);
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: max(56px, 2.5rem);
+    height: max(56px, 2.5rem);
+    border-radius: var(--radius-full);
+    font: var(--text-title-m);
+    letter-spacing: 0;
+    color: var(--color-text-brand);
+    background: var(--color-bg-selected);
+  }
+
+  .name {
+    display: -webkit-box;
+    width: 100%;
+    overflow: hidden;
+    font: var(--text-title-m);
+    letter-spacing: 0;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .role {
+    font: var(--text-caption);
+    letter-spacing: 0;
+    color: var(--color-text-secondary);
+  }
+}

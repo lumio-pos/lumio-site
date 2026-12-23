@@ -1,0 +1,236 @@
+/* ---- Wide: --px, --scene-width and --scene-right come from Hero.module.css ---- */
+.wide {
+  display: none;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+/*
+ * The backdrop goes on behind the counter. Outside the canvas nothing covers that part, so it ends at the
+ * top of the counter: 690 in the wide canvas, 340 in the compact one.
+ */
+.wideBackdrop {
+  clip-path: inset(0 0 42% 0);
+}
+
+.compactBackdrop {
+  clip-path: inset(0 0 45.385% 0);
+}
+
+.wideArt {
+  position: absolute;
+  bottom: 0;
+  right: var(--scene-right);
+  width: var(--scene-width);
+  /* On wide screens the second customer and the backdrop go on past the Figma frame. */
+  overflow: visible;
+}
+
+/*
+ * Carries the counter and the floor to both edges of the screen. The pattern repeats every 72px, so half a
+ * canvas of offset keeps it aligned and hides the seam between two tiles behind the artwork.
+ * Inline, so the largest surface of the page paints together with the headline. It compresses to less than 1 kB.
+ */
+.wideCounter {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(250 * var(--px));
+  background: url('@/assets/illustrations/hero-desktop/counter.svg?inline') repeat-x
+    right calc(var(--scene-right) + 720 * var(--px)) top / var(--scene-width) auto var(--orange-200);
+}
+
+/* The scene starts below the top of the screen when it is scaled down. The lamps still hang from the ceiling. */
+.hung {
+  top: calc(var(--y) + 940 * var(--px) - 100cqb);
+}
+
+/* Stays in the margin when the left end of the canvas leaves the screen. */
+.plant {
+  left: max(var(--x), 0.317 * var(--gutter) + var(--scene-width) + var(--scene-right) - 100cqi);
+}
+
+/* The section has the same color. Without this, the edge of the wall shows as a hairline on the floor. */
+.wall {
+  display: none;
+}
+
+/*
+ * The artwork leaves out the half diamonds at its two ends. A trim of 5 Figma pixels lets the pattern
+ * behind it, which has whole ones, show there. At the edge of the screen, as in Figma, there is no trim.
+ */
+.counter {
+  clip-path: inset(
+    0 clamp(0px, var(--scene-right), 0.35%) 0 clamp(0px, 100cqi - var(--scene-width) - var(--scene-right), 0.35%)
+  );
+}
+
+.customer {
+  display: none;
+}
+
+/* ---- Compact ---- */
+.compact {
+  position: relative;
+  container-type: inline-size;
+  overflow: clip;
+}
+
+.compactArt,
+.compactCounter {
+  --scene-width: min(100cqi, 546px);
+  --scene-right: calc((100cqi - var(--scene-width)) / 2);
+}
+
+.compactArt {
+  width: var(--scene-width);
+  /* Figma cuts the canvas of 470 at 408, where the facts begin. */
+  margin: 0 auto calc(-62 / 390 * var(--scene-width));
+  overflow: visible;
+}
+
+/* The same as in the wide scene. The pattern repeats every 39px. */
+.compactCounter {
+  position: absolute;
+  inset: calc(340 / 408 * 100%) 0 0;
+  background: url('@/assets/illustrations/hero-mobile/counter.svg?inline') repeat-x
+    calc(50cqi) top / var(--scene-width) auto;
+}
+
+/* The lamps hang where the header has room: between the links and "Masuk", and beside the last button. */
+@media (54rem <= width < 75rem) {
+  .hungFirst,
+  .hungSecond {
+    /* Left edge of a lamp whose cable is at the left edge of the screen. */
+    --at-zero: calc(var(--scene-right) + var(--scene-width) * 0.970833 - 100cqi);
+  }
+
+  .hungFirst {
+    left: calc(var(--at-zero) + 50cqi + 8.8rem);
+  }
+
+  .hungSecond {
+    left: calc(var(--at-zero) + 100cqi - var(--gutter) / 2);
+  }
+}
+
+@media (width >= 54rem) and (height >= 480px) {
+  .wide {
+    display: block;
+  }
+
+  .compact {
+    display: none;
+  }
+}
+
+@media (width >= 75rem) {
+  /* Moves aside as the scene gets smaller, or its cable would run through "Masuk" in the header. */
+  .hungSecond {
+    left: calc(var(--x) - (1440px - var(--scene-width)) * 0.14);
+  }
+
+  .customer {
+    display: block;
+  }
+}
+
+/* ---- Motion: the end of every movement is the Figma frame ---- */
+:global(html[data-motion='on']) {
+  .lamp {
+    transform-origin: top;
+    animation: sway 3s var(--ease-in-out) 200ms;
+  }
+
+  .second {
+    animation-delay: 350ms;
+  }
+
+  .third {
+    animation-delay: 500ms;
+  }
+
+  .wide {
+    --tap-delay: 900ms;
+  }
+
+  .compact {
+    --tap-delay: 200ms;
+  }
+
+  /* Lift, land, and press together with the tablet. */
+  .arm {
+    transform-origin: 94% 62%;
+  }
+
+  [data-tap] .arm {
+    animation: tap calc(2 * var(--duration-slow) + 2 * var(--duration-base)) var(--tap-delay);
+  }
+
+  [data-tap] :is(.tapped, .tapped + [data-slot]) {
+    animation: press calc(2 * var(--duration-base)) var(--ease-out) calc(var(--tap-delay) + 2 * var(--duration-slow));
+  }
+
+  /* The feet stay on the floor. 0.5% of their height is 2px. */
+  .breathing {
+    transform-origin: bottom;
+    animation: breathe 4s ease-in-out paused;
+  }
+
+  /* A delay, not a negative one, so it also starts from rest. All of it ends within 5s (WCAG 2.2.2). */
+  .later {
+    animation-delay: 1s;
+  }
+
+  :global([data-ambient='on']) .breathing {
+    animation-play-state: running;
+  }
+}
+
+@keyframes sway {
+  20% {
+    transform: rotate(1.6deg);
+  }
+
+  50% {
+    transform: rotate(-1deg);
+  }
+
+  78% {
+    transform: rotate(0.5deg);
+  }
+}
+
+@keyframes tap {
+  0% {
+    transform: none;
+    animation-timing-function: var(--ease-in-out);
+  }
+
+  33.33% {
+    transform: rotate(3deg);
+    animation-timing-function: var(--ease-in-out);
+  }
+
+  66.67% {
+    transform: none;
+    animation-timing-function: var(--ease-out);
+  }
+
+  83.33% {
+    transform: translateY(2px);
+    animation-timing-function: var(--ease-out);
+  }
+}
+
+@keyframes press {
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scaleY(1.005);
+  }
+}

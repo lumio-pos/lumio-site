@@ -1,0 +1,321 @@
+/*
+ * --paper is the width of the receipt. The artwork is sized from it: --unit is one Figma pixel,
+ * so printer, owner, cup and circle keep their places next to the receipt at every width.
+ */
+.section {
+  /* Below 390 the margins shrink first, so label and price stay on one line down to 360. */
+  --paper: min(100cqi - clamp(40px, 48px - (390px - 100cqi) * 0.27, 48px), 380px);
+  --unit: calc(var(--paper) / 342);
+  --printer-overhang: calc(22 * var(--unit));
+  --printer-height: calc(130 * var(--unit));
+
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: clip;
+  view-timeline: --final-cta block;
+  background: var(--orange-500);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 60px;
+  padding-top: var(--space-64);
+}
+
+/* ---- Message ---- */
+.message {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+.button {
+  width: 100%;
+  margin-top: var(--space-24);
+}
+
+.note {
+  margin-top: var(--space-12);
+}
+
+.onlyWide {
+  display: none;
+}
+
+/* ---- Receipt, printer, owner ---- */
+.scene {
+  justify-self: center;
+  width: var(--paper);
+}
+
+/* Ends 20px behind the printer. While the receipt prints, the part below is cut here. */
+.slot {
+  overflow: clip;
+  margin-bottom: calc(-1 * var(--space-20));
+}
+
+.paper {
+  padding: var(--space-48) clamp(14px, 20px - (390px - 100cqi) * 0.2, 20px) 108px;
+  /* The torn edge is the artwork. The plain part below it grows with the text. */
+  background:
+    url('@/assets/illustrations/cta-receipt-mobile/receipt.svg') top / 100% auto no-repeat,
+    linear-gradient(var(--color-bg-surface), var(--color-bg-surface)) bottom / 100% calc(100% - 14px) no-repeat;
+}
+
+/* No height: it marks the top of the printer. Not inside the printer, which moves on phones. */
+.backdrop {
+  position: relative;
+}
+
+.printer {
+  position: relative;
+  width: calc(100% + 2 * var(--printer-overhang));
+  margin-left: calc(-1 * var(--printer-overhang));
+}
+
+.body {
+  width: 100%;
+}
+
+.rays {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: calc(var(--rays, 460) * var(--unit));
+  max-width: none;
+  translate: -50% -50%;
+}
+
+.counter {
+  height: 30px;
+  background: var(--color-bg-inverse);
+}
+
+/* As in the hero, a button does not stretch across more than a phone. */
+@media (30rem <= width < 48rem) {
+  .offer {
+    max-width: 36rem;
+  }
+
+  .button {
+    width: auto;
+  }
+}
+
+/* System colors do not reach the paper artwork, and the text on it would get a dark box per line. */
+@media (forced-colors: active) {
+  .paper.paper {
+    outline: 1px solid;
+    outline-offset: -1px;
+    background: Canvas;
+  }
+}
+
+/* ---- Tablet: headline and offer side by side, the whole scene below ---- */
+@media (width >= 48rem) {
+  .section {
+    --paper: 380px;
+    --unit: calc(var(--paper) / 380);
+    --printer-overhang: calc(60 * var(--unit));
+    --printer-height: calc(260 * var(--unit));
+    --rays: 952;
+  }
+
+  /* The offer moves below the headline when large text leaves no room beside it. */
+  .message {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-24) var(--space-48);
+  }
+
+  .heading {
+    min-width: 0;
+    white-space: pre-line;
+  }
+
+  .offer {
+    flex: 1 1 18rem;
+  }
+
+  .button {
+    width: auto;
+  }
+
+  .onlyMobile {
+    display: none;
+  }
+
+  .onlyWide {
+    display: inline;
+  }
+
+  /* From the printer to the cup the scene is 694 wide. This centers all of it, not only the receipt. */
+  .scene {
+    justify-self: start;
+    margin-left: calc(50% - 287px);
+  }
+
+  .paper {
+    padding: 46px 36px 30px;
+    background-image:
+      url('@/assets/illustrations/cta-receipt-desktop/receipt.svg'),
+      linear-gradient(var(--color-bg-surface), var(--color-bg-surface));
+  }
+
+  /* Backgrounds, so phones, which show neither, do not load them. */
+  .owner,
+  .coffee {
+    position: absolute;
+    background: center / contain no-repeat;
+  }
+
+  /* Placed from the floor, so the hand stays at the total when the receipt grows. */
+  .owner {
+    bottom: calc(-6 * var(--unit));
+    left: calc(405 * var(--unit));
+    width: calc(249 * var(--unit));
+    aspect-ratio: 249 / 400;
+    background-image: url('@/assets/illustrations/cta-receipt-desktop/owner.svg');
+  }
+
+  .coffee {
+    bottom: 0;
+    left: calc(654 * var(--unit));
+    width: calc(40 * var(--unit));
+    aspect-ratio: 40 / 74;
+    background-image: url('@/assets/illustrations/cta-receipt-desktop/coffee.svg');
+  }
+}
+
+/* ---- Side by side. Everything grows evenly from 1024 to the Figma size at 1440. ---- */
+@media (width >= 64rem) {
+  .section {
+    --paper: clamp(358px, 358px + (100cqi - 1024px) * 0.0529, 380px);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-32);
+    padding-top: 0;
+  }
+
+  /* Centered above the counter, 15px higher than the middle as in Figma. */
+  .message {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: center;
+    gap: var(--space-24);
+    padding-block: var(--space-64) 94px;
+  }
+
+  .heading {
+    font-size: clamp(2.875rem, 2.875rem + (100cqi - 64rem) * 0.0818, 5rem);
+    line-height: clamp(3.125rem, 3.125rem + (100cqi - 64rem) * 0.0818, 5.25rem);
+  }
+
+  /* The printer reaches past the receipt, into this column. */
+  .offer {
+    max-width: min(520px, 100% - var(--space-32));
+  }
+
+  .button {
+    margin-top: var(--space-32);
+  }
+
+  .note {
+    margin-top: var(--space-16);
+  }
+
+  /* The space on the right belongs to the owner. The cup stands in the gutter, 10px from the edge or more. */
+  .scene {
+    align-self: end;
+    margin: 70px max(188 * var(--unit), 264 * var(--unit) - var(--gutter)) 0 0;
+  }
+
+  .paper {
+    /* The finger covers this much of the paper. */
+    padding-inline: clamp(32px, 32px + (100cqi - 1024px) * 0.0097, 36px);
+  }
+}
+
+/* ---- Motion: the receipt comes out of the printer, the total last ---- */
+
+/*
+ * Phones and low screens: the receipt is taller than the space above the printer, so an animation would be
+ * over before the printer is on screen. Here the printer stays at the bottom of the screen until the page
+ * reaches its place, and the scroll pulls the paper out of it. Nothing is animated, so every browser can do it.
+ */
+@media screen and ((width < 48rem) or (height < 720px)) {
+  :global(html[data-motion='on']) .printer {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+/* Where the whole printer would fill the screen, only its top shows until then. */
+@media screen and (((width >= 48rem) and (height < 720px)) or (height < 480px)) {
+  :global(html[data-motion='on']) .printer {
+    bottom: calc(80px - var(--printer-height));
+  }
+}
+
+/*
+ * The owner stands 134px higher than the printer. A sticky box keeps its margin inside its parent, so this
+ * margin stops both before the owner covers the text above. The slot gives it back, and nothing else moves.
+ */
+@media screen and (width >= 48rem) and (height < 720px) {
+  :global(html[data-motion='on']) .scene {
+    --headroom: calc(84 * var(--unit));
+  }
+
+  :global(html[data-motion='on']) .slot {
+    margin-bottom: calc(-1 * var(--space-20) - var(--headroom));
+  }
+
+  :global(html[data-motion='on']) .backdrop {
+    top: var(--headroom);
+  }
+
+  :global(html[data-motion='on']) .printer {
+    margin-top: var(--headroom);
+  }
+}
+
+@media screen and (width >= 48rem) and (height >= 720px) {
+  /*
+   * Done before the section stops below the header, so a visitor who jumps here sees the full receipt.
+   * 96% keeps the end within reach on screens that are taller than the section.
+   */
+  @supports (animation-timeline: view()) {
+    :global(html[data-motion='on']) .paper {
+      animation: print linear both;
+      animation-timeline: --final-cta;
+      animation-range: entry 25% entry min(96%, 100svh - 100px);
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    :global(html[data-motion='on']) .slot[data-scene='waiting'] .paper {
+      transform: translateY(100%);
+    }
+
+    :global(html[data-motion='on']) .slot[data-scene='shown'] .paper {
+      animation: print 1.6s var(--ease-out) backwards;
+    }
+  }
+}
+
+@keyframes print {
+  from {
+    transform: translateY(100%);
+  }
+}

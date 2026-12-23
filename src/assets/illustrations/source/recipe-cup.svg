@@ -1,0 +1,36 @@
+<svg width="260" height="340" viewBox="0 0 260 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="260" height="340" fill="#F5F5F5"/>
+<g id="Illustration/Site/Recipe cup">
+<g id="backdrop">
+<path id="Vector" d="M130 312C197.379 312 252 257.379 252 190C252 122.621 197.379 68 130 68C62.6213 68 8 122.621 8 190C8 257.379 62.6213 312 130 312Z" fill="#FEE8D7"/>
+</g>
+<g id="shadow">
+<path id="Vector_2" d="M130 330C176.392 330 214 326.418 214 322C214 317.582 176.392 314 130 314C83.6081 314 46 317.582 46 322C46 326.418 83.6081 330 130 330Z" fill="#FED1AB"/>
+</g>
+<g id="straw">
+<path id="Vector_3" d="M150 70L170 14L196 8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke="#FF9305"/>
+</g>
+<g id="glass">
+<path id="Vector_4" d="M58 60H202L181 306C180 314 175 320 167 320H93C85 320 80 314 79 306L58 60Z" fill="white"/>
+</g>
+<g id="layers">
+<path id="Vector_5" d="M69.3999 96H190.6L182.4 200H77.5999L69.3999 96Z" fill="#7A3D02"/>
+<path id="Vector_6" d="M75.6997 176C102.9 167 119.1 185 130 176C146.3 167 162.6 184 184.3 176L176.3 276H83.6997L75.6997 176Z" fill="#FED1AB"/>
+<path id="Vector_7" d="M82.6001 262H177.4L173.5 300C172.9 309 168.5 312 161.5 312H98.5001C91.5001 312 87.1001 309 86.5001 300L82.6001 262Z" fill="#C96800"/>
+</g>
+<g id="ice">
+<path id="Vector_8" d="M95.6998 105.6L111.4 102.8C114.7 102.2 117.8 104.4 118.4 107.7L121.2 123.4C121.8 126.7 119.6 129.8 116.3 130.4L100.6 133.2C97.2998 133.8 94.1998 131.6 93.5998 128.3L90.7998 112.6C90.1998 109.3 92.3998 106.2 95.6998 105.6Z" fill="#A35404"/>
+<path id="Vector_9" d="M98.0996 113.3L105 112.1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FEA755"/>
+<path id="Vector_10" d="M138 95L153.9 97.2C157.2 97.7 159.4 100.7 159 104L156.8 119.9C156.3 123.2 153.3 125.4 150 125L134.1 122.8C130.8 122.3 128.6 119.3 129 116L131.2 100.1C131.7 96.8 134.7 94.6 138 95Z" fill="#A35404"/>
+<path id="Vector_11" d="M137.9 103.1L144.8 104.1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FEA755"/>
+<path id="Vector_12" d="M160.6 122.9L176.5 121.2C179.8 120.9 182.7 123.3 183.1 126.6L184.8 142.5C185.1 145.8 182.7 148.7 179.4 149.1L163.5 150.8C160.2 151.1 157.3 148.7 156.9 145.4L155.2 129.5C154.9 126.2 157.3 123.3 160.6 122.9Z" fill="#A35404"/>
+<path id="Vector_13" d="M162.4 130.8L169.4 130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FEA755"/>
+<path id="Vector_14" d="M113.6 140.5L129.1 144.4C132.4 145.2 134.3 148.4 133.5 151.6L129.6 167.1C128.8 170.4 125.6 172.3 122.4 171.5L106.9 167.6C103.6 166.8 101.7 163.6 102.5 160.4L106.4 144.9C107.2 141.6 110.4 139.7 113.6 140.5Z" fill="#A35404"/>
+<path id="Vector_15" d="M112.7 148.5L119.5 150.2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FEA755"/>
+</g>
+<g id="rim">
+<path id="Vector_16" d="M201.5 54H58.5C54.9101 54 52 56.9101 52 60.5C52 64.0899 54.9101 67 58.5 67H201.5C205.09 67 208 64.0899 208 60.5C208 56.9101 205.09 54 201.5 54Z" fill="#D7D3D0"/>
+<path id="Vector_17" d="M76 92L88 230" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+</svg>

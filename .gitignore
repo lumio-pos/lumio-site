@@ -1,0 +1,13 @@
+node_modules
+dist
+test-results
+playwright-report
+.tanstack
+
+# Settings and secrets of one machine
+.env
+.env.*
+!.env.example
+*.local
+.claude/settings.local.json
+.DS_Store

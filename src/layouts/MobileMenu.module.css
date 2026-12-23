@@ -1,0 +1,181 @@
+/* Figma has only the closed state. The open menu uses design system parts. */
+.root {
+  display: contents;
+}
+
+.toggle {
+  flex: none;
+  width: var(--control-48);
+  height: var(--control-48);
+  border-radius: var(--radius-12);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+/* The same feedback as a ghost button. Touch screens keep `:hover` after a tap. */
+@media (hover: hover) {
+  .toggle:hover {
+    background-color: var(--color-action-neutral-hover);
+  }
+}
+
+.toggle:active {
+  background-color: var(--color-action-neutral-pressed);
+}
+
+/* Inside, because the panel ends right next to this button. */
+.menu .toggle:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Drawn as in Figma: 22 by 2.5, 7 apart, in a 48px button. */
+.bars {
+  display: block;
+  width: 22px;
+  height: 16.5px;
+  margin: 16px 13px 15.5px;
+  overflow: visible;
+  fill: currentcolor;
+}
+
+.bars rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/*
+ * The dialog covers the screen and is its own scrim. A `::backdrop` cannot fade out in every browser:
+ * without the `overlay` property it is gone the moment the dialog closes.
+ */
+.menu {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: var(--space-8) calc(var(--gutter) - var(--space-8)) max(var(--space-8), env(safe-area-inset-bottom))
+    max(var(--space-8), var(--safe-side));
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-overlay-scrim);
+  color: var(--color-text-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    display var(--duration-base) allow-discrete,
+    overlay var(--duration-base) allow-discrete;
+}
+
+.menu::backdrop {
+  background: none;
+}
+
+.menu[open] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The cross lands exactly on the menu button in the header behind it. */
+.panel {
+  max-width: 400px;
+  margin-left: auto;
+  padding: var(--space-4) var(--space-8) var(--space-16);
+  border-radius: var(--radius-24);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-overlay);
+  transform: translateY(calc(-1 * var(--space-16)));
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.menu[open] .panel {
+  transform: none;
+}
+
+.menu[open] .bars rect:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu[open] .bars rect:nth-child(2) {
+  transform: scaleX(0);
+}
+
+.menu[open] .bars rect:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@starting-style {
+  .menu[open] {
+    opacity: 0;
+  }
+
+  .menu[open] .panel {
+    transform: translateY(calc(-1 * var(--space-16)));
+  }
+
+  .menu[open] .bars rect:nth-child(n) {
+    transform: none;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wordmark {
+  padding: var(--space-8);
+  border-radius: var(--radius-8);
+  font: var(--text-site-mobile-subheading);
+  letter-spacing: var(--tracking-subheading);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-56);
+  padding-inline: var(--space-8);
+  border-radius: var(--radius-12);
+  font: var(--text-title-m);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    background: var(--color-bg-subtle);
+  }
+}
+
+.link:active {
+  background: var(--color-action-neutral-hover);
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-12);
+  margin: var(--space-8) var(--space-8) 0;
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* On the root element while the menu is open. */
+.locked {
+  padding-right: var(--scrollbar-width);
+  overflow: hidden;
+}
+
+@media (forced-colors: active) {
+  .panel {
+    outline: 1px solid;
+  }
+}
+
+@media (width >= 54rem) {
+  .toggle {
+    display: none;
+  }
+}

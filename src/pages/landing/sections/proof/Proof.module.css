@@ -1,0 +1,150 @@
+.section {
+  padding-block: var(--space-64);
+  background: var(--color-bg-surface);
+}
+
+/* No space below: the artwork stands on the first line of the ledger. */
+.header {
+  display: grid;
+  gap: var(--space-32);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.lead {
+  color: var(--color-text-secondary);
+}
+
+.art {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+/* ---- Ledger ---- */
+.row {
+  border-top: 1px solid var(--color-border-default);
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  padding-block: var(--space-24);
+}
+
+.check {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--orange-50);
+}
+
+.checkLabel {
+  color: var(--color-text-brand);
+}
+
+@media (width < 48rem) {
+  .lead {
+    max-width: 36rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .check {
+    outline: 1px solid;
+  }
+}
+
+/* ---- Tablet: figure and claim on the left, the check beside them ---- */
+@media (width >= 48rem) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 43%);
+    align-items: end;
+  }
+
+  .intro {
+    padding-bottom: var(--space-40);
+  }
+
+  .heading {
+    white-space: pre-line;
+  }
+
+  .art {
+    margin-inline: auto 0;
+  }
+
+  .cells {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 43%);
+    column-gap: var(--space-32);
+    padding-block: var(--space-32);
+  }
+
+  .check {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    padding-inline: var(--space-20);
+  }
+}
+
+/* ---- Desktop: three columns, shared by all rows ---- */
+@media (width >= 75rem) {
+  .section {
+    padding-block: 96px 128px;
+  }
+
+  .intro {
+    gap: var(--space-20);
+    max-width: 560px;
+    padding-bottom: var(--space-64);
+  }
+
+  .ledger {
+    display: grid;
+    /* The first column never gets narrower than its longest figure. */
+    grid-template-columns: minmax(max-content, 432fr) minmax(0, 376fr) minmax(0, 344fr);
+    column-gap: var(--space-32);
+  }
+
+  .row,
+  .cells {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .cells {
+    align-items: center;
+  }
+
+  .check {
+    grid-area: auto;
+  }
+}
+
+/* ---- Motion: the magnifier passes over the receipt ---- */
+@media screen {
+  .arm {
+    /* The shoulder. */
+    transform-origin: 4% 52%;
+  }
+
+  :global(html[data-motion='on']) .art[data-scene='waiting'] .arm {
+    transform: rotate(-7deg);
+  }
+
+  :global(html[data-motion='on']) .art[data-scene='shown'] .arm {
+    animation: check 1s var(--ease-in-out) backwards;
+  }
+}
+
+@keyframes check {
+  from {
+    transform: rotate(-7deg);
+  }
+}
