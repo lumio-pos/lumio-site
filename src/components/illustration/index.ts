@@ -1,3 +1,3 @@
 export { DeviceLaptop, DevicePhone, DeviceTablet } from './Device'
-export { Illustration, type IllustrationName } from './Illustration'
-export { Screenshot } from './Screenshot'
+export { Illustration, LayerBox, type IllustrationName } from './Illustration'
+export { Screenshot, type ScreenshotName } from './Screenshot'

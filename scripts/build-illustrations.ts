@@ -5,6 +5,8 @@
  *   bun run build:illustrations
  *
  * To update artwork: export the component from Figma as SVG, replace the file in source/, run this.
+ * The export leaves out what lies wholly outside the canvas. The page shows some of that on a wide screen, so
+ * hero-desktop.svg also has 11 paths of the second customer (`Edge_1` to `Edge_11`), added from their outlines in Figma.
  * Paths are only moved between files and minified, never redrawn.
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -72,8 +74,9 @@ const sources: Record<string, Source> = {
       customers: [
         { id: 'customer-front-shadow', from: 0, to: 1 },
         { id: 'customer-back-shadow', from: 1, to: 2 },
-        { id: 'customer-back', from: 2, to: 33 },
-        { id: 'customer-front', from: 33 },
+        { id: 'customer-back', from: 2, to: 36 },
+        // Begins with the arm that holds the bag, which Figma draws behind the rest of him.
+        { id: 'customer-front', from: 36, to: 75 },
       ],
     },
     slots: { screen: 'Tablet screen' },
@@ -334,6 +337,10 @@ for (const [name, source] of Object.entries(sources)) {
       if (merge) layers.push({ id: merge[0], pick: (root) => merge[1].flatMap((groupId) => byId(root, groupId)) })
       else if (merged.includes(id)) continue
       else if (source.split?.[id]) {
+        const count = elements(group).length
+        const end = source.split[id].at(-1)?.to
+        // Another number of paths means that the artwork changed, and that the parts would get wrong paths.
+        if (end !== undefined && end !== count) throw new Error(`${name}: "${id}" has ${count} paths, and its parts end at ${end}`)
         for (const part of source.split[id]) {
           layers.push({ id: part.id, pick: (root) => byId(root, id).flatMap((element) => elements(element).slice(part.from, part.to)) })
         }

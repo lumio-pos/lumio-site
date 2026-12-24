@@ -1,0 +1,54 @@
+/* On top of the full order, until story.ts moves the parts. */
+.sale {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+[data-animated] .sale {
+  visibility: visible;
+}
+
+.part {
+  position: absolute;
+  inset: 0;
+}
+
+/* The tint of a new line. Grows from its top, so it fits lines of another height. */
+.line {
+  position: absolute;
+  background: var(--orange-200);
+  mix-blend-mode: multiply;
+  transform-origin: top;
+}
+
+/* Runs down over the code and back, as high as the code. */
+.scan {
+  position: absolute;
+}
+
+.scan::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--orange-500);
+}
+
+.touch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11%;
+  aspect-ratio: 1;
+  margin: -5.5% 0 0 -5.5%;
+  border: 2px solid var(--color-bg-surface);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-text-primary) 45%, transparent);
+}
+
+[data-part='paid'] {
+  /* The middle of the illustration. */
+  --mark: 53.125% 34.5%;
+}

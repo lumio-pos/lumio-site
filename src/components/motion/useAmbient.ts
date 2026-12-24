@@ -1,5 +1,5 @@
 import { useCallback, useState, type RefCallback } from 'react'
-import { observe } from '@/hooks/useInView'
+import { observe } from '@/lib/observe'
 
 /** Shrinks the observed area to the middle line of the screen. */
 const MIDDLE_LINE = { rootMargin: '-50% 0px -50% 0px' }

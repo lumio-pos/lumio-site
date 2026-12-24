@@ -1,5 +1,17 @@
+/* Once, because the styles are in every page. */
+.wide,
+.compact {
+  --counter: url('@/assets/illustrations/hero-desktop/counter.svg?inline');
+
+  /* The order of the customers stays inside. */
+  isolation: isolate;
+}
+
 /* ---- Wide: --px, --scene-width and --scene-right come from Hero.module.css ---- */
 .wide {
+  --unit: var(--px);
+  --edge: 1440;
+
   display: none;
   position: absolute;
   inset: 0;
@@ -36,7 +48,7 @@
   position: absolute;
   inset: auto 0 0;
   height: calc(250 * var(--px));
-  background: url('@/assets/illustrations/hero-desktop/counter.svg?inline') repeat-x
+  background: var(--counter) repeat-x
     right calc(var(--scene-right) + 720 * var(--px)) top / var(--scene-width) auto var(--orange-200);
 }
 
@@ -69,6 +81,71 @@
   display: none;
 }
 
+/* ---- The story of a sale, see story.ts. The still layers go once the animated people are there. ---- */
+.arm {
+  /* The shoulder. */
+  transform-origin: 94% 62%;
+}
+
+/*
+ * The two customers. `--left` and `--top` are their place in the wide artwork, `--unit` is one of its pixels, and
+ * `--edge` is the pixel at the right side of the scene. They leave from there to the right side of the screen.
+ */
+.visitor,
+.nextVisitor {
+  /* 24 more, because a hand can be outside the box. */
+  --way-out: calc(var(--scene-right) + (var(--edge) - var(--left) + 24) * var(--unit));
+  /* Where they come from the first time. */
+  --entrance: var(--way-out);
+}
+
+.visitor {
+  --left: 1198;
+  --top: 488;
+}
+
+.nextVisitor {
+  --left: 1359;
+  --top: 500;
+}
+
+/* The player draws as soon as it has loaded, but the story may still wait for a picture, or never start. */
+.character {
+  visibility: hidden;
+}
+
+[data-animated] .character {
+  visibility: visible;
+}
+
+.character svg {
+  /* The coffee and the steam go past the box of the still layer. */
+  overflow: visible;
+  /* The player sets one that can move the drawing by half a pixel. */
+  transform: none !important;
+}
+
+[data-animated] :is([data-layer='cashier'], [data-layer='customer-front'], [data-layer='customer-back']) {
+  visibility: hidden;
+}
+
+/*
+ * The light under a lamp, in the shape of the one in the problem scene. Not in Figma: it is there only
+ * while the scene moves. The box is the lamp, so the light hangs and sways with it.
+ */
+.light::before {
+  content: '';
+  position: absolute;
+  top: 97%;
+  left: 50%;
+  width: 300%;
+  aspect-ratio: 292 / 230;
+  background: linear-gradient(var(--orange-300), transparent 92%);
+  clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  translate: -50%;
+}
+
 /* ---- Compact ---- */
 .compact {
   position: relative;
@@ -77,24 +154,62 @@
 }
 
 .compactArt,
-.compactCounter {
+.compactCounter,
+.compact :is(.visitor, .nextVisitor),
+.compact::after {
   --scene-width: min(100cqi, 546px);
   --scene-right: calc((100cqi - var(--scene-width)) / 2);
 }
 
 .compactArt {
   width: var(--scene-width);
-  /* Figma cuts the canvas of 470 at 408, where the facts begin. */
-  margin: 0 auto calc(-62 / 390 * var(--scene-width));
+  /* Figma cuts the canvas of 470 at 364, right above the ornament. */
+  margin: 0 auto calc(-106 / 390 * var(--scene-width));
   overflow: visible;
+}
+
+/* Beside the cashier as in the wide artwork, at 64%. A phone shows only an arm. */
+.compact :is(.visitor, .nextVisitor) {
+  --unit: calc(0.64 / 390 * var(--scene-width));
+  --edge: 1268;
+
+  position: absolute;
+  top: calc((var(--top) - 160) * var(--unit));
+  /* The scene is 609 of these pixels wide. */
+  left: calc(var(--scene-right) + (var(--left) - var(--edge) + 609) * var(--unit));
+  pointer-events: none;
+}
+
+.compact .visitor {
+  width: calc(215 * var(--unit));
+  height: calc(430 * var(--unit));
+}
+
+.compact .nextVisitor {
+  width: calc(137 * var(--unit));
+  height: calc(408 * var(--unit));
 }
 
 /* The same as in the wide scene. The pattern repeats every 39px. */
 .compactCounter {
   position: absolute;
-  inset: calc(340 / 408 * 100%) 0 0;
+  inset: calc(340 / 453 * 100%) 0 0;
   background: url('@/assets/illustrations/hero-mobile/counter.svg?inline') repeat-x
     calc(50cqi) top / var(--scene-width) auto;
+}
+
+/*
+ * The front of the counter with its ornament and foot, from one edge of the screen to the other. The compact
+ * artwork has one row and no foot. The wide one has the same pattern with two rows and a foot, on tiles of 72px
+ * instead of 39px, so its canvas of 1440 is 780 here: twice the scene. Its ornament starts 28px below the top.
+ */
+.compact::after {
+  content: '';
+  position: relative;
+  display: block;
+  height: calc(89 / 390 * var(--scene-width));
+  background: var(--counter) repeat-x
+    center calc(-28 * 39 / 72 / 390 * var(--scene-width)) / calc(2 * var(--scene-width)) auto;
 }
 
 /* The lamps hang where the header has room: between the links and "Masuk", and beside the last button. */
@@ -146,57 +261,39 @@
   .customer {
     display: block;
   }
+
+  /* The artwork already has them. */
+  .wide :is(.visitor, .nextVisitor) {
+    --entrance: 0px;
+  }
 }
 
 /* ---- Motion: the end of every movement is the Figma frame ---- */
 :global(html[data-motion='on']) {
-  .lamp {
+  .lamp,
+  .light {
+    --sway-delay: 200ms;
+
     transform-origin: top;
-    animation: sway 3s var(--ease-in-out) 200ms;
   }
 
   .second {
-    animation-delay: 350ms;
+    --sway-delay: 350ms;
   }
 
   .third {
-    animation-delay: 500ms;
+    --sway-delay: 500ms;
   }
 
-  .wide {
-    --tap-delay: 900ms;
+  [data-on-screen] :is(.lamp, .light) {
+    animation: sway 3s var(--ease-in-out) var(--sway-delay);
   }
 
-  .compact {
-    --tap-delay: 200ms;
-  }
-
-  /* Lift, land, and press together with the tablet. */
-  .arm {
-    transform-origin: 94% 62%;
-  }
-
-  [data-tap] .arm {
-    animation: tap calc(2 * var(--duration-slow) + 2 * var(--duration-base)) var(--tap-delay);
-  }
-
-  [data-tap] :is(.tapped, .tapped + [data-slot]) {
-    animation: press calc(2 * var(--duration-base)) var(--ease-out) calc(var(--tap-delay) + 2 * var(--duration-slow));
-  }
-
-  /* The feet stay on the floor. 0.5% of their height is 2px. */
-  .breathing {
-    transform-origin: bottom;
-    animation: breathe 4s ease-in-out paused;
-  }
-
-  /* A delay, not a negative one, so it also starts from rest. All of it ends within 5s (WCAG 2.2.2). */
-  .later {
-    animation-delay: 1s;
-  }
-
-  :global([data-ambient='on']) .breathing {
-    animation-play-state: running;
+  /* On with a flicker, and now and then a short one. Never darker than half, and never more than two in a second. */
+  [data-on-screen] .light::before {
+    animation:
+      light-on 1.4s linear var(--sway-delay) both,
+      flicker 9s linear calc(12 * var(--sway-delay)) infinite;
   }
 }
 
@@ -214,36 +311,56 @@
   }
 }
 
-@keyframes tap {
+@keyframes light-on {
   0% {
-    transform: none;
-    animation-timing-function: var(--ease-in-out);
+    opacity: 0;
   }
 
-  33.33% {
-    transform: rotate(3deg);
-    animation-timing-function: var(--ease-in-out);
+  12%,
+  30% {
+    opacity: 0.4;
   }
 
-  66.67% {
-    transform: none;
-    animation-timing-function: var(--ease-out);
+  40% {
+    opacity: 0.15;
   }
 
-  83.33% {
-    transform: translateY(2px);
-    animation-timing-function: var(--ease-out);
+  62% {
+    opacity: 0.5;
+  }
+
+  74% {
+    opacity: 0.32;
+  }
+
+  100% {
+    opacity: 0.5;
   }
 }
 
-@keyframes press {
-  50% {
-    transform: translateY(2px);
+@keyframes flicker {
+  0%,
+  46%,
+  56%,
+  100% {
+    opacity: 0.5;
   }
-}
 
-@keyframes breathe {
-  50% {
-    transform: scaleY(1.005);
+  /* Breathes a little in between. */
+  24%,
+  80% {
+    opacity: 0.42;
+  }
+
+  48.5% {
+    opacity: 0.28;
+  }
+
+  50.5% {
+    opacity: 0.46;
+  }
+
+  52.5% {
+    opacity: 0.26;
   }
 }

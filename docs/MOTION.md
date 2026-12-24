@@ -60,9 +60,9 @@ Motion tells the story of the shop: it opens, it gets busy, the numbers add up, 
 
 1. One signature moment per section. Everything else is still, or uses the plain reveal.
 2. An entrance plays once. Scrolling back does not replay it.
-3. One quiet movement at a time. `useAmbient` gives it to the one section in the middle of the screen, and pauses the others. It plays once and ends within five seconds. Longer or endless movement needs a stop button (WCAG 2.2.2).
-4. The last frame is the Figma frame. Every movement ends exactly there.
-5. Illustrations are never redrawn or recolored. A layer gets `transform`, `opacity` or `clip-path`, nothing else.
+3. One quiet movement at a time. `useAmbient` gives it to the one section in the middle of the screen, and pauses the others. It plays once and ends within five seconds. Longer or endless movement needs a stop button (WCAG 2.2.2). The hero moves for as long as any of it is on screen, also next to that section, and has no such button.
+4. The last frame is the Figma frame. Every movement ends exactly there, and one that repeats passes it in every round.
+5. Illustrations are never redrawn or recolored. A layer gets `transform`, `opacity` or `clip-path`, nothing else, except the order of the two customers in the hero.
 6. Orange marks what matters, so motion does the same: the thing that moves is the point of the section.
 7. The hero headline, text and buttons never start hidden.
 8. A moment starts when most of it is on screen, and shows its result within about a second. At reading speed a card is gone after two.
@@ -88,13 +88,23 @@ Layer names are those in `src/assets/illustrations/`. "Final" means the Figma fr
 
 ### Hero
 
+The only section that keeps moving. It has no stop button, by choice, so it does not meet WCAG 2.2.2. A visitor who asks the system for less motion gets the still artwork.
+
 | | |
 |---|---|
-| Signature | The cashier taps the tablet, and the tablet answers. `tapping-arm` lifts 3° at the shoulder, lands, and presses 2px together with `tablet` and its screen. |
-| Trigger | From 54rem: page load, after 900ms. Below: when the counter comes on screen, after 200ms, because on a phone the arm starts below the screen. Once. |
-| Tokens | Lift and landing `--duration-slow` each, `--ease-in-out`. Press `--duration-base` each way, `--ease-out`. |
-| Quiet part | The lamps sway: 0°, 1.6°, -1°, 0.5°, 0°. 3s, once, 150ms apart. They start and end at rest. |
-| Ambient | From 75rem: `customer-front` and `customer-back` breathe once, 0.5% in height (2px) from the feet, 4s, 1s apart. `hero-mobile` has no customers, so nothing moves there. |
+| Story | Two sales of 18s, one for each customer, on repeat. It starts with the Figma artwork. |
+| 0s to 4s | The cashier taps "Bayar". The screen shows the QR code, the customer holds up a phone, and the payment succeeds. |
+| 4s to 8s | The customer takes the coffee, turns and walks out to the right. The cashier waves, and starts a new order. |
+| 8s to 15s | The customer who waited steps to the counter and orders. The cashier taps five times. With each tap a circle marks the place, the product turns orange, and the order gets a line and a new total. The first customer comes back from the right and gets in line. |
+| 15s to 18s | The cashier lifts the next coffee. |
+| 18s to 36s | The same again, with the other customer. The last frame is the artwork, so nothing jumps. |
+| Built with | `story.ts` holds all times. The three people are Lottie animations, `hero-cashier.json` (18s), `hero-customer.json` and `hero-next-customer.json` (36s) in `src/assets/animations/`, made from the Figma artwork in Lottie Creator. Both customers do the same, 18s apart. The screen, the tapping arm and the ways of the customers use the Web Animations API, and one of these animations is the clock of the people. |
+| Start | When any of the scene is on screen, the page has loaded and the browser is idle. Only then the player, the animations and the pictures of the sale download. Until then, and when one of them fails, the still artwork is there. |
+| Stop | When nothing of the scene is on screen. It goes back to the artwork, so the next time the story and the lamps start from the beginning. |
+| Small screens | The artwork has no customers there. Each one walks in at the first turn, and again after a stop. A phone shows only an arm of whoever is at the counter. |
+| Lamps | They sway once: 0°, 1.6°, -1°, 0.5°, 0°. 3s, 150ms apart. Their light goes on with a flicker, then breathes, with one short double dip every 9s. Not in Figma, so it exists only with motion on. |
+
+A flicker can be harmful. Keep it to two dips in a second (WCAG 2.3.1 allows three flashes), on a small part of the screen, and never darker than half of the light.
 
 ### Problem
 
@@ -157,6 +167,10 @@ Layer names are those in `src/assets/illustrations/`. "Final" means the Figma fr
 | Below 48rem, or lower than 720px | The receipt and the printer do not fit on one screen, so an animation would end before the printer is visible. The printer is `position: sticky` at the bottom of the screen instead, and the scroll pulls the paper out of it. Nothing is animated, and it works in every browser. After a jump to `/#harga` the top of the receipt is out, and scrolling shows the rest. |
 | Low and wide, such as a phone on its side | The same, but the whole printer would fill the screen. Only its top 80px show until the page reaches its place. |
 
+### Button to the top
+
+Fades in and rises 8px, `--duration-base`, `--ease-out`, once 128px of the footer is on screen, and leaves the same way. A click scrolls smoothly to the top. With reduced motion it jumps.
+
 ### Route changes
 
 The old page fades out above the complete new page, `--duration-base`, `--ease-out`. Pixels that are the same on both pages do not change, so the header stays still. Section links on the same page scroll and do not fade. Styles: `src/components/motion/viewTransitions.css`.
@@ -175,16 +189,16 @@ The old page fades out above the complete new page, `--duration-base`, `--ease-o
 | Counting "Rp 199.000", "30 hari" and "7 hari" | The section asks for trust. A price should not run through wrong values. |
 | PIN tiles that can be chosen | It looks like a sign-in and does nothing. A button must do what it promises. |
 | A ripple or glow on the tablet | It would add artwork that Figma does not have. |
-| A flickering lamp | Unpleasant, and a risk for people sensitive to flashes. |
+| A strong or steady flicker of the lamps | Unpleasant, and a risk for people sensitive to flashes. The hero has a mild one, see there. |
 | Parallax and pinned sections | They take over the scroll and work badly on phones. |
 | Text split into letters or words | Slower to read, and worse for screen readers. |
-| Lamps that swing all the time | Endless movement needs a stop button, and it would run next to the breathing customers. |
+| Lamps that swing all the time | They would draw the eye away from the coffee. |
 | Hover effects on feature cards | They are not links. |
 | Replaying entrances when scrolling back | The visitor is re-reading and should not wait again. |
 
 ## 5. Primitives
 
-Import from `@/components/motion`. Hooks: `@/hooks/useInView`, `@/hooks/useReducedMotion`, `@/hooks/useMediaQuery`.
+Import from `@/components/motion`. `observe` in `@/lib/observe` tells when an element is on screen. Hooks: `@/hooks/useReducedMotion`, `@/hooks/useMediaQuery`.
 
 ```tsx
 <Reveal>…</Reveal>             // a div that rises 24px and fades in
@@ -193,7 +207,6 @@ Import from `@/components/motion`. Hooks: `@/hooks/useInView`, `@/hooks/useReduc
 
 const { ref, scene } = useScene()        // 'idle' | 'waiting' | 'shown', plays once
 const { ref, ambient } = useAmbient()    // 'on' | 'off', for the one quiet movement of a section
-const { ref, inView } = useInView({ threshold: 0.8 })   // true from the first time on
 const reduced = useReducedMotion()
 ```
 
@@ -221,9 +234,11 @@ How the start state stays safe:
 
 `CountUp` keeps the final text in the page for screen readers and for the width. The running number is drawn on top, aligned to the right, with tabular numerals, and is hidden from screen readers. It follows the `scene` of its parent, so several parts can start together.
 
-### Why there is no animation library
+### Why there is only one animation library
 
-CSS does all of the plan: keyframes for the lamps, `animation-timeline` for the two scroll-linked moments, `position: sticky` for the receipt on phones, `--ease-spring` for the pops, and one small `requestAnimationFrame` loop in `CountUp`. So there is no `MotionProvider` and no `motion` package.
+CSS does almost all of the plan: keyframes for the lamps, `animation-timeline` for the two scroll-linked moments, `position: sticky` for the receipt on phones, `--ease-spring` for the pops, and one small `requestAnimationFrame` loop in `CountUp`. So there is no `MotionProvider` and no `motion` package.
+
+The exception is the people in the hero. Eyes, arms and steam need shapes that bend and a timeline that someone can edit, and `lottie-web` plays that. The site uses its light build (SVG only, no expressions), and downloads it after the page is ready: about 65 KB compressed, with the three animations and the times of the story.
 
 ## 6. References
 

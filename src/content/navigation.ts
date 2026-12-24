@@ -48,6 +48,9 @@ export const productNav: readonly NavItem[] = [
 
 export const signInNav: NavItem = { label: 'Masuk', link: page('/masuk') }
 
+/** The button at the end of the landing page. A screen reader gets the longer name. */
+export const backToTop = { label: 'Ke atas', accessibleName: 'Kembali ke atas' }
+
 /** The button in the header. */
 export const headerCta: NavItem = { label: 'Coba gratis', link: registerLink }
 

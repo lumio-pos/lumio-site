@@ -9,7 +9,7 @@ function Root() {
   return (
     <>
       <HeadContent />
-      <SiteLayout showStickyCta={isLanding}>
+      <SiteLayout isLanding={isLanding}>
         <Outlet />
       </SiteLayout>
     </>

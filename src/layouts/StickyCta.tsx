@@ -2,7 +2,7 @@ import { useRouter } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { trialCta } from '@/content/navigation'
-import { observe } from '@/hooks/useInView'
+import { observe } from '@/lib/observe'
 import styles from './StickyCta.module.css'
 
 /** On the hero, the final call to action and the footer: each shows this button, or ends the page. */

@@ -8,8 +8,8 @@ const mainId = 'konten'
 
 interface SiteLayoutProps {
   children: ReactNode
-  /** The sticky call to action belongs to the landing page. */
-  showStickyCta: boolean
+  /** The sticky call to action and the button to the top belong to the landing page. */
+  isLanding: boolean
 }
 
 /** Moves focus without adding `#konten` to the address, which the router would treat as a section. */
@@ -20,7 +20,7 @@ function skipToContent(event: MouseEvent<HTMLAnchorElement>) {
   main.focus()
 }
 
-export function SiteLayout({ children, showStickyCta }: SiteLayoutProps) {
+export function SiteLayout({ children, isLanding }: SiteLayoutProps) {
   return (
     <div className={styles.layout}>
       <a href={`#${mainId}`} className={styles.skipLink} onClick={skipToContent}>
@@ -29,9 +29,9 @@ export function SiteLayout({ children, showStickyCta }: SiteLayoutProps) {
       <SiteHeader />
       <main id={mainId} tabIndex={-1} className={styles.main}>
         {children}
-        {showStickyCta && <StickyCta />}
+        {isLanding && <StickyCta />}
       </main>
-      <SiteFooter />
+      <SiteFooter isLanding={isLanding} />
     </div>
   )
 }
