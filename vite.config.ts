@@ -6,15 +6,12 @@ import { prerender } from './scripts/prerender.ts'
 
 export default defineConfig({
   plugins: [
-    // The router plugin must run before the React plugin.
-    tanstackRouter({
-      target: 'react',
-      autoCodeSplitting: true,
-      codeSplittingOptions: {
-        // Only the landing page is large. The others stay in the main script, so they open without a connection.
-        splitBehavior: ({ routeId }) => (routeId === '/' ? [['component']] : []),
-      },
-    }),
+    /*
+     * The router plugin must run before the React plugin. One script for all pages: a page that is open keeps
+     * working when the connection drops. With a script per page, the router reloads the page when one does not
+     * arrive, and that loses a page which is already readable.
+     */
+    tanstackRouter({ target: 'react', autoCodeSplitting: false }),
     react(),
     prerender(),
   ],

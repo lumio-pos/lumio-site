@@ -25,16 +25,27 @@ function ignoreSecondClick() {
 export function MobileMenu() {
   const { history } = useRouter()
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const openButtonRef = useRef<HTMLButtonElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const [isOpen, setIsOpen] = useState(false)
 
-  const open = () => {
+  const open = (event: MouseEvent) => {
     dialogRef.current?.showModal()
-    closeButtonRef.current?.focus()
+    // A key press has no click count. Safari would draw the focus ring after a tap too.
+    closeButtonRef.current?.focus({ focusVisible: event.detail === 0 })
     setIsOpen(true)
   }
 
   // The dialog fires `close` for every way out, including Escape. `onClose` updates the state.
+  const onClose = () => {
+    setIsOpen(false)
+    // Safari does not focus a button on click, so there the dialog has nothing to give focus back to,
+    // and focus is still inside or already lost.
+    const { activeElement, body } = document
+    if (activeElement !== body && !dialogRef.current?.contains(activeElement)) return
+    openButtonRef.current?.focus({ preventScroll: true, focusVisible: false })
+  }
+
   const close = () => {
     dialogRef.current?.close()
     ignoreSecondClick()
@@ -80,10 +91,17 @@ export function MobileMenu() {
 
   return (
     <div className={styles.root}>
-      <button type="button" className={styles.toggle} aria-label="Buka menu" aria-haspopup="dialog" onClick={open}>
+      <button
+        ref={openButtonRef}
+        type="button"
+        className={styles.toggle}
+        aria-label="Buka menu"
+        aria-haspopup="dialog"
+        onClick={open}
+      >
         <Bars />
       </button>
-      <dialog ref={dialogRef} className={styles.menu} aria-label="Menu" onClose={() => setIsOpen(false)}>
+      <dialog ref={dialogRef} className={styles.menu} aria-label="Menu" onClose={onClose}>
         <div className={styles.panel}>
           <div className={styles.top}>
             <NavLink {...homeLink} className={styles.wordmark} onClick={follow}>

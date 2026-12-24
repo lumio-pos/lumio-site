@@ -11,7 +11,7 @@ export interface ReceiptLine {
 export const finalCta = {
   /** The line breaks count from the tablet layout on. On mobile the text wraps by itself. */
   heading: 'Besok pagi,\nbuka toko\ndengan Lumio.',
-  lead: 'Coba semua fitur selama 30 hari. Kalau tidak cocok, berhenti saja. Tidak ada uang yang ditarik otomatis.',
+  lead: 'Coba semua fitur selama 30\u00a0hari. Kalau tidak cocok, berhenti saja. Tidak ada uang yang ditarik otomatis.',
   /** Figma has a different note on each size. */
   note: {
     mobile: signUpNote,

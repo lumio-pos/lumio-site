@@ -7,6 +7,11 @@
  * Without either, the content is simply visible.
  */
 @layer ui {
+  /* Safari holds the scroll position on what is visible. While that rises, a jump to a section lands a few pixels off. */
+  .reveal {
+    overflow-anchor: none;
+  }
+
   @media screen {
     :global(html[data-motion='on']) .reveal[data-scene='waiting'],
     :global(html[data-motion='on']) .group[data-scene='waiting'] > * {

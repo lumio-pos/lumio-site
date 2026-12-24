@@ -43,6 +43,7 @@
 .link {
   position: relative;
   display: block;
+  border-radius: var(--radius-8);
   font: var(--text-body-l);
   transition: color var(--duration-fast) var(--ease-out);
 }

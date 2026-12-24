@@ -13,8 +13,8 @@ export function ErrorPage() {
     if (heading) moveFocusTo(heading)
   }, [])
 
-  // After a new release the old script files are gone, and only a reload gets the new ones.
-  // Offline a reload would lose the page, so there the router tries the route again.
+  // A reload also gets a newer release, which may have the fix.
+  // Offline it would lose the page, so there the router tries the route again.
   const retry = () => {
     if (navigator.onLine) window.location.reload()
     else void router.invalidate()

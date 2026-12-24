@@ -3,46 +3,43 @@ import { expect, landingTitle, open, test } from './support'
 
 test.use({ expectProblems: true })
 
-/** Answers every script that the first page did not need with "not found", while `isBroken()`. */
-async function breakNewScripts(page: Page, isBroken: () => boolean) {
-  const known = await page.evaluate(() => performance.getEntriesByType('resource').map((entry) => entry.name))
-  await page.route(/\/assets\/.*\.js$/, (route) =>
-    isBroken() && !known.includes(route.request().url()) ? route.fulfill({ status: 404, body: '' }) : route.fallback(),
-  )
-}
-
 const home = (page: Page) => page.getByRole('link', { name: 'Kembali ke beranda' })
+const landingHeading = (page: Page) => page.getByRole('heading', { level: 1, name: /^Toko ramai/ })
 const errorHeading = (page: Page) => page.getByRole('heading', { level: 1, name: 'Halaman ini gagal dibuka.' })
 
-test('when a script stays missing, the page says so, and its button recovers', async ({ page }) => {
+test('an open page still leads to the others when the connection is lost', async ({ page, context }) => {
   await open(page, '/syarat-layanan')
-  let broken = true
-  await breakNewScripts(page, () => broken)
+  await context.setOffline(true)
   await home(page).click()
-  await expect(errorHeading(page)).toBeVisible()
-
-  const retry = page.getByRole('button', { name: 'Coba lagi' })
-  await retry.click()
-  await expect(errorHeading(page)).toBeVisible()
-
-  broken = false
-  await retry.click()
   await expect(page).toHaveTitle(landingTitle)
-  await expect(page.getByRole('heading', { level: 1, name: /^Toko ramai/ })).toBeVisible()
+  await expect(landingHeading(page)).toBeVisible()
+})
+
+test('the landing page stays complete when its script does not arrive', async ({ page }) => {
+  await page.route(/\/assets\/.*\.js$/, (route) => route.abort())
+  await page.goto('/')
+  await expect(landingHeading(page)).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2 }).last()).toBeVisible()
   await expect(errorHeading(page)).toHaveCount(0)
 })
 
-test('when a deploy removed the old script, the page loads again by itself', async ({ page }) => {
+test('when a page breaks, it says so, and its button recovers', async ({ page }) => {
   await open(page, '/syarat-layanan')
-  let broken = true
-  await breakNewScripts(page, () => broken)
-  // The reload gets the new HTML, which points to files that exist.
-  page.on('request', (request) => {
-    if (request.isNavigationRequest()) broken = false
+  // Only the landing page watches what is in view.
+  await page.evaluate(() => {
+    window.IntersectionObserver = class {
+      constructor() {
+        throw new Error('Broken for this test')
+      }
+    } as unknown as typeof IntersectionObserver
   })
   await home(page).click()
-  await expect(page.getByRole('heading', { level: 1, name: /^Toko ramai/ })).toBeVisible()
-  await expect(page).toHaveURL('/')
+  await expect(errorHeading(page)).toBeVisible()
+
+  await page.getByRole('button', { name: 'Coba lagi' }).click()
+  await expect(page).toHaveTitle(landingTitle)
+  await expect(landingHeading(page)).toBeVisible()
+  await expect(errorHeading(page)).toHaveCount(0)
 })
 
 test('images that fail to load do not move the layout', async ({ page }) => {

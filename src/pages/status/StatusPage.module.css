@@ -14,8 +14,10 @@
 }
 
 /* Sizes from the illustration library: spot 160, scene 320, hero 480. Never larger. */
+/* The artwork has 16px of empty canvas on the left. Without it, the circle lines up with the text. */
 .spot {
   width: 160px;
+  margin-left: calc(-1 * var(--space-16));
 }
 
 .scene {

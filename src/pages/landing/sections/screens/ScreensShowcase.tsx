@@ -20,7 +20,8 @@ export function ScreensShowcase() {
           {...caption}
           pressed={pinned === caption.id}
           active={front === caption.id}
-          onPreview={(on) => setPreview(on ? caption.id : null)}
+          // The pointer can leave one caption while another one has the keyboard focus. That preview stays.
+          onPreview={(on) => setPreview((current) => (on ? caption.id : current === caption.id ? null : current))}
           onToggle={() => setPinned((current) => (current === caption.id ? null : caption.id))}
         />
       ))}

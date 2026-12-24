@@ -292,7 +292,7 @@
 
 @media screen and (width >= 48rem) and (height >= 720px) {
   /*
-   * Done before the section stops below the header, so a visitor who jumps here sees the full receipt.
+   * Done before the section reaches the top of the screen, so a visitor who jumps here sees the full receipt.
    * 96% keeps the end within reach on screens that are taller than the section.
    */
   @supports (animation-timeline: view()) {

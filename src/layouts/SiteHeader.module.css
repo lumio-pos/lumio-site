@@ -27,6 +27,7 @@
 }
 
 .wordmark {
+  border-radius: var(--radius-8);
   font: var(--text-site-mobile-subheading);
   letter-spacing: var(--tracking-subheading);
 }

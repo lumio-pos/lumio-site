@@ -12,7 +12,8 @@ test.beforeEach(async ({ page }) => {
   await card(page, 0).scrollIntoViewIfNeeded()
 })
 
-test('a swipe moves to the next card, and the page does not move sideways', async ({ page }) => {
+test('a swipe moves to the next card, and the page does not move sideways', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium can make a real swipe')
   const box = (await card(page, 0).boundingBox())!
   const client = await page.context().newCDPSession(page)
   await client.send('Input.synthesizeScrollGesture', {

@@ -35,12 +35,15 @@
 
 /* ---- Motion: the code is typed, then the tablet is connected ---- */
 
-:global(html[data-motion='on']) .root[data-scene='waiting'] .code {
-  clip-path: inset(0 100% 0 0);
-}
+/* Only on screen: a page that is printed or saved as PDF shows everything. */
+@media screen {
+  :global(html[data-motion='on']) .root[data-scene='waiting'] .code {
+    clip-path: inset(0 100% 0 0);
+  }
 
-:global(html[data-motion='on']) .root[data-scene='waiting'] .badge {
-  opacity: 0;
+  :global(html[data-motion='on']) .root[data-scene='waiting'] .badge {
+    opacity: 0;
+  }
 }
 
 :global(html[data-motion='on']) .root[data-scene='shown'] .code {

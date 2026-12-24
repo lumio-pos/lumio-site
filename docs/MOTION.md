@@ -91,7 +91,7 @@ Layer names are those in `src/assets/illustrations/`. "Final" means the Figma fr
 | | |
 |---|---|
 | Signature | The cashier taps the tablet, and the tablet answers. `tapping-arm` lifts 3° at the shoulder, lands, and presses 2px together with `tablet` and its screen. |
-| Trigger | From 54rem: page load, after 900ms. Below: when 80% of the scene is on screen, after 200ms, because on a phone the arm starts below the screen. Once. |
+| Trigger | From 54rem: page load, after 900ms. Below: when the counter comes on screen, after 200ms, because on a phone the arm starts below the screen. Once. |
 | Tokens | Lift and landing `--duration-slow` each, `--ease-in-out`. Press `--duration-base` each way, `--ease-out`. |
 | Quiet part | The lamps sway: 0°, 1.6°, -1°, 0.5°, 0°. 3s, once, 150ms apart. They start and end at rest. |
 | Ambient | From 75rem: `customer-front` and `customer-back` breathe once, 0.5% in height (2px) from the feet, 4s, 1s apart. `hero-mobile` has no customers, so nothing moves there. |

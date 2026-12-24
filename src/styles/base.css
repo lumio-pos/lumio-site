@@ -46,8 +46,8 @@ h6 {
   overflow-wrap: break-word;
 }
 
-/* No short last lines at the widths Figma does not show. Around 390 and from 1440 the breaks are Figma's. */
-@media (width < 24rem) or (25.5rem <= width < 90rem) {
+/* No short last lines at the widths Figma does not show. Around 390 and at 1440 the breaks are Figma's. */
+@media (width < 24rem) or (25.5rem <= width < 90rem) or (width > 90rem) {
   h1,
   h2,
   h3 {

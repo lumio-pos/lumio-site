@@ -10,12 +10,14 @@ export { expect }
 
 export const landingTitle = /^Lumio, aplikasi kasir/
 
+const missingPath = '/tidak-ada/sama-sekali'
+
 const allStatusPages = [
   { path: '/daftar', title: 'Daftar | Lumio', heading: 'Pendaftaran belum dibuka.', redirects: true },
   { path: '/masuk', title: 'Masuk | Lumio', heading: 'Halaman masuk belum dibuka.', redirects: true },
   { path: '/syarat-layanan', title: 'Syarat layanan | Lumio', heading: 'Syarat layanan sedang ditulis.' },
   { path: '/kebijakan-privasi', title: 'Kebijakan privasi | Lumio', heading: 'Kebijakan privasi sedang ditulis.' },
-  { path: '/tidak-ada/sama-sekali', title: 'Halaman tidak ditemukan | Lumio', heading: 'Halaman ini tidak ada.' },
+  { path: missingPath, title: 'Halaman tidak ditemukan | Lumio', heading: 'Halaman ini tidak ada.' },
 ]
 
 /** The pages without a Figma design, except the ones that this build sends to the back office. */
@@ -29,6 +31,8 @@ export const test = base.extend<{ expectProblems: boolean; problems: string[] }>
       const problems: string[] = []
       page.on('pageerror', (error) => problems.push(String(error)))
       page.on('console', (message) => {
+        // A host that answers the missing page with the status 404 is right, and browsers log that.
+        if (message.location().url.endsWith(missingPath) && message.text().includes('404')) return
         if (message.type() === 'error' || message.type() === 'warning') problems.push(message.text())
       })
       await use(problems)
@@ -44,6 +48,12 @@ export const footerLink = (page: Page, name: string) =>
 /** A click that does not scroll to the element first, which Playwright's own click does. */
 export const clickInPlace = (page: Page, name: string) =>
   footerLink(page, name).evaluate((link: HTMLElement) => link.click())
+
+/** In Safari on a Mac, Tab alone skips links. Option and Tab goes to all of them. */
+export const pressTab = (page: Page, key: 'Tab' | 'Shift+Tab' = 'Tab') => {
+  const isSafari = page.context().browser()?.browserType().name() === 'webkit' && process.platform === 'darwin'
+  return page.keyboard.press(isSafari ? `Alt+${key}` : key)
+}
 
 export const readScrollY = (page: Page) => page.evaluate(() => Math.round(window.scrollY))
 

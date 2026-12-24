@@ -16,7 +16,7 @@ export const testimonialsIntro = {
 /**
  * Empty until after launch, and the section does not render while it is empty.
  *
- * Rule from Figma (page "Testimonial variant"): add only real quotes, names and photos that the
+ * Rule from Figma (page "Social proof with testimonials"): add only real quotes, names and photos that the
  * merchant has approved in writing. Never placeholders, never examples.
  * The layout is made for three, shown below "Cek sendiri".
  */

@@ -61,8 +61,11 @@
 
 /* ---- Motion ---- */
 
-:global(html[data-motion='on']) .frame[data-scene='waiting'] .light {
-  opacity: 0;
+/* Only on screen: a page that is printed or saved as PDF shows everything. */
+@media screen {
+  :global(html[data-motion='on']) .frame[data-scene='waiting'] .light {
+    opacity: 0;
+  }
 }
 
 :global(html[data-motion='on']) .frame[data-scene='shown'] .light {

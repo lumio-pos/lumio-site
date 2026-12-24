@@ -110,7 +110,20 @@
   }
 
   .hungSecond {
-    left: calc(var(--at-zero) + 100cqi - var(--gutter) / 2);
+    /* 43px is half of the shade, so all of it stays on the screen. */
+    left: calc(var(--at-zero) + 100cqi - max(var(--gutter) / 2, 43 * var(--px)));
+  }
+
+  /* Only the first of the two shelves fits here. */
+  .shelves {
+    clip-path: inset(0 50% 0 0);
+  }
+}
+
+/* Figma cuts the backdrop at the right edge of the phone. Where both of its ends show, it is centered. */
+@media (width >= 40rem) {
+  .compactBackdrop {
+    left: calc((100% - var(--w)) / 2);
   }
 }
 

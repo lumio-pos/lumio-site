@@ -133,17 +133,20 @@
   --shutter-clip-from: inset(52.1739% 0 0);
 }
 
-:global(html[data-motion='on']) .artwork[data-scene='waiting'] .shutter {
-  transform: var(--shutter-from);
-  clip-path: var(--shutter-clip-from);
-}
+/* Only on screen: a page that is printed or saved as PDF shows everything. */
+@media screen {
+  :global(html[data-motion='on']) .artwork[data-scene='waiting'] .shutter {
+    transform: var(--shutter-from);
+    clip-path: var(--shutter-clip-from);
+  }
 
-:global(html[data-motion='on']) .artwork[data-scene='waiting'] .rolledShutter {
-  opacity: 1;
-}
+  :global(html[data-motion='on']) .artwork[data-scene='waiting'] .rolledShutter {
+    opacity: 1;
+  }
 
-:global(html[data-motion='on']) .artwork[data-scene='waiting'] .lights {
-  opacity: 0;
+  :global(html[data-motion='on']) .artwork[data-scene='waiting'] .lights {
+    opacity: 0;
+  }
 }
 
 :global(html[data-motion='on']) .artwork[data-scene='shown'] .shutter {

@@ -11,6 +11,8 @@
 }
 
 .receipt {
+  /* Safari gives the empty list marker a line of its own, and the default one is taller than the day. */
+  font: var(--text-caption);
   position: relative;
   min-height: var(--small);
   padding-top: 14px;
@@ -120,8 +122,11 @@
   }
 }
 
-:global(html[data-motion='on']) .receipts[data-scene='waiting'] .receipt {
-  clip-path: inset(0 0 100% 0);
+/* Only on screen: a page that is printed or saved as PDF shows everything. */
+@media screen {
+  :global(html[data-motion='on']) .receipts[data-scene='waiting'] .receipt {
+    clip-path: inset(0 0 100% 0);
+  }
 }
 
 :global(html[data-motion='on']) .receipts[data-scene='shown'] .receipt {

@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { clickInPlace, expect, expectAt, landingTitle, open, scrollTo, statusPages, test } from './support'
+import { clickInPlace, expect, expectAt, landingTitle, open, pressTab, scrollTo, statusPages, test } from './support'
 
 /** Also found while it is hidden, unlike a locator by role. */
 const button = (page: Page) => page.locator('[data-visible] a')
@@ -55,7 +55,7 @@ test('never covers the element with keyboard focus', async ({ page }) => {
   await expect(button(page)).toBeInViewport({ ratio: 1 })
   const target = page.locator('#cara-mulai').getByRole('link').first()
   for (let presses = 0; presses < 5; presses++) {
-    await page.keyboard.press('Tab')
+    await pressTab(page)
     if (await target.evaluate((link) => link === document.activeElement)) break
   }
   await expect(target).toBeFocused()

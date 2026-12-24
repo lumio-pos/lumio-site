@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, open, test } from './support'
+import { expect, open, pressTab, test } from './support'
 
 const captions = (page: Page) => page.locator('#fitur [data-screen]').getByRole('button')
 
@@ -44,13 +44,13 @@ test('mouse: hover previews, a click keeps, a second click lets go', async ({ pa
 
 test('keyboard: focus previews, Space and Enter keep and let go', async ({ page }) => {
   await captions(page).nth(caption.tablet).focus()
-  await page.keyboard.press('Tab')
+  await pressTab(page)
   await expectState(page, ['web'], [])
   await page.keyboard.press('Space')
   await expectState(page, ['web'], ['web'])
-  await page.keyboard.press('Tab')
+  await pressTab(page)
   await expectState(page, ['phone'], ['web'])
-  await page.keyboard.press('Shift+Tab')
+  await pressTab(page, 'Shift+Tab')
   await page.keyboard.press('Enter')
   await expectState(page, ['web'], [])
 })

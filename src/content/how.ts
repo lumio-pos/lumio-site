@@ -21,7 +21,7 @@ export const howSteps: readonly HowStep[] = [
   {
     id: 'register',
     title: 'Daftarkan usahamu',
-    text: 'Isi nama usaha, email, dan kata sandi. Masa coba 30 hari langsung berjalan.',
+    text: 'Isi nama usaha, email, dan kata sandi. Masa coba 30\u00a0hari langsung berjalan.',
     pictureAlt: 'Contoh isian: nama usaha Kopi Senja, email halo@kopisenja.example.',
   },
   {
@@ -45,9 +45,9 @@ export const howExamples = {
     { label: 'Email', value: 'halo@kopisenja.example' },
   ],
   products: [
-    { name: 'Es Kopi Susu', price: 'Rp 22.000', illustration: 'product-iced-coffee' },
-    { name: 'Croissant', price: 'Rp 28.000', illustration: 'product-croissant' },
-    { name: 'Kentang Goreng', price: 'Rp 22.000', illustration: 'product-fries' },
+    { name: 'Es Kopi Susu', price: 'Rp\u00a022.000', illustration: 'product-iced-coffee' },
+    { name: 'Croissant', price: 'Rp\u00a028.000', illustration: 'product-croissant' },
+    { name: 'Kentang Goreng', price: 'Rp\u00a022.000', illustration: 'product-fries' },
   ] satisfies readonly { name: string; price: string; illustration: IllustrationName }[],
   pairing: {
     label: 'Kode hubungkan tablet',

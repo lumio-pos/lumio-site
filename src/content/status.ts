@@ -46,7 +46,7 @@ export const statusContent = {
 
 export const errorContent = {
   title: 'Halaman ini gagal dibuka.',
-  body: 'Periksa koneksi internet kamu, lalu coba lagi.',
+  body: 'Coba lagi dulu. Kalau masih gagal, kembali ke beranda.',
   retry: 'Coba lagi',
   actions: [backHome],
 } as const

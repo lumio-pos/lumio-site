@@ -65,13 +65,16 @@
   --order: 3;
 }
 
-/* Not 100%: a lazy image that is clipped away completely counts as off screen and does not load. */
-:global(html[data-motion='on']) .root[data-scene='waiting'] .coffee {
-  clip-path: inset(99.5% 0 0 0);
-}
+/* Only on screen: a page that is printed or saved as PDF shows everything. */
+@media screen {
+  /* Not 100%: a lazy image that is clipped away completely counts as off screen and does not load. */
+  :global(html[data-motion='on']) .root[data-scene='waiting'] .coffee {
+    clip-path: inset(99.5% 0 0 0);
+  }
 
-:global(html[data-motion='on']) .root[data-scene='waiting'] .ice {
-  opacity: 0;
+  :global(html[data-motion='on']) .root[data-scene='waiting'] .ice {
+    opacity: 0;
+  }
 }
 
 :global(html[data-motion='on']) .root[data-scene='shown'] .coffee {

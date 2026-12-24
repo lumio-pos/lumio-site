@@ -25,3 +25,10 @@
 .skipLink:not(:focus) {
   transform: translateY(-200%);
 }
+
+/* A fixed box is printed on every page. */
+@media print {
+  .skipLink {
+    display: none;
+  }
+}

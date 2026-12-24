@@ -19,6 +19,7 @@ export function WideScene() {
         layerClassName={{
           wall: styles.wall,
           backdrop: styles.wideBackdrop,
+          shelves: styles.shelves,
           'lamp-1': classNames(styles.lamp, styles.hung, styles.hungFirst),
           'lamp-2': classNames(styles.lamp, styles.hung, styles.hungSecond, styles.second),
           'lamp-3': classNames(styles.lamp, styles.hung, styles.third),
@@ -37,16 +38,15 @@ export function WideScene() {
   )
 }
 
-const ARM_VISIBLE = { threshold: 0.8 }
-
 /** The cashier behind the counter, between the text and the facts. Below 54rem. */
 export function CompactScene() {
-  // On most phones the arm is below the screen when the page opens, so the tap waits for it.
-  const { ref, inView } = useInView(ARM_VISIBLE)
+  // On most phones the arm is below the screen when the page opens. The tap waits for the counter right below it,
+  // because on a phone on its side the whole scene never fits.
+  const { ref, inView } = useInView({})
 
   return (
-    <div ref={ref} className={styles.compact} data-tap={inView || undefined} aria-hidden>
-      <div className={styles.compactCounter} />
+    <div className={styles.compact} data-tap={inView || undefined} aria-hidden>
+      <div ref={ref} className={styles.compactCounter} />
       <Illustration
         name="hero-mobile"
         className={styles.compactArt}

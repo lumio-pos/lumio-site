@@ -13,6 +13,7 @@ Measured from Figma `Site Lumio` (`rxeRIw6wfwE05GZaNxiDE2`), page `0:1`, with re
 - Colors are Figma variable names. CSS: `text/primary` = `--color-text-primary`, `orange/500` = `--orange-500`.
 - **No raw hex exists on page `0:1`.** Every solid fill and stroke is bound to a variable, artwork included.
 - No annotations and no hidden layers on the page.
+- Copy checked again on 24 December 2026: every text in both frames and the sticky button is still the same. The site differs only in the mobile sign-up note, see A1 and A2 in section 12.
 
 ### Text styles
 
@@ -635,7 +636,7 @@ D `10:2027`, M `13:3122`. Surface `bg/inverse`.
 
 ## 10. Testimonial variant (not on the live page)
 
-Page `5:2`, D `14:2878`, M `14:2915`, note `14:2952`.
+Page `5:2` "Social proof with testimonials", D `14:2878`, M `14:2915`, note `14:2952`.
 
 The note, word for word: "Use this section after launch, below "Cek sendiri"". "Text in brackets is an empty slot, not copy. Fill it only with real quotes, names and photos that the merchant has approved in writing. Until then the page ships with the proof ledger, which needs no testimonials."
 
@@ -697,7 +698,7 @@ What was observed. Whether each one is intended is **not known**. To match Figma
 | A5 | Hand-typed breaks | Hero, Features, Day, Proof, Final | Hero, Features only. The others wrap at the same places at 390 |
 | A6 | Order of the three screens | tablet, web, phone | tablet, phone, web |
 
-In A1, the M text says email is enough. How it works, step 1, asks for "nama usaha, email, dan kata sandi" on both sizes.
+In A1, the M text says email is enough. How it works, step 1, asks for "nama usaha, email, dan kata sandi" on both sizes. The site therefore says "Tanpa kartu kredit, daftar dengan email." in both places.
 
 ### B. Baselines and alignment
 

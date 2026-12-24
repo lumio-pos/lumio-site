@@ -181,9 +181,9 @@
   }
 }
 
-/* ---- Motion: the line draws from step 1 to step 3 ---- */
+/* ---- Motion: the line draws from step 1 to step 3. On paper it is complete. ---- */
 
-@media (width >= 48rem) {
+@media screen and (width >= 48rem) {
   /* Without scroll timelines the line is drawn once: two halves of 600ms that join into one movement. */
   @supports not (animation-timeline: view()) {
     :global(html[data-motion='on']) .steps[data-scene='waiting'] .step::before {

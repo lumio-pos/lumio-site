@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import {
-  backofficeUrl, clickInPlace, expect, expectAt, footerLink, landingTitle, missedBy, open, readScrollY, scrollTo, settled,
+  backofficeUrl, clickInPlace, expect, expectAt, footerLink, landingTitle, missedBy, open, pressTab, readScrollY, scrollTo, settled,
   statusPages, test,
 } from './support'
 
@@ -100,7 +100,8 @@ test.describe('section links', () => {
     await expectAt(page, 'cara-mulai')
   })
 
-  test('input from the user ends the scroll', async ({ page }) => {
+  test('input from the user ends the scroll', async ({ page, browserName, isMobile }) => {
+    test.skip(browserName === 'webkit' && isMobile, 'Playwright has no wheel here')
     await open(page, '/#harga')
     await expectAt(page, 'harga')
     await page.mouse.wheel(0, -1200)
@@ -184,7 +185,7 @@ test.describe('history and focus', () => {
       await footerLink(page, 'Cara mulai').click()
       await expectAt(page, 'cara-mulai')
       await expect(page.locator('#cara-mulai')).toBeFocused()
-      await page.keyboard.press('Tab')
+      await pressTab(page)
       await expect(page.locator('#cara-mulai').getByRole('link').first()).toBeFocused()
     })
   }
@@ -196,7 +197,7 @@ test.describe('history and focus', () => {
     await expect(page).toHaveTitle(legalPage.title)
     await page.goBack()
     await expectAt(page, 'cara-mulai')
-    await page.keyboard.press('Tab')
+    await pressTab(page)
     await expect(page.locator('#cara-mulai').getByRole('link').first()).toBeFocused()
   })
 
@@ -220,7 +221,7 @@ test.describe('history and focus', () => {
 
   test('the skip link moves focus to the content', async ({ page }) => {
     await open(page, legalPage.path)
-    await page.keyboard.press('Tab')
+    await pressTab(page)
     const skipLink = page.getByRole('link', { name: 'Lewati ke konten' })
     await expect(skipLink).toBeFocused()
     await expect(skipLink).toBeInViewport()

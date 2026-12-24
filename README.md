@@ -16,7 +16,7 @@ bun run dev          # http://localhost:5173
 | `bun run build` | Checks the types and writes the site to `dist/` |
 | `bun run preview` | Serves `dist/` |
 | `bun run typecheck`, `bun run lint` | Checks the code |
-| `bun run test:e2e` | Tests the build in `dist/` in a browser. The first time, run `bun --bun x playwright install chromium`. |
+| `bun run test:e2e` | Tests the build in `dist/` in a browser. The first time, run `bun --bun x playwright install chromium`. In another browser: `E2E_BROWSER=webkit bun run test:e2e` (or `firefox`). |
 | `bun run build:illustrations`, `bun run build:screens` | Writes the artwork and the screenshots again after a new export from Figma |
 
 ## Settings
