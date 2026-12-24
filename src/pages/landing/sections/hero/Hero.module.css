@@ -92,14 +92,18 @@
     --scene-right: calc(-190 * var(--px));
 
     /* The counter and the floor. The scene hangs on the bottom edge, so it moves down when the text needs room. */
-    padding-bottom: calc(250 * var(--px));
+    --floor: calc(250 * var(--px));
+
+    padding-bottom: var(--floor);
+    /*
+     * The top of the counter in Figma, in rem because the text above it grows with the font size of the reader.
+     * Not on the text: it comes after the artwork in the page, and on a slow connection the hero would grow.
+     */
+    min-height: calc(43.125rem + var(--floor));
   }
 
   .content {
-    align-content: start;
     gap: var(--space-32);
-    /* Top of the counter in Figma. In rem, because the text above it grows with the font size of the reader. */
-    min-height: 43.125rem;
     /* On a low laptop screen the text moves up, so the buttons stay on the first screen. */
     padding-block: calc(var(--site-header-height) + clamp(var(--space-16), 100svh - 37rem, var(--space-48)))
       var(--space-48);

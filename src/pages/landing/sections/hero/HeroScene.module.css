@@ -7,7 +7,7 @@
   isolation: isolate;
 }
 
-/* ---- Wide: --px, --scene-width and --scene-right come from Hero.module.css ---- */
+/* ---- Wide: --px, --floor, --scene-width and --scene-right come from Hero.module.css ---- */
 .wide {
   --unit: var(--px);
   --edge: 1440;
@@ -47,7 +47,7 @@
 .wideCounter {
   position: absolute;
   inset: auto 0 0;
-  height: calc(250 * var(--px));
+  height: var(--floor);
   background: var(--counter) repeat-x
     right calc(var(--scene-right) + 720 * var(--px)) top / var(--scene-width) auto var(--orange-200);
 }
