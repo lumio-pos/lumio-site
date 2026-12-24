@@ -1,6 +1,6 @@
 # lumio-site
 
-The marketing site of Lumio, a point-of-sale app for coffee shops, eateries and stores in Indonesia. One landing page and a few small pages, in Indonesian, built from the Figma file `Site Lumio`. The build is a folder of static files.
+The marketing site of Lumio, a point-of-sale app for coffee shops, eateries and stores in Indonesia. One landing page and a few small pages, in Indonesian, built from the Figma file `Site Lumio`. The build is a folder of static files, which Cloudflare serves at `lumiopos.com`. It is not live yet.
 
 ## Start
 
@@ -58,10 +58,7 @@ The build finds the page by itself and writes `<address>.html`.
 
 ## Documents
 
-- [Architecture](docs/ARCHITECTURE.md): sources of truth, folders, rules for styles and code
-- [Design spec](docs/DESIGN_SPEC.md): every measure and text from Figma
-- [Motion](docs/MOTION.md): what moves, when, and why
-- [Deployment](docs/DEPLOYMENT.md): hosting, caching, security headers
+[docs/README.md](docs/README.md) lists them. How a change is made, from the issue to the pull request, is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licenses of others
 

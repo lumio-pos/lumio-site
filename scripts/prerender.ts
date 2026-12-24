@@ -15,6 +15,9 @@ type Files = Rolldown.RolldownOutput['output']
 
 const NOT_FOUND = '/$'
 
+/** Stands in public/_headers where the hashes of the inline scripts go. */
+const SCRIPT_HASHES = '<inline-script-hashes>'
+
 /**
  * Writes one HTML file per route during `vite build`: `/daftar` becomes `daftar.html`, and the not-found
  * route becomes `404.html`. The list comes from the router, so a new page needs no change here.
@@ -66,15 +69,17 @@ export function prerender(): Plugin {
 
         const pages: string[] = []
         const listed: string[] = []
+        const redirects: string[] = []
         const scripts = new Set<string>()
         for (const route of server.routePaths) {
           const page = await server.renderPage(route === NOT_FOUND ? '/404' : route)
           const html = 'redirect' in page ? redirectHtml(page.redirect) : pageHtml(template, route, page.html, files)
           const file = fileName(route)
           await writeFile(join(outDir, file), html)
+          if ('redirect' in page) redirects.push(`${route} ${page.redirect} 302\n`)
           pages.push('redirect' in page ? `${file} (to ${page.redirect})` : file)
           if (siteUrl && !html.includes('content="noindex"')) listed.push(new URL(route, siteUrl).href)
-          for (const [, script = ''] of html.matchAll(/<script>(.*?)<\/script>/gs)) scripts.add(cspHash(script))
+          for (const [, script = ''] of html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>(.*?)<\/script>/gs)) scripts.add(cspHash(script))
         }
         if (siteUrl) {
           const urls = listed.map((url) => `  <url><loc>${url}</loc></url>\n`).join('')
@@ -83,10 +88,15 @@ export function prerender(): Plugin {
           // Pages with `noindex` stay open to crawlers, because they have to read the tag.
           await writeFile(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', siteUrl).href}\n`)
         }
+        // Cloudflare answers these addresses itself. The files of the pages stay for other hosts.
+        if (redirects.length) await writeFile(join(outDir, '_redirects'), redirects.join(''))
+        // The hashes change with the script in index.html and with the router, so no one keeps them by hand.
+        const headers = await readFile(join(outDir, '_headers'), 'utf8')
+        if (!headers.includes(SCRIPT_HASHES)) throw new Error(`public/_headers does not contain ${SCRIPT_HASHES}`)
+        await writeFile(join(outDir, '_headers'), headers.replace(SCRIPT_HASHES, [...scripts].join(' ')))
         // Every page carries it.
         await rm(join(outDir, stylesheet(files).fileName))
         client.logger.info(`\nPrerendered: ${pages.join(', ')}`)
-        client.logger.info(`Inline scripts, for a Content Security Policy: ${[...scripts].join(' ')}`)
       } finally {
         await rm(serverDir, { recursive: true, force: true })
       }
@@ -163,7 +173,7 @@ function routeCode(route: string, files: Files) {
 }
 
 /**
- * The page has moved to another site. A host can answer with a real redirect, see docs/DEPLOYMENT.md.
+ * The page has moved to another site. Cloudflare answers with a real redirect, see `_redirects` above.
  * The link is for browsers that do not follow the refresh, and shows only when nothing has happened for a while.
  */
 function redirectHtml(address: string) {

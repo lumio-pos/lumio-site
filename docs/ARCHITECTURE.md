@@ -33,7 +33,8 @@ src/
   styles/            Tokens, motion tokens, fonts, base styles.
   assets/            Artwork and screenshots. `source/` holds the exports from Figma, a script writes the rest.
   main.tsx           Starts the page in the browser. main.server.tsx renders the pages during the build.
-public/              Copied as it is: icons, link preview picture, licenses.
+public/              Copied as it is: icons, link preview picture, licenses. The build completes `_headers`.
+worker/              The answer of Cloudflare for a file that is not there.
 scripts/             prerender (part of the build), build-illustrations and build-screens (run by hand).
 tests/e2e/           Playwright tests.
 ```
@@ -126,11 +127,6 @@ The price, the trial button and the note about signing up appear in several sect
 
 ## Checks
 
-```
-bun run typecheck
-bun run lint
-bun run build
-bun run test:e2e     # tests the build in dist/, so build first
-```
+The list is in [CLAUDE.md](../CLAUDE.md#checks), and CI runs it for each pull request.
 
 The tests run in Chromium. The page was also compared with Figma in Firefox 162 and in Playwright's WebKit, with motion. Safari itself and real phones are not tested yet.
