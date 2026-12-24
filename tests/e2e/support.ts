@@ -6,9 +6,12 @@ import { expect, test as base, type Page } from '@playwright/test'
  */
 export const backofficeUrl = process.env.VITE_BACKOFFICE_URL?.replace(/\/+$/, '')
 
+/** Like `backofficeUrl`: set VITE_SITE_URL for the build and for the test run to check what needs an address. */
+export const siteUrl = process.env.VITE_SITE_URL?.replace(/\/+$/, '')
+
 export { expect }
 
-export const landingTitle = /^Lumio, aplikasi kasir/
+export const landingTitle = /^Aplikasi kasir .* \| Lumio$/
 
 const missingPath = '/tidak-ada/sama-sekali'
 

@@ -1,7 +1,6 @@
 import type { IconName } from '@/components/ui/Icon'
 import { howToStartLink, type NavItem } from '@/content/navigation'
 import { monthlyPrice, signUpNote } from '@/content/offer'
-import { site } from '@/content/site'
 
 interface HeroFact {
   icon: IconName
@@ -12,7 +11,7 @@ interface HeroFact {
 export const hero = {
   /** The line breaks are part of the design, on every screen size. */
   title: 'Toko ramai,\nhitungan\ntetap beres.',
-  lead: site.description,
+  lead: 'Aplikasi kasir untuk kedai kopi, rumah makan, dan toko. Pesanan, pembayaran, stok, dan laporan tercatat di satu tempat, juga saat internet mati.',
   secondaryAction: { label: 'Lihat cara mulainya', link: howToStartLink } satisfies NavItem,
   /** Only in the mobile design. */
   note: signUpNote,

@@ -1,5 +1,6 @@
 import { site } from '@/content/site'
 import { siteUrl } from '@/lib/config'
+import type { structuredData } from '@/lib/structuredData'
 
 interface PageHead {
   title: string
@@ -7,10 +8,12 @@ interface PageHead {
   /** Path for the canonical URL. Leave it out when the page has no address of its own. */
   path?: string
   noindex?: boolean
+  /** Facts for search engines, see structuredData.ts. */
+  jsonLd?: ReturnType<typeof structuredData>
 }
 
 /** Title, description, canonical and Open Graph tags, in the shape of a route's `head`. */
-export function pageHead({ title, description, path, noindex = false }: PageHead) {
+export function pageHead({ title, description, path, noindex = false, jsonLd }: PageHead) {
   // Canonical, og:url and og:image must be absolute, so they are left out until the origin is known.
   const url = siteUrl && path ? new URL(path, siteUrl).href : undefined
   const { shareImage } = site
@@ -19,7 +22,8 @@ export function pageHead({ title, description, path, noindex = false }: PageHead
     meta: [
       { title },
       { name: 'description', content: description },
-      ...(noindex ? [{ name: 'robots', content: 'noindex' }] : []),
+      // Search engines may show the share image in full size.
+      { name: 'robots', content: noindex ? 'noindex' : 'max-image-preview:large' },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: site.name },
       { property: 'og:locale', content: site.locale },
@@ -35,6 +39,7 @@ export function pageHead({ title, description, path, noindex = false }: PageHead
           ]
         : []),
       { name: 'twitter:card', content: 'summary_large_image' },
+      ...(jsonLd ? [{ 'script:ld+json': jsonLd }] : []),
     ],
     links: url ? [{ rel: 'canonical', href: url }] : [],
   }

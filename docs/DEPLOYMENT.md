@@ -8,7 +8,7 @@ Both are read at build time, so a change needs a new build. The build stops when
 
 | Variable | Example | When it is empty |
 |---|---|---|
-| `VITE_SITE_URL` | `https://example.com` | No canonical, `og:url` and `og:image` tags, because these need a full address. Link previews then have no picture. No `robots.txt` and `sitemap.xml` either. |
+| `VITE_SITE_URL` | `https://example.com` | No canonical, `og:url` and `og:image` tags, because these need a full address. Link previews then have no picture. No `robots.txt`, `sitemap.xml` and structured data either. |
 | `VITE_BACKOFFICE_URL` | `https://app.example.com` | `/daftar` and `/masuk` show a "not open yet" page. |
 
 ## Files
@@ -25,6 +25,14 @@ The host must serve `/daftar` from `daftar.html`, without the extension in the a
 
 With `VITE_BACKOFFICE_URL` set, `daftar.html` and `masuk.html` only send the visitor on to the back office. A redirect (302) from the host is faster: `/daftar` to `/sign-up` and `/masuk` to `/sign-in` on the back office.
 
+## Search engines
+
+The build writes everything that can be in the files: a full HTML page, title and description, canonical address, sitemap, and structured data with the name, the logo and the prices (`src/lib/structuredData.ts`). All of it needs `VITE_SITE_URL`. After the first release:
+
+1. Add the domain to [Google Search Console](https://search.google.com/search-console) and to [Bing Webmaster Tools](https://www.bing.com/webmasters), and send in `/sitemap.xml`. Google can take days to weeks to list a new site.
+2. Check the address with the [Rich Results Test](https://search.google.com/test/rich-results). It will say that a rating is missing. Leave it that way until the page shows real reviews: invented ones are against Google's rules.
+3. Let one address answer, with or without `www`, and redirect the other one to it (301).
+
 ## Hosting
 
 ### Not found
@@ -39,7 +47,7 @@ Files under `/assets/` that do not exist must get a real 404, never an HTML page
 |---|---|
 | `/assets/*` | `public, max-age=31536000, immutable` (the name changes with the content) |
 | HTML | `no-cache` (the browser asks each time, and gets a 304 when nothing changed) |
-| `favicon.svg`, `apple-touch-icon.png`, `og-image.png` | `public, max-age=86400` |
+| `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `og-image.png` | `public, max-age=86400` |
 
 Compress HTML, JavaScript and SVG with Brotli, or gzip. Use HTTP/2 or HTTP/3, because the artwork is many small files.
 

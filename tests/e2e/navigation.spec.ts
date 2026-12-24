@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import {
   backofficeUrl, clickInPlace, expect, expectAt, footerLink, landingTitle, missedBy, open, pressTab, readScrollY, scrollTo, settled,
-  statusPages, test,
+  siteUrl, statusPages, test,
 } from './support'
 
 const legalPage = statusPages.find((page) => page.path === '/syarat-layanan')!
@@ -26,7 +26,7 @@ test.describe('direct visits', () => {
     await expect(page).toHaveTitle(landingTitle)
     await expect(page.locator('main')).toHaveCount(1)
     await expect(page.locator('h1')).toHaveCount(1)
-    await expect(page.locator('meta[name="robots"]')).toHaveCount(0)
+    await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute('content', /noindex/)
     // The first load leaves focus alone.
     expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true)
   })
@@ -53,6 +53,24 @@ test.describe('direct visits', () => {
       await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', await page.title())
     }
     expect(descriptions.size).toBe(paths.length)
+  })
+
+  test('search engines get the address, the name and the prices', async ({ page }) => {
+    test.skip(!siteUrl, 'Needs a build with VITE_SITE_URL')
+    await open(page, '/')
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${siteUrl}/`)
+
+    const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!) as {
+      '@graph': { '@type': string; name: string; url: string; offers?: { price: number }[] }[]
+    }
+    expect(data['@graph'].map((item) => item['@type'])).toEqual(['Organization', 'WebSite', 'SoftwareApplication'])
+    for (const item of data['@graph']) expect(item).toMatchObject({ name: 'Lumio', url: `${siteUrl}/` })
+    // Search engines punish prices that the page does not show.
+    const prices = data['@graph'].flatMap((item) => item.offers ?? []).map((offer) => offer.price)
+    expect(prices).toHaveLength(2)
+    for (const price of prices) {
+      await expect(page.locator('#harga')).toContainText(`Rp ${String(price).replace(/\B(?=(\d{3})+$)/g, '.')}`)
+    }
   })
 })
 
