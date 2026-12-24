@@ -5,9 +5,10 @@ import { NavLink } from '@/components/ui/NavLink'
 import { Text } from '@/components/ui/Text'
 import { footerNav, type NavGroup } from '@/content/navigation'
 import { site } from '@/content/site'
+import { BackToTop } from '@/layouts/BackToTop'
 import styles from './SiteFooter.module.css'
 
-export function SiteFooter() {
+export function SiteFooter({ isLanding }: { isLanding: boolean }) {
   return (
     // The sticky call to action steps aside here, so it never covers the last links.
     <footer className={styles.footer} data-sticky-cta="hide">
@@ -28,6 +29,7 @@ export function SiteFooter() {
           {site.copyright}
         </Text>
       </Container>
+      {isLanding && <BackToTop />}
     </footer>
   )
 }

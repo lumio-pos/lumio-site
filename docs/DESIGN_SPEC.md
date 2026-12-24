@@ -624,7 +624,7 @@ D `10:2027`, M `13:3122`. Surface `orange/50`.
 | Brand | Logo 80, gap 20, name and description (292 wide, gap 4), centered. Copyright 24 below | Logo 80, gap 20, name and description (258 wide, gap 4), centered |
 | Link columns | Three in a row, gap 64 | Wrap, gap 48 across, 32 down. Produk and Akun in row 1, Ketentuan in row 2 |
 | Gap in a column | 12 | 16 |
-| Copyright | Inside Brand, under the logo | Last item of the footer |
+| Copyright | Inside Brand, under the logo | Last item of the footer, in a row of 48 with the button to the top |
 
 | Text | Style | Color |
 |---|---|---|
@@ -635,6 +635,16 @@ D `10:2027`, M `13:3122`. Surface `orange/50`.
 | Fitur · Sehari di toko · Cara mulai · Harga | `body-l` | `text/secondary` |
 | Daftar · Masuk | `body-l` | `text/secondary` |
 | Syarat layanan · Kebijakan privasi | `body-l` | `text/secondary` |
+
+### Back to top button
+
+Instance D `68:3353`, M `68:3359`, component `68:3352`, rules in the frame `66:3066` beside the pages. Added in Figma on 24 December 2026.
+
+- 124x48, `bg/inverse`, full radius, padding 0/20/0/16, gap 8. `Icon/ArrowUp` 24 and "Ke atas" in `label`, both `text/on-inverse`. Hover `neutral/800`, pressed `neutral/700`, the usual focus ring.
+- Shows once 128 of the footer is in view, and hides when the visitor scrolls back up.
+- Fixed to the window. Its right edge follows the content, and it sits as high as the footer padding: 64 on D, 48 on M.
+- Fades in and rises 8 in 200ms. A click scrolls to the top and moves keyboard focus to the header. With reduced motion neither is animated.
+- Its name for screen readers is "Kembali ke atas".
 
 ---
 

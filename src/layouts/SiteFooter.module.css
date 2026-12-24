@@ -1,8 +1,9 @@
 /* Changes to the desktop layout at 54rem, together with the header. */
 .footer {
+  --footer-padding: var(--space-48);
   --item-gap: var(--space-16);
 
-  padding-block: var(--space-48);
+  padding-block: var(--footer-padding);
   background: var(--orange-50);
   color: var(--color-text-secondary);
 }
@@ -57,6 +58,13 @@
   transition: color var(--duration-fast) var(--ease-out);
 }
 
+/* As high as the button to the top, which stands next to it at the end of the page. */
+.copyright {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-48);
+}
+
 @media (hover: hover) {
   .link:hover {
     color: var(--color-text-primary);
@@ -81,9 +89,8 @@
 
 @media (width >= 54rem) {
   .footer {
+    --footer-padding: var(--space-64);
     --item-gap: var(--space-12);
-
-    padding-block: var(--space-64);
   }
 
   .content {
@@ -106,6 +113,8 @@
   }
 
   .copyright {
+    display: block;
     grid-area: 2 / 1;
+    min-height: 0;
   }
 }

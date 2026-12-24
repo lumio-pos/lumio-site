@@ -163,6 +163,10 @@ A flicker can be harmful. Keep it to two dips in a second (WCAG 2.3.1 allows thr
 | Below 48rem, or lower than 720px | The receipt and the printer do not fit on one screen, so an animation would end before the printer is visible. The printer is `position: sticky` at the bottom of the screen instead, and the scroll pulls the paper out of it. Nothing is animated, and it works in every browser. After a jump to `/#harga` the top of the receipt is out, and scrolling shows the rest. |
 | Low and wide, such as a phone on its side | The same, but the whole printer would fill the screen. Only its top 80px show until the page reaches its place. |
 
+### Button to the top
+
+Fades in and rises 8px, `--duration-base`, `--ease-out`, once 128px of the footer is on screen, and leaves the same way. A click scrolls smoothly to the top. With reduced motion it jumps.
+
 ### Route changes
 
 The old page fades out above the complete new page, `--duration-base`, `--ease-out`. Pixels that are the same on both pages do not change, so the header stays still. Section links on the same page scroll and do not fade. Styles: `src/components/motion/viewTransitions.css`.
