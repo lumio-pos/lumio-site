@@ -3,6 +3,7 @@ dist
 test-results
 playwright-report
 .tanstack
+.wrangler
 
 # Settings and secrets of one machine
 .env
@@ -10,4 +11,5 @@ playwright-report
 !.env.example
 *.local
 .claude/settings.local.json
+CLAUDE.local.md
 .DS_Store

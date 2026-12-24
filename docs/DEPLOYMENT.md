@@ -1,6 +1,13 @@
 # Deployment
 
-`bun run build` checks the types, builds the site into `dist/`, and renders every route to an HTML file. It stops with an error when a page fails to render. Any host for static files can serve `dist/`. No server code runs.
+`bun run build` checks the types, builds the site into `dist/`, and renders every route to an HTML file. It stops with an error when a page fails to render. Cloudflare serves `dist/` at `https://lumiopos.com` from a Worker named `lumio-site`.
+
+| File | Holds |
+|---|---|
+| `wrangler.jsonc` | the settings of the Worker |
+| `worker/not-found.ts` | the answer for a file that is not there |
+| `public/_headers` | the headers of every file |
+| `.github/workflows/deploy.yml` | the deploy, and the two variables below for the live site |
 
 ## Environment variables
 
@@ -21,9 +28,9 @@ Both are read at build time, so a change needs a new build. The build stops when
 | `/robots.txt`, `/sitemap.xml` | Only with `VITE_SITE_URL`. The sitemap has every page without `noindex`, which is now only `/`. |
 | `/licenses/*` | License texts of the font, the icons and the packages in the script |
 
-The host must serve `/daftar` from `daftar.html`, without the extension in the address. Many hosts do this by default or call it "clean URLs".
+Cloudflare serves `/daftar` from `daftar.html` and redirects `/daftar.html` and `/daftar/` to it.
 
-With `VITE_BACKOFFICE_URL` set, `daftar.html` and `masuk.html` only send the visitor on to the back office. A redirect (302) from the host is faster: `/daftar` to `/sign-up` and `/masuk` to `/sign-in` on the back office.
+With `VITE_BACKOFFICE_URL` set, `/daftar` and `/masuk` redirect (302) to `/sign-up` and `/sign-in` on the back office. The build writes these rules to `dist/_redirects`. Cloudflare takes them only with an `https://` address. Elsewhere, `bun run preview` included, `daftar.html` and `masuk.html` send the visitor on.
 
 ## Search engines
 
@@ -31,36 +38,30 @@ The build writes everything that can be in the files: a full HTML page, title an
 
 1. Add the domain to [Google Search Console](https://search.google.com/search-console) and to [Bing Webmaster Tools](https://www.bing.com/webmasters), and send in `/sitemap.xml`. Google can take days to weeks to list a new site.
 2. Check the address with the [Rich Results Test](https://search.google.com/test/rich-results). It will say that a rating is missing. Leave it that way until the page shows real reviews: invented ones are against Google's rules.
-3. Let one address answer, with or without `www`, and redirect the other one to it (301).
 
 ## Hosting
 
-### Not found
+- **Not found.** An unknown address gets `404.html` with status 404. A missing file under `/assets/` that a page asks for gets a short 404 from `worker/not-found.ts`, never an HTML page. After a new release an open tab can still ask for an old picture, and the site hides one that does not arrive. A tool that does not send `Sec-Fetch-Mode: navigate`, such as curl, gets the short 404 for every unknown address.
+- **Caching.** `/assets/*` for a year, because the name changes with the content. The icons and the link preview picture for a day. The rest keeps the default of Cloudflare: the browser asks each time, and gets a 304 when nothing changed.
+- **Content Security Policy.** The build puts the hashes of the inline scripts in the place of `<inline-script-hashes>` in `public/_headers`. `'unsafe-inline'` for styles is needed: the CSS is in the HTML, and the artwork gets its position from `style` attributes. `data:` for images is needed: small parts of the artwork are inside the HTML and the script.
 
-Serve `404.html` with status 404. If the host can only answer unknown addresses with `index.html`, the site still shows the not-found page, but only after the script has loaded, and with status 200.
+To see the built site as Cloudflare serves it: `bunx wrangler dev`. This needs Node.js.
 
-Files under `/assets/` that do not exist must get a real 404, never an HTML page. After a new release an open tab can still ask for an old picture, and the site hides one that does not arrive.
+## Release
 
-### Caching
+Publishing a GitHub Release that is not a pre-release starts `deploy.yml`. It builds the tagged commit, deploys it and checks that the live page is the one it built. The release is done when that run is green.
 
-| Files | `Cache-Control` |
-|---|---|
-| `/assets/*` | `public, max-age=31536000, immutable` (the name changes with the content) |
-| HTML | `no-cache` (the browser asks each time, and gets a 304 when nothing changed) |
-| `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `og-image.png` | `public, max-age=86400` |
+`bunx wrangler versions list` shows the last ten versions with their release as the message, and `bunx wrangler rollback <version id>` puts one of them back. Give the id: without one Wrangler takes the deployment before the current one, which is the same release when a deploy ran twice. Both need `bunx wrangler login` with an account that may edit the Worker.
 
-Compress HTML, JavaScript and SVG with Brotli, or gzip. Use HTTP/2 or HTTP/3, because the artwork is many small files.
+## First-time setup
 
-### Security headers
+The owner does these steps once, in this order. None of them was run yet. Do them after the release pull request is merged into `main` and before its tag, because publishing the release starts the deploy. The points in [open-questions.md](open-questions.md) come first.
 
-```
-Strict-Transport-Security: max-age=31536000
-X-Content-Type-Options: nosniff
-Referrer-Policy: strict-origin-when-cross-origin
-Permissions-Policy: camera=(), microphone=(), geolocation=()
-Content-Security-Policy: default-src 'self'; script-src 'self' <hashes>; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
-```
+1. **Worker.** In a checkout of `main`: `bun ci`, `bun run build`, `bunx wrangler login`, `bunx wrangler deploy`. This makes the Worker, because the token of step 5 cannot. It has no address yet.
+2. **Zone settings.** Turn Web Analytics off (Web Analytics, Manage site, Disable) and Email Address Obfuscation off (Security, Settings). Both change the page on its way, and the check of the live page then fails. Check that Always Use HTTPS is on, because the redirect of step 4 covers `https://` only.
+3. **Address.** In the Worker `lumio-site`, add the custom domain `lumiopos.com`. Cloudflare makes the DNS record and the certificate.
+4. **`www`.** Add the proxied DNS record `www`, type AAAA, content `100::`, which stands for no server. Then add a Redirect Rule from the template "Redirect from WWW to root" with status 301.
+5. **Token.** Make an [account API token](https://developers.cloudflare.com/workers/authorization/workers/) with the role Editor on the Worker `lumio-site` only. It can deploy and roll back, and it cannot change addresses or other Workers.
+6. **GitHub.** Add a tag ruleset for `v*` that lets only the repository admins create, change and delete such a tag. Then make the environment `production`, allow only the tags `v*` in it, and save the secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` there.
 
-- `<hashes>`: the build prints them in the line "Inline scripts, for a Content Security Policy". They change when the script in `index.html` or the router version changes, so take them from the build that you publish. With an old hash, motion stops, broken images show an icon, unknown addresses show the landing page until the script has loaded, and React reports an error and draws the page again.
-- `'unsafe-inline'` for styles is needed: the CSS is in the HTML, and the artwork gets its position from `style` attributes.
-- `data:` for images is needed: small parts of the artwork are inside the HTML and the script.
+Then tag and publish the release, and check in a browser that `/`, `/daftar`, an unknown address and `www.lumiopos.com` do what this page says, and that the console shows no error.

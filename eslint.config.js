@@ -5,7 +5,7 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'src/routeTree.gen.ts', 'test-results', 'playwright-report'] },
+  { ignores: ['dist', 'src/routeTree.gen.ts', 'test-results', 'playwright-report', '.wrangler'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
