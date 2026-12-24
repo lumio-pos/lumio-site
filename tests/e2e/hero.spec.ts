@@ -224,6 +224,24 @@ test('the scene moves until nothing of it is on screen, and then starts again', 
   expect((await seconds())[0]).toBeLessThan(20)
 })
 
+test.describe('while the page still arrives', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('the hero already has its full height', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    const readHeight = async () => (await page.locator('[aria-labelledby="hero-heading"]').boundingBox())!.height
+    const html = await (await page.goto('/'))!.text()
+    const height = await readHeight()
+
+    // What a slow connection has sent so far. The artwork comes first in the page, and here half of it is there.
+    const body = html.slice(0, html.indexOf('data-layer="cashier"'))
+    await page.route('/', (route) => route.fulfill({ contentType: 'text/html', body }))
+    await page.goto('/')
+    await expect(page.locator('h1')).toHaveCount(0)
+    expect(await readHeight()).toBeCloseTo(height, 1)
+  })
+})
+
 test.describe('reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
