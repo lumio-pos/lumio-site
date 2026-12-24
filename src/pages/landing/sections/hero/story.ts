@@ -216,7 +216,7 @@ function sale(scene: HTMLElement) {
       [CODE + 1.45, { opacity: 0, transform: 'none' }],
       [LENGTH, { opacity: 0, transform: 'none' }],
     ]),
-    // Opens as a circle around the mark.
+    // Opens as a circle around the illustration.
     track(part('paid'), [
       [0, { clipPath: 'circle(0% at var(--mark))', opacity: 1 }],
       [PAID, { clipPath: 'circle(0% at var(--mark))', opacity: 1 }],
