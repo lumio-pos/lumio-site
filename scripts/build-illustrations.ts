@@ -107,7 +107,18 @@ const sources: Record<string, Source> = {
     root: 'Illustration/Site/Proof check',
     merge: { 'magnifier-arm': ['magnifier', 'arm'] },
   },
-  'cta-receipt-desktop': { root: 'Illustration/Site/CTA receipt desktop', filesOnly: ['rays', 'receipt', 'printer', 'owner', 'coffee'] },
+  'cta-receipt-desktop': {
+    root: 'Illustration/Site/CTA receipt desktop',
+    split: {
+      'counter-top': [
+        { id: 'coffee', from: 0, to: 5 },
+        { id: 'plant', from: 5 },
+      ],
+    },
+    // Her feet are behind the counter.
+    cutBelow: { owner: 740 },
+    filesOnly: ['sun', 'receipt', 'printer', 'owner', 'coffee', 'plant'],
+  },
   'cta-receipt-mobile': { root: 'Illustration/Site/CTA receipt mobile', filesOnly: ['receipt', 'printer'] },
   'back-office-login': { root: 'Illustration/Hero/Back-office login' },
   'something-went-wrong': { root: 'Illustration/Spot/Something went wrong' },

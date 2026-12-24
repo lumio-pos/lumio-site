@@ -68,6 +68,7 @@ Names match Figma. Each has only the variants and states that the site uses; add
 Button:       variant 'primary' | 'secondary' | 'ghost' | 'on-brand', size 'small' | 'large', fullWidth
 ButtonLink:   the same props plus the props of TanStack Link (to, hash, ...)
 NavLink:      a text link, with the props of TanStack Link
+Brand:        logo and name; Logo: the mark alone
 Container:    as; the content width and the gutters
 Text:         as, variant
 Icon:         name, size 16 | 24; decorative
@@ -94,7 +95,7 @@ To update artwork, export the component from Figma as SVG, replace its file in `
 
 The three product screens come from the components `Screenshot/Kasir sell`, `Screenshot/Owner home` and `Screenshot/Back-office home` in the Figma file `Site Lumio`. The PNG exports are in `src/assets/screens/source/`; `bun run build:screens` writes the AVIF and WebP files. The people, shops and numbers in them are examples.
 
-`public/og-image.png` (1200x630) is a picture of the hero artwork with the wordmark and the headline. It is made by hand, so replace it when the headline changes.
+`public/og-image.png` (1200x630) is a picture of the hero artwork with the logo and the headline. It is made by hand, so replace it when the headline changes. `favicon.svg`, `favicon.ico` (Google does not list SVG among the formats it shows) and `apple-touch-icon.png` come from `src/assets/logo/`.
 
 ## Motion
 

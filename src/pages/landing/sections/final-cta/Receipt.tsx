@@ -1,3 +1,4 @@
+import { Brand } from '@/components/ui/Brand'
 import { Text } from '@/components/ui/Text'
 import { receipt, type ReceiptLine } from '@/content/finalCta'
 import { classNames } from '@/lib/classNames'
@@ -8,9 +9,7 @@ export function Receipt() {
     <div className={styles.receipt}>
       <h3 className="visually-hidden">{receipt.heading}</h3>
       <div className={styles.header}>
-        <Text variant="subheading" className={styles.large}>
-          {receipt.title}
-        </Text>
+        <Brand className={styles.brand} />
         <Text variant="body-m" className={styles.subtitle}>
           {receipt.subtitle}
         </Text>
@@ -26,7 +25,7 @@ export function Receipt() {
       </div>
 
       <dl className={styles.block}>
-        <div className={classNames(styles.line, styles.total)}>
+        <div className={styles.line}>
           <Text as="dt" variant="title-l">
             {receipt.total.label}
           </Text>

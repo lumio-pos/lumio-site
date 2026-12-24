@@ -95,9 +95,4 @@
   .on-brand:focus-visible {
     outline-color: var(--color-bg-inverse);
   }
-
-  /* The site uses 28 here. The library component has 24. */
-  .on-brand.large {
-    --button-padding: 28px;
-  }
 }

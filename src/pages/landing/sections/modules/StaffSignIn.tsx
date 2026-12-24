@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useScene } from '@/components/motion'
 import { PinDots } from '@/components/ui/PinDots'
 import { StaffTile } from '@/components/ui/StaffTile'
+import { Text } from '@/components/ui/Text'
 import { staffModule } from '@/content/modules'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import styles from './StaffSignIn.module.css'
@@ -29,11 +30,16 @@ export function StaffSignIn() {
           <StaffTile key={person.initials} {...person} className={wideOnly ? styles.wideOnly : undefined} />
         ))}
       </div>
-      <PinDots
-        length={pin.length}
-        filled={scene === 'idle' || reduced ? pin.filled : typed}
-        className={styles.pin}
-      />
+      <div className={styles.pin} aria-hidden>
+        <Text variant="body-m" className={styles.owner}>
+          {pin.owner}
+        </Text>
+        <PinDots
+          length={pin.length}
+          filled={scene === 'idle' || reduced ? pin.filled : typed}
+          className={styles.dots}
+        />
+      </div>
     </div>
   )
 }

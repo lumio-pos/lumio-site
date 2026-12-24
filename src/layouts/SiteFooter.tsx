@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { Logo } from '@/components/ui/Brand'
 import { Container } from '@/components/ui/Container'
 import { NavLink } from '@/components/ui/NavLink'
 import { Text } from '@/components/ui/Text'
@@ -12,8 +13,11 @@ export function SiteFooter() {
     <footer className={styles.footer} data-sticky-cta="hide">
       <Container className={styles.content}>
         <div className={styles.brand}>
-          <p className={styles.wordmark}>{site.name}</p>
-          <Text variant="body-l">{site.tagline}</Text>
+          <Logo bevel />
+          <div className={styles.name}>
+            <p className={styles.wordmark}>{site.name}</p>
+            <Text variant="body-l">{site.tagline}</Text>
+          </div>
         </div>
         <div className={styles.groups}>
           {footerNav.map((group) => (

@@ -51,5 +51,5 @@ export const staffModule = {
     { initials: 'BS', name: 'Budi Santoso', role: 'Kasir', wideOnly: true },
     { initials: 'DL', name: 'Dewi Lestari', role: 'Manajer', wideOnly: false },
   ],
-  pin: { length: 6, filled: 4 },
+  pin: { owner: 'PIN Rina Marlina', length: 6, filled: 4 },
 } as const

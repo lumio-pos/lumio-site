@@ -1,8 +1,8 @@
+import { Brand } from '@/components/ui/Brand'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { Container } from '@/components/ui/Container'
 import { NavLink } from '@/components/ui/NavLink'
 import { headerCta, homeLink, productNav, signInNav } from '@/content/navigation'
-import { site } from '@/content/site'
 import { MobileMenu } from '@/layouts/MobileMenu'
 import styles from './SiteHeader.module.css'
 
@@ -11,7 +11,7 @@ export function SiteHeader() {
     <header className={styles.header}>
       <Container className={styles.content}>
         <NavLink {...homeLink} className={styles.wordmark}>
-          {site.name}
+          <Brand />
         </NavLink>
         <nav aria-label="Navigasi utama" className={styles.nav}>
           <ul className={styles.list}>

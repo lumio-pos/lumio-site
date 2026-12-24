@@ -1,5 +1,4 @@
 import printerDesktop from '@/assets/illustrations/cta-receipt-desktop/printer.svg'
-import rays from '@/assets/illustrations/cta-receipt-desktop/rays.svg'
 import printerMobile from '@/assets/illustrations/cta-receipt-mobile/printer.svg'
 import { useScene } from '@/components/motion'
 import { ButtonLink } from '@/components/ui/ButtonLink'
@@ -50,17 +49,18 @@ export function FinalCta() {
             </div>
           </div>
           <div className={styles.backdrop} aria-hidden="true">
-            <img src={rays} alt="" className={styles.rays} loading="lazy" />
+            <div className={styles.sun} />
           </div>
           <div className={styles.printer} aria-hidden="true">
             <picture>
-              <source media="(width >= 48rem)" srcSet={printerDesktop} width={500} height={260} />
-              <img src={printerMobile} alt="" width={386} height={130} className={styles.body} loading="lazy" />
+              <source media="(width >= 48rem)" srcSet={printerDesktop} width={500} height={184} />
+              <img src={printerMobile} alt="" width={366} height={130} className={styles.body} loading="lazy" />
             </picture>
             <div className={styles.owner} />
             <div className={styles.coffee} />
           </div>
         </div>
+        <div className={styles.plant} />
       </Container>
       <div className={styles.counter} />
     </section>

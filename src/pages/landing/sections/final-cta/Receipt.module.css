@@ -6,13 +6,21 @@
 
 .header {
   display: grid;
+  justify-items: center;
   gap: var(--space-4);
   text-align: center;
 }
 
 /* Figma uses the desktop size on mobile too. */
+.brand,
 .large {
   font: var(--text-site-desktop-subheading);
+}
+
+.brand {
+  --logo-size: 40px;
+
+  letter-spacing: var(--tracking-subheading);
 }
 
 .subtitle {
@@ -49,7 +57,7 @@
 .line {
   display: flex;
   flex-wrap: wrap;
-  align-items: start;
+  align-items: center;
   justify-content: space-between;
   column-gap: var(--space-8);
 }
@@ -57,10 +65,6 @@
 .line dt {
   flex: 1 1 6rem;
   text-wrap: balance;
-}
-
-.total {
-  align-items: center;
 }
 
 .value {

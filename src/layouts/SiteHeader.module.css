@@ -1,7 +1,7 @@
 /*
- * The full navigation appears at 54rem (864px): there it fits with 71px left between the links and the
- * buttons, more than the 48px between the wordmark and the links. MobileMenu, StickyCta and SiteFooter
- * change at the same width.
+ * The full navigation appears at 54rem (864px). Up to 64rem it has the small logo and less space between the
+ * links, so there is still more room before the buttons than between the logo and the links. MobileMenu,
+ * StickyCta and SiteFooter change at 54rem too.
  */
 
 /* The header has no background. A page that draws behind it pulls itself up by this height. */
@@ -73,10 +73,6 @@
 }
 
 @media (width >= 54rem) {
-  .wordmark {
-    font: var(--text-site-desktop-subheading);
-  }
-
   .nav {
     display: block;
     margin-left: var(--space-48);
@@ -84,7 +80,7 @@
 
   .list {
     display: flex;
-    gap: var(--space-16);
+    gap: var(--space-8);
     margin-inline: calc(-1 * var(--space-8));
   }
 
@@ -102,6 +98,18 @@
 
   .actions {
     gap: var(--space-8);
+  }
+}
+
+@media (width >= 64rem) {
+  .wordmark {
+    --logo-size: 40px;
+
+    font: var(--text-site-desktop-subheading);
+  }
+
+  .list {
+    gap: var(--space-16);
   }
 }
 

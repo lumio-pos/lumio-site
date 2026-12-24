@@ -15,10 +15,23 @@
 }
 
 .pin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8) var(--space-16);
+}
+
+.owner {
+  color: var(--color-text-secondary);
+}
+
+.dots {
   /* PinDots answers a key press in `base`. Here the dots tell a story, so they take longer. */
   --duration-base: var(--duration-slow);
 
-  justify-content: center;
+  /* On phones below 390 the dots move together first. Name, space and dots take 215px. */
+  gap: clamp(var(--space-8), (100cqi - 215px) / 5, var(--space-16));
 }
 
 /* Large text: a name does not fit in half the width. */

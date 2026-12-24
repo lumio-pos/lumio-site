@@ -13,7 +13,7 @@ Measured from Figma `Site Lumio` (`rxeRIw6wfwE05GZaNxiDE2`), page `0:1`, with re
 - Colors are Figma variable names. CSS: `text/primary` = `--color-text-primary`, `orange/500` = `--orange-500`.
 - **No raw hex exists on page `0:1`.** Every solid fill and stroke is bound to a variable, artwork included.
 - No annotations and no hidden layers on the page.
-- Copy checked again on 24 December 2026: every text in both frames and the sticky button is still the same. The site differs only in the mobile sign-up note, see A1 and A2 in section 12.
+- Checked again on 24 December 2026, after an update of the Figma file: logo in header, receipt and footer, shorter final section with new artwork, light footer, name in the PIN row. All other texts and sizes are the same. The site differs only in the mobile sign-up note, see A1 and A2 in section 12.
 
 ### Text styles
 
@@ -42,13 +42,13 @@ Plus Jakarta Sans. All page text uses a style, there are no local overrides.
 |---|---|---|---|---|---|
 | Hero | 0 | 940 | 0 | 1274 | `orange/50` |
 | Problem and solution | 940 | 1084 | 1274 | 1624 | `bg/inverse`, then D `bg/app` |
-| Features | 2024 | 2224 | 2898 | 3233.2 | `bg/app` |
-| A day in the shop | 4248 | 864 | 6131.2 | 765.33 | `bg/surface` |
-| How it works | 5112 | 971.41 | 6896.53 | 1479.12 | `bg/app` |
-| Social proof | 6083.41 | 1212 | 8375.65 | 1720.31 | `bg/surface` |
-| Final call to action | 7295.41 | 860 | 10095.96 | 1226 | `orange/500` |
-| Footer | 8155.41 | 292 | 11321.96 | 596 | `bg/inverse` |
-| Page | | 8447.41 | | 11917.96 | |
+| Features | 2024 | 2224 | 2898 | 3237.2 | `bg/app` |
+| A day in the shop | 4248 | 864 | 6135.2 | 765.33 | `bg/surface` |
+| How it works | 5112 | 971.41 | 6900.53 | 1479.12 | `bg/app` |
+| Social proof | 6083.41 | 1212 | 8379.65 | 1720.31 | `bg/surface` |
+| Final call to action | 7295.41 | 766 | 10099.96 | 1162 | `orange/500` |
+| Footer | 8061.41 | 292 | 11261.96 | 588 | `orange/50` |
+| Page | | 8353.41 | | 11849.96 | |
 
 ### Interactions wired in Figma
 
@@ -64,6 +64,16 @@ All are click, scroll to node, animated 400 ms, ease out.
 
 Nothing else has an interaction: not Masuk, any "Coba gratis" button, the mobile menu button, Daftar, Syarat layanan or Kebijakan privasi. There is no open state for the mobile menu. The only scroll container is the mobile timeline (horizontal). No layer is set to fixed.
 
+### Logo
+
+Component set `272:265` in the design system. A `neutral/900` tile with five `neutral/400` dots and one lit dot in `orange/500`, the same on light and dark surfaces. Sizes 48 and up have a bevel, 16 to 40 are flat: "Pick a Size instead of resizing, do not recolor."
+
+| Where | D | M |
+|---|---|---|
+| Header | 40 | 32 |
+| Receipt | 40 | 40 |
+| Footer | 80 | 80 |
+
 ---
 
 ## 1. Hero and header
@@ -77,7 +87,7 @@ D `8:157`, M `12:1743`. Surface `orange/50`, clips.
 | Box | 0,0 1440x80, over the illustration, no fill | 0,0 390x72, no fill |
 | Padding | 0 / 112* / 0 / 112* | 12 / 16 / 12 / 16 |
 | Alignment | space between, centered vertically | same |
-| Left | Wordmark 112,22, gap 48, nav (gap 32) | Wordmark 16,22 |
+| Left | Logo 112,20 40x40, gap 12, wordmark 82x36, gap 48, nav (gap 32) | Logo 16,20 32x32, gap 12, wordmark 65x28 |
 | Right | Masuk, gap 8, Coba gratis. Group 1116,20 212x40 | Coba gratis 192,16 122x40, gap 12, menu button 326,12 48x48 |
 
 | Text | Style | Color |
@@ -381,7 +391,7 @@ Cup and list are centered on each other. Layers: backdrop, shadow, straw, glass,
 | Tile width, gap | 208, gap 16 | 149, gap 12 |
 | Tiles to PIN | 24 | 20 |
 
-PIN: six `PinDot`, 16x16, gap 16, row 176 wide, centered. Four Filled (`text/primary`), two Empty (`border/control` 2 inside).
+PIN: "PIN Rina Marlina" (`body-m`, `text/secondary`), gap 16, then six `PinDot`, 16x16, gap 16. Row 295 wide, 20 high, centered. Four Filled (`text/primary`), two Empty (`border/control` 2 inside).
 
 ---
 
@@ -537,15 +547,15 @@ D `10:1932`, M `13:3064`. Surface `orange/500`.
 
 ### Layout
 
-| | D (absolute, 1440x860, clips) | M |
+| | D (absolute, 1440x766, clips) | M |
 |---|---|---|
-| Message | Section 112,168, 559x464, gap 32 | Padding 64/0/0/0 on the section, 0/16 on the message, gap 24 |
+| Message | Section 112,138, 559x464, gap 32 | Padding 64/0/0/0 on the section, 0/16 on the message, gap 24 |
 | Headline to lead | 24 | 16 |
 | Headline box | 559x252 | 358x150 |
 | Lead box | 520x64, 2 lines | 358x84, 3 lines |
-| Button | 219x56 | 358x56 |
+| Button | 211x56 | 358x56 |
 | Button to note | 16 | 12 |
-| Receipt area | Illustration at 0,0, scale 1 | Gap 40, frame 390x760 at section 0,466, clips |
+| Receipt area | Illustration at 0,0, scale 1 | Gap 40, frame 390x696 at section 0,466, clips |
 
 | Text | Style | Color |
 |---|---|---|
@@ -556,31 +566,32 @@ D `10:1932`, M `13:3064`. Surface `orange/500`.
 | **D:** Tanpa kartu kredit. Daftar dengan email dan nama usaha. | `body-m` | `text/primary` |
 | **M:** Tanpa kartu kredit, cukup daftar lewat email. | `body-m` | `text/primary` |
 
-Button: local component `Button / On brand` (`10:1403`). 56 high, padding 0/28*, `bg/inverse`, r12*. Primary action on an `orange/500` surface, where Button Primary has no contrast. The design system has it too, as `ButtonOnBrand`, with a side padding of 24. **The site follows the site frame: 28.** Hover, pressed and focus are chosen in code: `neutral/800`, `neutral/700`, and a ring in `bg/inverse`.
+Button: `ButtonOnBrand`. 56 high, padding 0/24, `bg/inverse`, r12. Primary action on an `orange/500` surface, where Button Primary has no contrast. Hover, pressed and focus are chosen in code: `neutral/800`, `neutral/700`, and a ring in `bg/inverse`.
 
 ### Illustration
 
 | Layer, back to front | D x,y (section) | D size | M x,y (frame) | M size |
 |---|---|---|---|---|
-| rays | 474.8,94.8 | 950.4x950.4 | -35,370 | 460x460 |
-| receipt | 760,70 | 380x520 | 24,20 | 342x600 |
-| printer | 700,570 | 500x260 | 2,600 | 386x130 |
-| counter | 0,830 | 1440x30 | 0,730 | 390x30 |
-| owner | 1105.95,436.4 | 248.05x399.6 | **none** | |
-| coffee | 1354.3,756.6 | 39.4x73.4 | **none** | |
+| sun | 610,270 | 940x940, `orange/400` | **none** | |
+| receipt | 760,56 | 380x520 | 24,20 | 342x540 |
+| printer | 700,556 | 500x184 | 12,540 | 366x130 |
+| counter | 0,740 | 1440x26 | 0,670 | 390x26 |
+| owner | 1105,422 | 236x318 | **none** | |
+| coffee | 1354,666 | 40x74 | **none** | |
+| plant | 35,668 | 46x72 | **none** | |
 
-- The printer covers the receipt's lower end: from y 570 on D (receipt runs to 590), from y 600 on M (receipt runs to 620).
-- The rays circle passes behind the end of the D headline and lead.
-- In the render the counter has the footer's color, so it reads as the start of the footer.
-- D: the owner's hand (x from 1105.95) reaches 34 over the receipt's edge and ends 2 right of the text column (1104).
+- The printer covers the receipt's lower end, 20 on both.
+- The center of the sun is on the counter, so only its upper half shows.
+- The counter is 20 `neutral/900` and a front edge of 6 `neutral/800`.
+- D: the owner's hand (x from 1105) reaches 35 over the receipt's edge and ends 2 right of the text column (1104).
 
 ### Receipt text (real text over the artwork)
 
-D: section 796,116, 308x444. M: frame 44,68, 302x444. Gap 20 between blocks. Same content and same styles on both.
+D: section 796,102, 308x448. M: frame 44,68, 302x448. Gap 20 between blocks. Same content and same styles on both.
 
 | Block | Left | Right |
 |---|---|---|
-| Header, centered, gap 4 | Lumio, **28/36 on D and M**, `text/primary` | |
+| Header, centered, gap 4 | Logo 40, gap 12, Lumio, **28/36 on D and M**, `text/primary` | |
 | | Masa coba 30 hari, semua fitur, `body-m`, `text/secondary` | |
 | Dashed line | | |
 | Lines, gap 12 | Kasir di tablet | termasuk |
@@ -594,33 +605,33 @@ D: section 796,116, 308x444. M: frame 44,68, 302x444. Gap 20 between blocks. Sam
 | Dashed line | | |
 | Total, centered vertically | Total hari ini, `title-l` | Rp 0, **28/36 on D and M** |
 
-- Lines: left `body-l`, right `label`, both `text/primary`. Rows are space between and **top aligned**, see inconsistency B1.
+- Lines: left `body-l`, right `label`, both `text/primary`. Rows are space between and centered.
 - Dashed line: `neutral/300`, 2 wide, dash 4, gap 6. It takes no height in the layout.
 
 ---
 
 ## 8. Footer
 
-D `10:2027`, M `13:3122`. Surface `bg/inverse`.
+D `10:2027`, M `13:3122`. Surface `orange/50`.
 
 | | D | M |
 |---|---|---|
 | Padding | 64/112*/64/112* | 48/16/48/16, gap 40 |
-| Structure | Brand 320 left, links right (406 wide, ends at 1328), space between, top aligned | Brand, links, copyright stacked |
-| Brand gap | 12 | 12 |
+| Structure | Brand 400 left, links right (406 wide, ends at 1328), space between, top aligned | Brand, links, copyright stacked |
+| Brand | Logo 80, gap 20, name and description (292 wide, gap 4), centered. Copyright 24 below | Logo 80, gap 20, name and description (258 wide, gap 4), centered |
 | Link columns | Three in a row, gap 64 | Wrap, gap 48 across, 32 down. Produk and Akun in row 1, Ketentuan in row 2 |
 | Gap in a column | 12 | 16 |
-| Copyright | Inside Brand, under the description | Last item of the footer |
+| Copyright | Inside Brand, under the logo | Last item of the footer |
 
 | Text | Style | Color |
 |---|---|---|
-| Lumio | `subheading` | `text/on-inverse` |
-| Aplikasi kasir untuk kedai kopi, rumah makan, dan toko. | `body-l`, 2 lines | `neutral/300` |
-| © 2026 Lumio | `body-m` | `neutral/300` |
-| Produk · Akun · Ketentuan (column titles) | `label` | `text/on-inverse` |
-| Fitur · Sehari di toko · Cara mulai · Harga | `body-l` | `neutral/300` |
-| Daftar · Masuk | `body-l` | `neutral/300` |
-| Syarat layanan · Kebijakan privasi | `body-l` | `neutral/300` |
+| Lumio | `subheading` | `text/primary` |
+| Aplikasi kasir untuk kedai kopi, rumah makan, dan toko. | `body-l`, 2 lines | `text/secondary` |
+| © 2026 Lumio | `body-m` | `text/secondary` |
+| Produk · Akun · Ketentuan (column titles) | `label` | `text/primary` |
+| Fitur · Sehari di toko · Cara mulai · Harga | `body-l` | `text/secondary` |
+| Daftar · Masuk | `body-l` | `text/secondary` |
+| Syarat layanan · Kebijakan privasi | `body-l` | `text/secondary` |
 
 ---
 
@@ -679,7 +690,7 @@ Library instances on the page change only properties (label, message, name and s
 | Badge | Tone Success | Neutral |
 | StaffTile, PinDot | Size of the tile only | |
 
-Local components of the site file: `Button / On brand` (the library has its own version, see section 7), `Device/Tablet`, `Device/Phone`, `Device/Laptop`, `Screenshot/*`, `Illustration/Site/*`.
+Local components of the site file: `Device/Tablet`, `Device/Phone`, `Device/Laptop`, `Screenshot/*`, `Illustration/Site/*`.
 
 ---
 
@@ -704,7 +715,6 @@ In A1, the M text says email is enough. How it works, step 1, asks for "nama usa
 
 | # | Where | Observed |
 |---|---|---|
-| B1 | Final receipt, D and M | Rows are top aligned. Left text has line height 24, right text 20, same font size, so **the right value sits 2 px higher than the left text** (render: 233 against 235). The same pairing in the Shift close panel is centered, and lines up |
 | B2 | Final receipt, total row | Centered boxes, so the 22 px label's baseline is 2 px above the 28 px amount's (render: 551 against 553) |
 | B3 | Header | Centered boxes. The wordmark's baseline is 4 px below the nav's on D (51 against 47), 2 px below the button's on M (45 against 43) |
 | B4 | Features, web screen | The laptop stands 4 above the table on D (base ends at 672, table starts at 676) and 2.16 above it on M. Tablet and phone stand on the table |
@@ -719,7 +729,6 @@ In A1, the M text says email is enough. How it works, step 1, asks for "nama usa
 | C2 | 96, 120, 128 | D section paddings: Problem 96 top and bottom, Features 120 bottom, How 128 top and bottom, Proof 96 top and 128 bottom |
 | C3 | D section top padding varies | Problem 96, Features 64, Day 112, How 128, Proof 96. M is 64 everywhere except the footer (48) |
 | C4 | 5 | Gap between receipts on M |
-| C5 | 28 | Side padding of `Button / On brand`. `ButtonOnBrand` and the other Large buttons of the library have 24, so with the same label it is 219 wide against 211 |
 | C6 | 12, 24, 64, and all four sticky CTA paddings | On the scale but typed: Day card gap and text padding on M, Proof header bottom padding on D, sticky CTA |
 | C7 | Whole testimonial page | No spacing is bound, and 72 is off the scale |
 | C8 | r300, r110, r9, r6, r1.2 | Backdrops, tablet screen, ticket clip, menu bars |
@@ -741,7 +750,7 @@ In A1, the M text says email is enough. How it works, step 1, asks for "nama usa
 |---|---|
 | E1 | Step 2, D: "Kentang Goreng" wraps, so that row is 56 high and the others 55.71 |
 | E2 | The receipt row "Setelah 30 hari, per outlet" holds an empty text node on the right |
-| E3 | Section heights on D and M have fractions (971.41, 3233.2, 765.33 and so on), because artwork is scaled |
+| E3 | Section heights on D and M have fractions (971.41, 3237.2, 765.33 and so on), because artwork is scaled |
 | E4 | Hero, D: the screenshot frame is 176.25 high, the artwork's white screen 176 |
 | E5 | Baked into the screenshots: the web and phone screens both show 14.32, the web says "Selamat sore" and the phone "Selamat siang" |
 | E6 | Some layer names carry older copy than the text, for example `8:1054` "Selisih langsung kelihatan" against the text "Selisih kas ketahuan". Take copy from the text, never from layer names |

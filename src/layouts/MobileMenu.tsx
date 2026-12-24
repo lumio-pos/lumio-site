@@ -1,9 +1,9 @@
 import { useRouter } from '@tanstack/react-router'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { Brand } from '@/components/ui/Brand'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { NavLink } from '@/components/ui/NavLink'
 import { headerCta, homeLink, productNav, signInNav } from '@/content/navigation'
-import { site } from '@/content/site'
 import styles from './MobileMenu.module.css'
 
 /** From this width the header shows every link. Same value as in the CSS of the header. */
@@ -105,7 +105,7 @@ export function MobileMenu() {
         <div className={styles.panel}>
           <div className={styles.top}>
             <NavLink {...homeLink} className={styles.wordmark} onClick={follow}>
-              {site.name}
+              <Brand />
             </NavLink>
             <button ref={closeButtonRef} type="button" className={styles.toggle} aria-label="Tutup menu" onClick={closeOnClick}>
               <Bars />

@@ -22,7 +22,6 @@ export const finalCta = {
 export const receipt = {
   /** For screen readers, not in Figma. The link "Harga" leads here, and the heading does not say so. */
   heading: 'Rincian harga',
-  title: 'Lumio',
   subtitle: 'Masa coba 30 hari, semua fitur',
   included: [
     { label: 'Kasir di tablet', value: 'termasuk' },
@@ -40,7 +39,6 @@ export const receipt = {
   total: { label: 'Total hari ini', value: 'Rp\u00a00' },
 } as const satisfies {
   heading: string
-  title: string
   subtitle: string
   included: readonly ReceiptLine[]
   afterTrial: { title: string; prices: readonly ReceiptLine[] }
