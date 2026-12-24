@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Icon } from '@/components/ui/Icon'
 import { backToTop } from '@/content/navigation'
-import { observe } from '@/hooks/useInView'
+import { observe } from '@/lib/observe'
 import { prefersReducedMotion } from '@/lib/prefersReducedMotion'
 import styles from './BackToTop.module.css'
 

@@ -140,8 +140,8 @@ export const illustrations = {
       { id: 'tapping-arm', src: heroDesktopTappingArm, x: 63.8889, y: 60.9574, width: 10.625, height: 8.7234 },
       { id: 'customer-front-shadow', src: heroDesktopCustomerFrontShadow, x: 84.3056, y: 96.5957, width: 14.4444, height: 1.7021 },
       { id: 'customer-back-shadow', src: heroDesktopCustomerBackShadow, x: 94.4444, y: 95.8511, width: 9.7222, height: 1.4894 },
-      { id: 'customer-back', src: heroDesktopCustomerBack, x: 93.4722, y: 53.1915, width: 9.5833, height: 43.4043 },
-      { id: 'customer-front', src: heroDesktopCustomerFront, x: 83.1944, y: 51.9149, width: 12.4306, height: 45.7447 },
+      { id: 'customer-back', src: heroDesktopCustomerBack, x: 94.375, y: 53.1915, width: 9.5139, height: 43.4043 },
+      { id: 'customer-front', src: heroDesktopCustomerFront, x: 83.1944, y: 51.9149, width: 14.9306, height: 45.7447 },
     ],
     slots: [
       { id: 'screen', after: 'tablet', x: 46.4583, y: 51.1702, width: 19.5833, height: 18.75, radius: '3.1915% / 5.1064%' },

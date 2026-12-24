@@ -92,13 +92,17 @@ The only section that keeps moving. It has no stop button, by choice, so it does
 
 | | |
 |---|---|
-| Story | The cashier taps the tablet, turns to the customer and hands over the coffee, and the customer takes it. Then both only blink and move their heads a little. 12s, repeats. The steam rises slowly all the time. |
-| Built with | Two Lottie animations, `src/assets/animations/hero-cashier.json` and `hero-customer.json`, made from the Figma artwork in Lottie Creator. The tap is CSS, because the arm lies over the counter and the tablet. It starts again with every round of the animation. |
-| Start | When half of the cashier is on screen, the page has loaded and the browser is idle. The player and both animations are one file that only this moment downloads. Until then, and when that fails, the still artwork is there. The first and the last frame of the animations are the artwork, so nothing jumps. |
+| Story | One sale, 18s, repeats. It starts with the Figma artwork. |
+| 0s to 4s | The cashier taps "Bayar". The screen shows the QR code, the customer holds up a phone, and the payment succeeds. |
+| 4s to 8s | The customer takes the coffee, turns and walks out to the right. The cashier waves, and starts a new order. |
+| 9s to 15s | The next customer walks in from the right and orders. The cashier taps five times. With each tap a circle marks the place, the product turns orange, and the order gets a line and a new total. |
+| 15s to 18s | The cashier lifts the next coffee. The last frame is the artwork again, so nothing jumps. |
+| Built with | `story.ts` holds all times. The two people are Lottie animations, `src/assets/animations/hero-cashier.json` and `hero-customer.json`, made from the Figma artwork in Lottie Creator. The screen, the tapping arm and the way of the customer use the Web Animations API, with the same length, and one of these animations is the clock of the two people. |
+| Start | When half of the cashier is on screen, the page has loaded and the browser is idle. Only then the player, the animations and the pictures of the sale download. Until then, and when one of them fails, the still artwork is there. |
 | Pause | Off screen. |
-| Tap | 900ms after the start. `tapping-arm` lifts 3° at the shoulder, lands, and presses 2px together with `tablet` and its screen. Lift and landing `--duration-slow` each, press `--duration-base` each way. |
+| Small screens | The artwork has no customer there. The first one walks in when it is time to pay. A phone shows only an arm. |
 | Lamps | They sway once: 0°, 1.6°, -1°, 0.5°, 0°. 3s, 150ms apart. Their light goes on with a flicker, then breathes, with one short double dip every 9s. Not in Figma, so it exists only with motion on. |
-| Customers | From 75rem. `customer-back` breathes: 0.5% in height (2px) from the feet, 4s. |
+| Second customer | From 75rem. Stays in line, and breathes: 0.5% in height (2px) from the feet, 4s. |
 
 A flicker can be harmful. Keep it to two dips in a second (WCAG 2.3.1 allows three flashes), on a small part of the screen, and never darker than half of the light.
 
@@ -194,7 +198,7 @@ The old page fades out above the complete new page, `--duration-base`, `--ease-o
 
 ## 5. Primitives
 
-Import from `@/components/motion`. Hooks: `@/hooks/useInView`, `@/hooks/useReducedMotion`, `@/hooks/useMediaQuery`.
+Import from `@/components/motion`. `observe` in `@/lib/observe` tells when an element is on screen. Hooks: `@/hooks/useReducedMotion`, `@/hooks/useMediaQuery`.
 
 ```tsx
 <Reveal>…</Reveal>             // a div that rises 24px and fades in
@@ -203,7 +207,6 @@ Import from `@/components/motion`. Hooks: `@/hooks/useInView`, `@/hooks/useReduc
 
 const { ref, scene } = useScene()        // 'idle' | 'waiting' | 'shown', plays once
 const { ref, ambient } = useAmbient()    // 'on' | 'off', for the one quiet movement of a section
-const { ref, inView } = useInView({ threshold: 0.8 })   // true from the first time on
 const reduced = useReducedMotion()
 ```
 
@@ -235,7 +238,7 @@ How the start state stays safe:
 
 CSS does almost all of the plan: keyframes for the lamps, `animation-timeline` for the two scroll-linked moments, `position: sticky` for the receipt on phones, `--ease-spring` for the pops, and one small `requestAnimationFrame` loop in `CountUp`. So there is no `MotionProvider` and no `motion` package.
 
-The exception is the two people in the hero. Eyes, arms and steam need shapes that bend and a timeline that someone can edit, and `lottie-web` plays that. The site uses its light build (SVG only, no expressions), about 50 KB compressed with both animations, and downloads it after the page is ready.
+The exception is the two people in the hero. Eyes, arms and steam need shapes that bend and a timeline that someone can edit, and `lottie-web` plays that. The site uses its light build (SVG only, no expressions), and downloads it after the page is ready: about 58 KB compressed, with both animations and the times of the story.
 
 ## 6. References
 

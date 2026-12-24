@@ -90,13 +90,15 @@ Each Figma illustration is split into its own named layers (`lamp-1`, `cashier`,
 
 Always decorative (`alt=""`, `aria-hidden`). The screenshot inside `DeviceTablet`, `DevicePhone` and `DeviceLaptop` can have an `alt`.
 
-To update artwork, export the component from Figma as SVG, replace its file in `src/assets/illustrations/source/`, and run `bun run build:illustrations`. The final call to action uses single layers as files, because its receipt holds real text.
+To update artwork, export the component from Figma as SVG, replace its file in `src/assets/illustrations/source/`, and run `bun run build:illustrations`. An export leaves out what lies wholly outside the canvas, and the hero shows that on a wide screen: keep the paths `Edge_1` to `Edge_11` in `hero-desktop.svg`, or take their outlines from Figma again. The final call to action uses single layers as files, because its receipt holds real text.
 
 ## Screenshots
 
 The three product screens come from the components `Screenshot/Kasir sell`, `Screenshot/Owner home` and `Screenshot/Back-office home` in the Figma file `Site Lumio`. The PNG exports are in `src/assets/screens/source/`; `bun run build:screens` writes the AVIF and WebP files. The people, shops and numbers in them are examples.
 
-`src/assets/animations/` holds the cashier and the customer of the hero as Lottie files. Their source is the document `lumio-hero` in the Lottie Creator account of the owner. They are drawn over the still artwork, so when that artwork changes in Figma, the animations must be made again. `HeroScene.tsx` says which part of each animation covers its still layer.
+The hero also shows one sale, step by step. Its screens are `Screenshot/Kasir sell, empty order`, `Kasir sell, 2 items` to `4 items`, `Kasir pay, QRIS` and `Kasir pay, received`. The design system has no pattern for a payment by QRIS, so the last two are our own layout of its components. They must follow the app when it has these screens. The QR code is a drawing that no reader accepts.
+
+`src/assets/animations/` holds the cashier and the customer of the hero as Lottie files. Their source is the document `lumio-hero` in the Lottie Creator account of the owner. They are drawn over the still artwork, so when that artwork changes in Figma, the animations must be made again. They last as long as the story in `story.ts`, which moves everything else: a change of the times there needs the same change in Lottie Creator. `HeroScene.tsx` says which part of each animation covers its still layer.
 
 `public/og-image.png` (1200x630) is a picture of the hero artwork with the logo and the headline. It is made by hand, so replace it when the headline changes. `favicon.svg`, `favicon.ico` (Google does not list SVG among the formats it shows) and `apple-touch-icon.png` come from `src/assets/logo/`.
 

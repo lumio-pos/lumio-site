@@ -1,5 +1,3 @@
-import { useCallback, useState, type RefCallback } from 'react'
-
 export interface ViewOptions {
   /** Grows or shrinks the area that counts as "in view", like a CSS margin. */
   rootMargin?: string
@@ -52,24 +50,4 @@ export function observe(target: Element, options: ViewOptions, listener: Listene
     listeners.delete(target)
     observer.unobserve(target)
   }
-}
-
-/** Turns true the first time the element is in view, and stays true. */
-export function useInView({ rootMargin, threshold }: ViewOptions): { ref: RefCallback<Element>; inView: boolean } {
-  const [inView, setInView] = useState(false)
-
-  const ref = useCallback(
-    (node: Element | null) => {
-      if (!node) return
-      const stop = observe(node, { rootMargin, threshold }, (entry) => {
-        if (!entry.isIntersecting) return
-        setInView(true)
-        stop()
-      })
-      return stop
-    },
-    [rootMargin, threshold],
-  )
-
-  return { ref, inView }
 }

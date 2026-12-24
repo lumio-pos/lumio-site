@@ -1,5 +1,5 @@
 import { useCallback, useState, type RefCallback } from 'react'
-import { observe, type ViewOptions } from '@/hooks/useInView'
+import { observe, type ViewOptions } from '@/lib/observe'
 
 /**
  * `idle`: first render, no JavaScript, or already on screen when the page opened. Shows the final state.
