@@ -110,7 +110,7 @@ Layer names are those in `src/assets/illustrations/`. "Final" means the Figma fr
 
 | | |
 |---|---|
-| Entrance | Laptop, tablet and phone rise 24px onto the table, 100ms apart from 75rem. `--duration-reveal`, `--ease-out`. |
+| Entrance | Laptop, tablet and phone rise 24px onto the table, 100ms apart from 75rem. `--duration-reveal`, `--ease-out`. Share 50%. |
 | Answer | From 75rem a caption brings its device to the front, 3% larger, `--duration-slow`. A pointer or keyboard focus previews it, a click keeps it. The caption presses to 98% like a button. |
 
 ### Feature cards
@@ -138,7 +138,7 @@ Layer names are those in `src/assets/illustrations/`. "Final" means the Figma fr
 |---|---|
 | Signature | From 48rem a line draws from step 1 to step 3 with the scroll. Its end stays at 60% of the screen height. |
 | Trigger | `animation-timeline`, behind `@supports`. Other browsers draw it once, 1.2s. |
-| End point | The code is uncovered from left to right after 150ms, then the "Kasir A terhubung" badge pops at 650ms. Share 60%. |
+| End point | The code is uncovered from left to right after 150ms, then the "Kasir A terhubung" badge pops at 650ms. Share 60% of the whole screen, without the margin at the bottom, so the empty panel never waits in full view. |
 | Rest | The example panels use the plain reveal. The heading does not, because step 1 stands next to it and is still. |
 
 ### Proof

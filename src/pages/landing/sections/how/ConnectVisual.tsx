@@ -4,7 +4,8 @@ import { Text } from '@/components/ui/Text'
 import { howExamples } from '@/content/how'
 import styles from './ConnectVisual.module.css'
 
-const MOSTLY_VISIBLE = { threshold: 0.6 }
+/** Without the usual margin: the panel is empty until it starts, so it may not wait while it is in full view. */
+const MOSTLY_VISIBLE = { threshold: 0.6, rootMargin: '0px' }
 
 export function ConnectVisual() {
   const { ref, scene } = useScene(MOSTLY_VISIBLE)

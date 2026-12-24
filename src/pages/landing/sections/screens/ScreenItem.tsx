@@ -16,6 +16,9 @@ const sizes: Record<ScreenId, string> = {
   phone: '(width >= 75rem) 210px, (width >= 40rem) 25vw, 51vw',
 }
 
+/** The devices are tall: at the first pixel they would rise below the screen. */
+const HALF_VISIBLE = { threshold: 0.5 }
+
 type ScreenItemProps = (typeof screens.captions)[number] & {
   /** Kept in front by a click. */
   pressed: boolean
@@ -26,7 +29,7 @@ type ScreenItemProps = (typeof screens.captions)[number] & {
 }
 
 export function ScreenItem({ id, icon, title, text, screenAlt, pressed, active, onPreview, onToggle }: ScreenItemProps) {
-  const { ref, scene } = useScene()
+  const { ref, scene } = useScene(HALF_VISIBLE)
   const Device = devices[id]
 
   // Mounted on first use and kept, so it can fade out too. Most visitors never need it.
