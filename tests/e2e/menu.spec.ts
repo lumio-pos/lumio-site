@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, expectAt, open, pressTab, readScrollY, scrollTo, test } from './support'
+import { expect, expectAt, open, pressTab, readScrollY, scrollTo, settled, smoothWheelReady, test } from './support'
 
 const openButton = (page: Page) => page.getByRole('button', { name: 'Buka menu' })
 const menu = (page: Page) => page.getByRole('dialog', { name: 'Menu' })
@@ -36,11 +36,13 @@ test('keyboard: opens, keeps focus inside, and Escape gives focus back', async (
   await expect(openButton(page)).toBeFocused()
 })
 
-test('the cross and the area next to the menu close it, and the page behind stays still', async ({ page, browserName, isMobile }) => {
+test('the cross and the area next to the menu close it, and the page behind stays still', async ({ page, browserName, isMobile, hasTouch }) => {
+  if (!hasTouch) await smoothWheelReady(page)
   await openButton(page).click()
   await page.mouse.move(100, 300)
   // Playwright has no wheel in mobile WebKit.
   if (!(browserName === 'webkit' && isMobile)) await page.mouse.wheel(0, 600)
+  await settled(page)
   await menu(page).getByRole('button', { name: 'Tutup menu' }).click()
   await expect(menu(page)).toBeHidden()
   expect(await readScrollY(page)).toBe(0)

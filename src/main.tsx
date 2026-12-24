@@ -2,6 +2,7 @@ import { RouterProvider, type RegisteredRouter } from '@tanstack/react-router'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { setupNavigationEffects } from '@/lib/navigationEffects'
+import { setupSmoothWheel } from '@/lib/smoothWheel'
 import { createSiteRouter } from '@/router'
 import '@/styles/index.css'
 
@@ -21,12 +22,14 @@ async function hydrate(root: HTMLElement) {
     router.update({ ...router.options, scrollRestoration: true })
   })
   setupNavigationEffects(router, { hydrated: true })
+  setupSmoothWheel(router)
   hydrateRoot(root, <App router={router} />)
 }
 
 function render(root: HTMLElement) {
   const router = createSiteRouter()
   setupNavigationEffects(router)
+  setupSmoothWheel(router)
   createRoot(root).render(<App router={router} />)
 }
 

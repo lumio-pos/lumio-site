@@ -181,6 +181,16 @@ A flicker can be harmful. Keep it to two dips in a second (WCAG 2.3.1 allows thr
 
 Fades in and rises 8px, `--duration-base`, `--ease-out`, once 128px of the footer is on screen, and leaves the same way. A click scrolls smoothly to the top. With reduced motion it jumps.
 
+### Mouse wheel
+
+A wheel moves the page in steps. [Lenis](https://github.com/darkroomengineering/lenis) turns them into one glide (`src/lib/smoothWheel.ts`).
+
+| | |
+|---|---|
+| Where | Only with a mouse or a trackpad, and not with reduced motion. It downloads after the page is ready, and never on a phone. |
+| What ends a glide | A click, a key, the scrollbar, and a new page. |
+| What stays with the browser | Keys, links to a section, sideways movement, the open menu, and every wheel movement while the page is zoomed in with two fingers. |
+
 ### Route changes
 
 The old page fades out above the complete new page, `--duration-base`, `--ease-out`. Pixels that are the same on both pages do not change, so the header stays still. Section links on the same page scroll and do not fade. Styles: `src/components/motion/viewTransitions.css`.
@@ -200,8 +210,8 @@ The old page fades out above the complete new page, `--duration-base`, `--ease-o
 | PIN tiles that can be chosen | It looks like a sign-in and does nothing. A button must do what it promises. |
 | A ripple or glow on the tablet | It would add artwork that Figma does not have. |
 | A strong or steady flicker of the lamps | Unpleasant, and a risk for people sensitive to flashes. The hero has a mild one, see there. |
-| Parallax and pinned sections | They take over the scroll and work badly on phones. |
-| Text split into letters or words | Slower to read, and worse for screen readers. |
+| Parallax and pinned sections | They take over the scroll and work badly on phones. A smooth wheel does not: the page still goes exactly as far as the wheel asks. |
+| Text split into letters or words | Slower to read, and worse for screen readers. Lines are enough, and the text is one piece again after 1 to 1.3 seconds. |
 | Lamps that swing all the time | They would draw the eye away from the coffee. |
 | Hover effects on feature cards | They are not links. |
 | Replaying entrances when scrolling back | The visitor is re-reading and should not wait again. |
@@ -213,6 +223,8 @@ Import from `@/components/motion`. `observe` in `@/lib/observe` tells when an el
 ```tsx
 <Reveal>…</Reveal>             // a div that rises 24px and fades in
 <RevealGroup>…</RevealGroup>   // a ul whose items fade in 80ms apart, up to 8 steps
+<RiseLines>{text}</RiseLines>    // inside a heading: its lines rise one after another
+<Lines lines={lines} />        // the same for lines that are known beforehand, at the first paint
 <CountUp value={1232000} format={formatRupiah} scene={scene} delay={0} duration={600} />
 
 const { ref, scene } = useScene()        // 'idle' | 'waiting' | 'shown', plays once
@@ -223,8 +235,6 @@ const reduced = useReducedMotion()
 A custom entrance in a section:
 
 ```tsx
-<RiseLines>{text}</RiseLines>    // inside a heading: its lines rise one after another
-<Lines lines={lines} />        // the same for lines that are known beforehand, at the first paint
 <ol ref={ref} className={styles.receipts} data-scene={scene}>
 ```
 
@@ -244,17 +254,19 @@ How the start state stays safe:
 - After mount the observer measures once. Only a block below the screen becomes `waiting`. A block that is already visible stays `idle`, so it neither flashes nor delays the largest paint.
 - The hidden style also needs `html[data-motion='on']`, which the script in the head of `index.html` sets when reduced motion is off.
 
+`RiseLines` splits its text only for the length of the animation, so the HTML, search engines, copied text and a turned phone never meet the split. `Lines` stays split, so it is only for breaks that belong to the design. A section with a heading and a text below it uses `SectionIntro` from `@/components/ui`, which has both movements.
+
 `CountUp` keeps the final text in the page for screen readers and for the width. The running number is drawn on top, aligned to the right, with tabular numerals, and is hidden from screen readers. It follows the `scene` of its parent, so several parts can start together.
 
-### Why there is only one animation library
+### Why there are only two libraries
 
 CSS does almost all of the plan: keyframes for the lamps, `animation-timeline` for the two scroll-linked moments, `position: sticky` for the receipt on phones, `--ease-spring` for the pops, and one small `requestAnimationFrame` loop in `CountUp`. So there is no `MotionProvider` and no `motion` package.
 
-The exception is the people in the hero. Eyes, arms and steam need shapes that bend and a timeline that someone can edit, and `lottie-web` plays that. The site uses its light build (SVG only, no expressions), and downloads it after the page is ready: about 65 KB compressed, with the three animations and the times of the story.
+The first exception is the people in the hero. Eyes, arms and steam need shapes that bend and a timeline that someone can edit, and `lottie-web` plays that. The site uses its light build (SVG only, no expressions), and downloads it after the page is ready: about 65 KB compressed, with the three animations and the times of the story.
+
+The second is the mouse wheel. CSS cannot smooth it, and `lenis` (7 KB compressed) knows the differences between browsers, wheels and trackpads. It is not used for anything else: links to a section use the smooth scroll of the browser, which also works on a phone.
 
 ## 6. References
-
-`RiseLines` splits its text only for the length of the animation, so the HTML, search engines, copied text and a turned phone never meet the split. `Lines` stays split, so it is only for breaks that belong to the design. A section with a heading and a text below it uses `SectionIntro` from `@/components/ui`, which has both movements.
 
 The ideas in the third column are our own. They were prompted by the title, tags or description of these references, not by the animations, which **were not watched**. So the table does not say what a reference looks like.
 
