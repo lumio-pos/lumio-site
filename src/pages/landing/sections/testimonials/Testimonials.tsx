@@ -1,5 +1,6 @@
 import { RevealGroup } from '@/components/motion'
 import { Container } from '@/components/ui/Container'
+import { SectionIntro } from '@/components/ui/SectionIntro'
 import { Text } from '@/components/ui/Text'
 import { testimonials, testimonialsIntro, type Testimonial } from '@/content/testimonials'
 import styles from './Testimonials.module.css'
@@ -13,12 +14,12 @@ export function Testimonials() {
   return (
     <section aria-labelledby={headingId} className={styles.section}>
       <Container className={styles.header}>
-        <Text as="h2" id={headingId} variant="heading">
-          {testimonialsIntro.heading}
-        </Text>
-        <Text variant="lead" className={styles.secondary}>
-          {testimonialsIntro.lead}
-        </Text>
+        <SectionIntro
+          headingId={headingId}
+          heading={testimonialsIntro.heading}
+          lead={testimonialsIntro.lead}
+          leadClassName={styles.secondary}
+        />
       </Container>
       <div className={styles.rail} />
       <Container>

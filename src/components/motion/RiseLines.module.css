@@ -1,0 +1,36 @@
+/* Repeated from styles/index.css: this file can load first, and the first statement sets the order. */
+@layer tokens, base, ui;
+
+@layer ui {
+  .heading {
+    display: block;
+    /* As in Reveal.module.css. */
+    overflow-anchor: none;
+  }
+
+  .line,
+  .text {
+    display: block;
+  }
+
+  @media screen {
+    :global(html[data-motion='on']) .heading[data-scene='waiting'] {
+      opacity: 0;
+    }
+
+    /* The edge that the line comes from behind. It leaves room for the tails of g, j and p. */
+    :global(html[data-motion='on']) .line {
+      clip-path: inset(-0.1em -0.1em -0.2em);
+    }
+
+    :global(html[data-motion='on']) .text {
+      animation: rise-line 800ms var(--ease-out) calc(min(var(--index), 5) * 100ms) backwards;
+    }
+  }
+}
+
+@keyframes rise-line {
+  from {
+    translate: 0 125%;
+  }
+}

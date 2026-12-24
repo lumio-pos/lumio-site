@@ -58,13 +58,13 @@ For buttons, links and cards. CSS only.
 
 Motion tells the story of the shop: it opens, it gets busy, the numbers add up, it closes.
 
-1. One signature moment per section. Everything else is still, or uses the plain reveal.
+1. One signature moment per section. The heading rises line by line, and everything else is still or uses the plain reveal.
 2. An entrance plays once. Scrolling back does not replay it.
 3. One quiet movement at a time. `useAmbient` gives it to the one section in the middle of the screen, and pauses the others. It plays once and ends within five seconds. Longer or endless movement needs a stop button (WCAG 2.2.2). The hero moves for as long as any of it is on screen, also next to that section, and has no such button.
 4. The last frame is the Figma frame. Every movement ends exactly there, and one that repeats passes it in every round.
 5. Illustrations are never redrawn or recolored. A layer gets `transform`, `opacity` or `clip-path`, nothing else, except the order of the two customers in the hero.
 6. Orange marks what matters, so motion does the same: the thing that moves is the point of the section.
-7. The hero headline, text and buttons never start hidden.
+7. In the hero only the headline enters. The text and the buttons never start hidden: the largest paint must not wait for an animation.
 8. A moment starts when most of it is on screen, and shows its result within about a second. At reading speed a card is gone after two.
 9. The footer has no reveal. A thin last block may never reach the trigger line.
 
@@ -85,6 +85,16 @@ A few signature moments are longer than 600ms. Their length is written in the mo
 ## 3. What each section does
 
 Layer names are those in `src/assets/illustrations/`. "Final" means the Figma frame. With reduced motion every section shows "final" from the start. "Share" is how much of the element must be on screen; the lowest 8% of the screen does not count, unless a trigger says otherwise.
+
+### Headings
+
+| | |
+|---|---|
+| What | The large heading of every section, and the headline of the hero. Each line rises from behind its own lower edge. |
+| Trigger | The heading is scrolled into view. In the hero: the first paint, with CSS alone, so it waits for no script. |
+| Timing | 800ms per line, 100ms apart, `--ease-out`. From the sixth line on, lines arrive together. |
+| Text below it | The plain reveal, when it comes into view itself. In the final call to action it is still, like the button next to it. |
+| A phone on its side | The headline of the hero is still. It has no room for its three lines there, so it wraps freely. |
 
 ### Hero
 
@@ -149,7 +159,7 @@ A flicker can be harmful. Keep it to two dips in a second (WCAG 2.3.1 allows thr
 | Signature | From 48rem a line draws from step 1 to step 3 with the scroll. Its end stays at 60% of the screen height. |
 | Trigger | `animation-timeline`, behind `@supports`. Other browsers draw it once, 1.2s. |
 | End point | The code is uncovered from left to right after 150ms, then the "Kasir A terhubung" badge pops at 650ms. Share 60% of the whole screen, without the margin at the bottom, so the empty panel never waits in full view. |
-| Rest | The example panels use the plain reveal. The heading does not, because step 1 stands next to it and is still. |
+| Rest | The example panels use the plain reveal. |
 
 ### Proof
 
@@ -213,6 +223,8 @@ const reduced = useReducedMotion()
 A custom entrance in a section:
 
 ```tsx
+<RiseLines>{text}</RiseLines>    // inside a heading: its lines rise one after another
+<Lines lines={lines} />        // the same for lines that are known beforehand, at the first paint
 <ol ref={ref} className={styles.receipts} data-scene={scene}>
 ```
 
@@ -241,6 +253,8 @@ CSS does almost all of the plan: keyframes for the lamps, `animation-timeline` f
 The exception is the people in the hero. Eyes, arms and steam need shapes that bend and a timeline that someone can edit, and `lottie-web` plays that. The site uses its light build (SVG only, no expressions), and downloads it after the page is ready: about 65 KB compressed, with the three animations and the times of the story.
 
 ## 6. References
+
+`RiseLines` splits its text only for the length of the animation, so the HTML, search engines, copied text and a turned phone never meet the split. `Lines` stays split, so it is only for breaks that belong to the design. A section with a heading and a text below it uses `SectionIntro` from `@/components/ui`, which has both movements.
 
 The ideas in the third column are our own. They were prompted by the title, tags or description of these references, not by the animations, which **were not watched**. So the table does not say what a reference looks like.
 

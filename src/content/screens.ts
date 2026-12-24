@@ -13,7 +13,7 @@ interface ScreenCaption {
 
 export const screens = {
   /** Two lines, broken by hand in Figma. */
-  heading: ['Tiga layar,', 'satu catatan.'],
+  heading: 'Tiga layar,\nsatu catatan.',
   lead: 'Kasir menjual dari tablet, kamu memantau dari HP, dan toko diatur lewat web. Semuanya membaca data yang sama.',
   /** What a press on a caption does, after its title. For screen readers, not in Figma. */
   bringToFront: 'tampilkan di depan',
@@ -41,4 +41,4 @@ export const screens = {
       screenAlt: 'Layar HP pemilik: penjualan hari ini, stok yang menipis, dan penjualan tiap outlet.',
     },
   ],
-} as const satisfies { heading: readonly string[]; lead: string; bringToFront: string; captions: readonly ScreenCaption[] }
+} as const satisfies { heading: string; lead: string; bringToFront: string; captions: readonly ScreenCaption[] }
