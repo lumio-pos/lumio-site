@@ -105,7 +105,7 @@
 
   /*
    * Site/Mobile/* and Site/Desktop/* in the site file. The limits in vw count only when the reader enlarges
-   * the text on a narrow screen: the longest word ("hitungannya.", "Rp 199.000") still fits on one line.
+   * the text on a narrow screen: the longest word ("hitungannya.", "Rp 50.000") still fits on one line.
    */
   --text-site-mobile-display: 800 min(2.875rem, 21.5vw) / min(3.125rem, 23.4vw) var(--font-sans);
   --text-site-mobile-heading: 800 min(2.125rem, 14vw) / min(2.5rem, 16.5vw) var(--font-sans);

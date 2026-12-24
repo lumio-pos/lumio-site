@@ -206,7 +206,7 @@ The old page fades out above the complete new page, `--duration-base`, `--ease-o
 | Idea | Why |
 |---|---|
 | Counting numbers on the seven receipts | A printed number does not change. Seven counters next to seven moving papers is noise. |
-| Counting "Rp 199.000", "30 hari" and "7 hari" | The section asks for trust. A price should not run through wrong values. |
+| Counting "Rp 50.000", "30 hari" and "7 hari" | The section asks for trust. A price should not run through wrong values. |
 | PIN tiles that can be chosen | It looks like a sign-in and does nothing. A button must do what it promises. |
 | A ripple or glow on the tablet | It would add artwork that Figma does not have. |
 | A strong or steady flicker of the lamps | Unpleasant, and a risk for people sensitive to flashes. The hero has a mild one, see there. |

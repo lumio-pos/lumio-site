@@ -10,7 +10,8 @@ Decided by the owner on 24 December 2026:
 
 - The site is served at `lumiopos.com`, and `www.lumiopos.com` redirects to it.
 - Cloudflare serves the files. Publishing a GitHub Release deploys them.
-- Release 0.1.0 waits for the three points in [docs/open-questions.md](docs/open-questions.md).
+- Lumio costs Rp 50.000 a month or Rp 500.000 a year for each outlet. A year costs ten months.
+- Release 0.1.0 waits for the points in [docs/open-questions.md](docs/open-questions.md).
 - Until 0.1.0 is live, a Claude Code session may squash merge its own work pull requests into `develop` once the checks pass. Release and back-merge pull requests stay with the owner. Here this takes precedence over `CONTRIBUTING.md`, "Roles" and "Pull requests".
 
 The repository is public. No secret, server address or personal data goes into it.
