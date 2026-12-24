@@ -4,11 +4,11 @@
 
 ## Environment variables
 
-Both are read at build time, so a change needs a new build.
+Both are read at build time, so a change needs a new build. The build stops when a value is not a plain address like the examples: `https://` (or `http://`), a host, and no path.
 
 | Variable | Example | When it is empty |
 |---|---|---|
-| `VITE_SITE_URL` | `https://example.com` | No canonical, `og:url` and `og:image` tags, because these need a full address. Link previews then have no picture. |
+| `VITE_SITE_URL` | `https://example.com` | No canonical, `og:url` and `og:image` tags, because these need a full address. Link previews then have no picture. No `robots.txt` and `sitemap.xml` either. |
 | `VITE_BACKOFFICE_URL` | `https://app.example.com` | `/daftar` and `/masuk` show a "not open yet" page. |
 
 ## Files
@@ -18,6 +18,7 @@ Both are read at build time, so a change needs a new build.
 | `/` | `index.html` |
 | `/daftar`, `/masuk`, `/syarat-layanan`, `/kebijakan-privasi` | `daftar.html` and so on |
 | Any other address | `404.html` |
+| `/robots.txt`, `/sitemap.xml` | Only with `VITE_SITE_URL`. The sitemap has every page without `noindex`, which is now only `/`. |
 | `/licenses/*` | License texts of the font, the icons and the packages in the script |
 
 The host must serve `/daftar` from `daftar.html`, without the extension in the address. Many hosts do this by default or call it "clean URLs".
@@ -30,7 +31,7 @@ With `VITE_BACKOFFICE_URL` set, `daftar.html` and `masuk.html` only send the vis
 
 Serve `404.html` with status 404. If the host can only answer unknown addresses with `index.html`, the site still shows the not-found page, but only after the script has loaded, and with status 200.
 
-Files under `/assets/` that do not exist must get a real 404, never an HTML page. After a new release an open tab can ask for an old script, and the site then loads the page again.
+Files under `/assets/` that do not exist must get a real 404, never an HTML page. After a new release an open tab can still ask for an old picture, and the site hides one that does not arrive.
 
 ### Caching
 

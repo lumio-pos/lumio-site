@@ -47,11 +47,16 @@ export function prerender(): Plugin {
       },
     }),
 
+    configResolved({ env }) {
+      for (const name of ['VITE_SITE_URL', 'VITE_BACKOFFICE_URL']) checkOrigin(name, env[name])
+    },
+
     async buildApp(builder) {
       const { client, ssr } = builder.environments
       if (!client || !ssr) throw new Error('Prerendering needs the client and ssr environments')
       const outDir = resolve(client.config.root, client.config.build.outDir)
       const serverDir = ssr.config.build.outDir
+      const siteUrl: string = client.config.env.VITE_SITE_URL?.trim() ?? ''
 
       try {
         const files = ((await builder.build(client)) as Rolldown.RolldownOutput).output
@@ -60,6 +65,7 @@ export function prerender(): Plugin {
         const template = await readFile(join(outDir, 'index.html'), 'utf8')
 
         const pages: string[] = []
+        const listed: string[] = []
         const scripts = new Set<string>()
         for (const route of server.routePaths) {
           const page = await server.renderPage(route === NOT_FOUND ? '/404' : route)
@@ -67,7 +73,15 @@ export function prerender(): Plugin {
           const file = fileName(route)
           await writeFile(join(outDir, file), html)
           pages.push('redirect' in page ? `${file} (to ${page.redirect})` : file)
+          if (siteUrl && !html.includes('content="noindex"')) listed.push(new URL(route, siteUrl).href)
           for (const [, script = ''] of html.matchAll(/<script>(.*?)<\/script>/gs)) scripts.add(cspHash(script))
+        }
+        if (siteUrl) {
+          const urls = listed.map((url) => `  <url><loc>${url}</loc></url>\n`).join('')
+          const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}</urlset>\n`
+          await writeFile(join(outDir, 'sitemap.xml'), sitemap)
+          // Pages with `noindex` stay open to crawlers, because they have to read the tag.
+          await writeFile(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', siteUrl).href}\n`)
         }
         // Every page carries it.
         await rm(join(outDir, stylesheet(files).fileName))
@@ -77,6 +91,14 @@ export function prerender(): Plugin {
         await rm(serverDir, { recursive: true, force: true })
       }
     },
+  }
+}
+
+/** Paths are added to these addresses, so anything but an origin would give links that lead nowhere. */
+function checkOrigin(name: string, value = '') {
+  const address = value.trim()
+  if (address && !(/^https?:\/\/[\w.-]+(:\d+)?\/*$/i.test(address) && URL.canParse(address))) {
+    throw new Error(`${name} must be an address without a path, such as https://example.com. It is "${value}".`)
   }
 }
 
