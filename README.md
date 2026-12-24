@@ -1,6 +1,6 @@
 # lumio-site
 
-The marketing site of Lumio, a point-of-sale app for coffee shops, eateries and stores in Indonesia. One landing page and a few small pages, in Indonesian, built from the Figma file `Site Lumio`. The build is a folder of static files, which Cloudflare serves at `lumiopos.com`. It is not live yet.
+The marketing site of Lumio, a point-of-sale app for coffee shops, eateries and stores in Indonesia. One landing page and a few small pages, in Indonesian, built from the Figma file `Site Lumio`. The build is a folder of static files, which Cloudflare serves at `lumiopos.com`.
 
 ## Start
 

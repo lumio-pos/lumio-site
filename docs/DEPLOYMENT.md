@@ -7,7 +7,7 @@
 | `wrangler.jsonc` | the settings of the Worker |
 | `worker/not-found.ts` | the answer for a file that is not there |
 | `public/_headers` | the headers of every file |
-| `.github/workflows/deploy.yml` | the deploy, and the two variables below for the live site |
+| `.github/workflows/deploy.yml` | the deploy, and the variables below for the live site |
 
 ## Environment variables
 
@@ -34,7 +34,7 @@ With `VITE_BACKOFFICE_URL` set, `/daftar` and `/masuk` redirect (302) to `/sign-
 
 ## Search engines
 
-The build writes everything that can be in the files: a full HTML page, title and description, canonical address, sitemap, and structured data with the name, the logo and the prices (`src/lib/structuredData.ts`). All of it needs `VITE_SITE_URL`. After the first release:
+The build writes everything that can be in the files: a full HTML page, title and description, canonical address, sitemap, and structured data with the name, the logo and the prices (`src/lib/structuredData.ts`). All of it needs `VITE_SITE_URL`. Still to do:
 
 1. Add the domain to [Google Search Console](https://search.google.com/search-console) and to [Bing Webmaster Tools](https://www.bing.com/webmasters), and send in `/sitemap.xml`. Google can take days to weeks to list a new site.
 2. Check the address with the [Rich Results Test](https://search.google.com/test/rich-results). It will say that a rating is missing. Leave it that way until the page shows real reviews: invented ones are against Google's rules.
@@ -55,10 +55,10 @@ Publishing a GitHub Release that is not a pre-release starts `deploy.yml`. It bu
 
 ## First-time setup
 
-The owner does these steps once, in this order. None of them was run yet. Do them after the release pull request is merged into `main` and before its tag, because publishing the release starts the deploy. The points in [open-questions.md](open-questions.md) come first.
+These steps are done once, in this order. Steps 1 to 4 were done on 24 December 2026, from `develop`. The owner still has to do steps 5 and 6, before the tag of the first release, because publishing the release starts the deploy.
 
-1. **Worker.** In a checkout of `main`: `bun ci`, `bun run build`, `bunx wrangler login`, `bunx wrangler deploy`. This makes the Worker, because the token of step 5 cannot. It has no address yet.
-2. **Zone settings.** Turn Web Analytics off (Web Analytics, Manage site, Disable) and Email Address Obfuscation off (Security, Settings). Both change the page on its way, and the check of the live page then fails. Check that Always Use HTTPS is on, because the redirect of step 4 covers `https://` only.
+1. **Worker.** In a checkout of `main`: `bun ci`, `VITE_SITE_URL=https://lumiopos.com bun run build`, `bunx wrangler login`, `bunx wrangler deploy`. This makes the Worker, because the token of step 5 cannot. It has no address yet.
+2. **Zone settings.** Turn Web Analytics off (Web Analytics, Manage site, Disable) and Email Address Obfuscation off (Security, Settings). Both change the page on its way, and the check of the live page then fails. Cloudflare turns Web Analytics on by itself for a free zone, even while its setting reads off. Turn it off all the same, and give it a minute. Check that Always Use HTTPS is on, because the redirect of step 4 covers `https://` only.
 3. **Address.** In the Worker `lumio-site`, add the custom domain `lumiopos.com`. Cloudflare makes the DNS record and the certificate.
 4. **`www`.** Add the proxied DNS record `www`, type AAAA, content `100::`, which stands for no server. Then add a Redirect Rule from the template "Redirect from WWW to root" with status 301.
 5. **Token.** Make an [account API token](https://developers.cloudflare.com/workers/authorization/workers/) with the role Editor on the Worker `lumio-site` only. It can deploy and roll back, and it cannot change addresses or other Workers.

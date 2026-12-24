@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Without the back office the site says that it is not open yet. The deploy builds it with an address.
+        # Without the back office the site says that it is not open yet, as the live site does now.
         backoffice: ['', 'http://localhost:4199']
     env:
       VITE_SITE_URL: https://lumiopos.com
