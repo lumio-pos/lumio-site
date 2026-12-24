@@ -7,7 +7,7 @@ export const site = {
   /** Footer line in Figma. */
   tagline: 'Aplikasi kasir untuk kedai kopi, rumah makan, dan toko.',
   /** Under the title in search results and link previews. Search engines cut it off after about 155 characters. */
-  description: `Catat pesanan, pembayaran, stok, dan laporan di satu aplikasi kasir, juga saat internet mati. Coba gratis 30 hari, lalu ${monthlyPrice} per outlet per bulan.`,
+  description: `Catat pesanan, stok, pembayaran tunai dan QRIS di satu aplikasi kasir, juga saat internet mati. Coba gratis 30 hari, lalu ${monthlyPrice} per outlet per bulan.`,
   /** Picture in link previews. */
   shareImage: {
     path: '/og-image.png',
