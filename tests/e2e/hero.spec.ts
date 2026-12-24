@@ -154,12 +154,7 @@ test('the customer walks in once where the artwork has none', async ({ page }) =
   expect(await isHere()).toBe(false)
   await seek(scene, 2)
   expect(await isHere()).toBe(true)
-
-  await scrollTo(page, 3000)
-  await expect(page.locator('[data-on-screen]')).toHaveCount(0)
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
-  await scene.scrollIntoViewIfNeeded()
-  await expect(page.locator('[data-animated][data-on-screen]')).toHaveCount(1)
+  await seek(scene, 36)
   expect(await isHere()).toBe(true)
 })
 
@@ -200,11 +195,33 @@ test('everybody is there when motion was off for a moment while the scene loaded
   await expect(people(page)).toHaveCount(3)
 })
 
-test('the scene rests while it is off screen', async ({ page }) => {
+test('the scene moves until nothing of it is on screen, and then starts again', async ({ page }) => {
   await openAtScene(page)
-  await expect(page.locator('[data-animated][data-on-screen]')).toHaveCount(1)
-  await scrollTo(page, 3000)
-  await expect(page.locator('[data-on-screen]')).toHaveCount(0)
+  const scene = page.locator('[data-animated]')
+  await expect(scene).toHaveCount(1)
+  /** The seconds of all parts of the story, which are together. */
+  const seconds = () =>
+    scene.evaluate((element) => {
+      const story = element.getAnimations({ subtree: true }).filter((animation) => !(animation instanceof CSSAnimation))
+      return [...new Set(story.map((animation) => Number(animation.currentTime) / 1000))]
+    })
+  const bottom = await scene.evaluate((element) => element.getBoundingClientRect().bottom + window.scrollY)
+  await scene.evaluate((element) => {
+    for (const animation of element.getAnimations({ subtree: true })) if (!(animation instanceof CSSAnimation)) animation.currentTime = 20_000
+  })
+
+  // Only a strip of the floor is left.
+  await scrollTo(page, bottom - 20)
+  const [before = 0] = await seconds()
+  expect(before).toBeGreaterThan(20)
+  await expect.poll(async () => (await seconds())[0]).toBeGreaterThan(before)
+
+  await scrollTo(page, bottom + 20)
+  await expect.poll(seconds).toEqual([0])
+
+  await scrollTo(page, bottom - 20)
+  await expect.poll(async () => (await seconds())[0]).toBeGreaterThan(0)
+  expect((await seconds())[0]).toBeLessThan(20)
 })
 
 test.describe('reduced motion', () => {

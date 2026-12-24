@@ -4,7 +4,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 import type { Story } from './story'
 
 /**
- * Plays the story of a sale in one scene, for as long as half of the cashier is on screen.
+ * Plays the story of a sale in one scene, for as long as any of it is on screen. The next time it starts again.
  * Until then, without motion, and when a download fails, the still artwork is there, so nothing depends on this.
  * `cashierBox` is the part of the cashier that the still layer shows, as an SVG `viewBox`: the one of the layer's
  * file, minus the place of the animation on the canvas, which is 1040, 420 in the wide artwork.
@@ -22,9 +22,9 @@ export function useStory(cashierBox: string) {
   const preparing = ready && !reduced
 
   useEffect(() => {
-    if (!cashier.current) return
-    // Never reports the scene that CSS hides.
-    return observe(cashier.current, { threshold: 0.5 }, ({ isIntersecting }) => setOnScreen(isIntersecting))
+    if (!scene.current) return
+    // Never reports the scene that CSS hides. Without the margin, a scene that only touches the screen counts as well.
+    return observe(scene.current, { rootMargin: '-1px' }, ({ isIntersecting }) => setOnScreen(isIntersecting))
   }, [])
 
   useEffect(() => {
@@ -52,7 +52,7 @@ export function useStory(cashierBox: string) {
   useEffect(() => {
     if (!story) return
     if (onScreen) story.play()
-    else story.pause()
+    else story.stop()
   }, [story, onScreen])
 
   return { scene, cashier, customer, nextCustomer, onScreen, preparing, playing: story !== undefined }

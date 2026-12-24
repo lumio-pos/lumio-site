@@ -30,7 +30,8 @@ const ORDERED = 17
 
 export interface Story {
   play: () => void
-  pause: () => void
+  /** Goes back to the beginning, too. */
+  stop: () => void
 }
 
 export interface Cast {
@@ -94,7 +95,6 @@ export async function createStory(cast: Cast, cashierBox: string, signal: AbortS
     destroy()
     throw error
   }
-  animations.forEach((animation) => animation.pause())
   // Every animation has the same time, so one of them is the clock of the characters.
   const clock = animations[0]
   const now = () => Number(clock?.currentTime ?? 0)
@@ -108,24 +108,20 @@ export async function createStory(cast: Cast, cashierBox: string, signal: AbortS
     draw()
     request = requestAnimationFrame(tick)
   }
-  draw()
-
-  return {
-    play: () => {
-      const time = now()
-      for (const animation of animations) {
-        // An entrance on a small screen happens once. To play it after its end would start it again.
-        if (time >= Number(animation.effect?.getComputedTiming().endTime)) continue
-        animation.currentTime = time
-        animation.play()
-      }
-      tick()
-    },
-    pause: () => {
-      cancelAnimationFrame(request)
-      animations.forEach((animation) => animation.pause())
-    },
+  const stop = () => {
+    cancelAnimationFrame(request)
+    for (const animation of animations) {
+      animation.pause()
+      animation.currentTime = 0
+    }
+    draw()
   }
+  const play = () => {
+    animations.forEach((animation) => animation.play())
+    tick()
+  }
+  stop()
+  return { play, stop }
 }
 
 function find(scene: HTMLElement, selector: string) {

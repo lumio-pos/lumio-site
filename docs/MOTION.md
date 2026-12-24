@@ -60,7 +60,7 @@ Motion tells the story of the shop: it opens, it gets busy, the numbers add up, 
 
 1. One signature moment per section. Everything else is still, or uses the plain reveal.
 2. An entrance plays once. Scrolling back does not replay it.
-3. One quiet movement at a time. `useAmbient` gives it to the one section in the middle of the screen, and pauses the others. It plays once and ends within five seconds. Longer or endless movement needs a stop button (WCAG 2.2.2). The hero moves for as long as it is on screen, and has no such button.
+3. One quiet movement at a time. `useAmbient` gives it to the one section in the middle of the screen, and pauses the others. It plays once and ends within five seconds. Longer or endless movement needs a stop button (WCAG 2.2.2). The hero moves for as long as any of it is on screen, also next to that section, and has no such button.
 4. The last frame is the Figma frame. Every movement ends exactly there, and one that repeats passes it in every round.
 5. Illustrations are never redrawn or recolored. A layer gets `transform`, `opacity` or `clip-path`, nothing else, except the order of the two customers in the hero.
 6. Orange marks what matters, so motion does the same: the thing that moves is the point of the section.
@@ -99,9 +99,9 @@ The only section that keeps moving. It has no stop button, by choice, so it does
 | 15s to 18s | The cashier lifts the next coffee. |
 | 18s to 36s | The same again, with the other customer. The last frame is the artwork, so nothing jumps. |
 | Built with | `story.ts` holds all times. The three people are Lottie animations, `hero-cashier.json` (18s), `hero-customer.json` and `hero-next-customer.json` (36s) in `src/assets/animations/`, made from the Figma artwork in Lottie Creator. Both customers do the same, 18s apart. The screen, the tapping arm and the ways of the customers use the Web Animations API, and one of these animations is the clock of the people. |
-| Start | When half of the cashier is on screen, the page has loaded and the browser is idle. Only then the player, the animations and the pictures of the sale download. Until then, and when one of them fails, the still artwork is there. |
-| Pause | Off screen. |
-| Small screens | The artwork has no customers there. Each one walks in at the first turn. A phone shows only an arm of whoever is at the counter. |
+| Start | When any of the scene is on screen, the page has loaded and the browser is idle. Only then the player, the animations and the pictures of the sale download. Until then, and when one of them fails, the still artwork is there. |
+| Stop | When nothing of the scene is on screen. It goes back to the artwork, so the next time the story and the lamps start from the beginning. |
+| Small screens | The artwork has no customers there. Each one walks in at the first turn, and again after a stop. A phone shows only an arm of whoever is at the counter. |
 | Lamps | They sway once: 0°, 1.6°, -1°, 0.5°, 0°. 3s, 150ms apart. Their light goes on with a flicker, then breathes, with one short double dip every 9s. Not in Figma, so it exists only with motion on. |
 
 A flicker can be harmful. Keep it to two dips in a second (WCAG 2.3.1 allows three flashes), on a small part of the screen, and never darker than half of the light.
