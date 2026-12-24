@@ -1,6 +1,6 @@
 import { useAmbient } from '@/components/motion'
 import { Container } from '@/components/ui/Container'
-import { Text } from '@/components/ui/Text'
+import { SectionIntro } from '@/components/ui/SectionIntro'
 import { problem } from '@/content/problem'
 import { ProblemCard } from './ProblemCard'
 import { ProblemScene } from './ProblemScene'
@@ -15,12 +15,12 @@ export function Problem() {
     <section ref={ref} aria-labelledby={headingId} className={styles.section}>
       <Container className={styles.story}>
         <div className={styles.text}>
-          <Text as="h2" id={headingId} variant="heading">
-            {problem.heading}
-          </Text>
-          <Text variant="lead" className={styles.lead}>
-            {problem.lead}
-          </Text>
+          <SectionIntro
+            headingId={headingId}
+            heading={problem.heading}
+            lead={problem.lead}
+            leadClassName={styles.lead}
+          />
         </div>
         <ProblemScene ambient={ambient} />
       </Container>

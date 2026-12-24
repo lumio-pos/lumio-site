@@ -104,7 +104,7 @@ The hero also shows one sale, step by step. Its screens are `Screenshot/Kasir se
 
 ## Motion
 
-- CSS, plus the small primitives in `src/components/motion`. Only the people in the hero use a library, `lottie-web`, which downloads after the page is ready. The plan per section and the reasons are in [MOTION.md](MOTION.md).
+- CSS, plus the small primitives in `src/components/motion`. Two libraries download after the page is ready: `lottie-web` for the people in the hero, and `lenis` for a smooth mouse wheel. The plan per section and the reasons are in [MOTION.md](MOTION.md).
 - Animate `transform`, `opacity` and `clip-path` only. One exception: the two customers in the hero change their `z-index` when they swap places.
 - Durations and easings are tokens in `src/styles/motion.css`.
 - With `prefers-reduced-motion: reduce`, every section renders its final state, which is the Figma state. Visual comparison runs in this mode.

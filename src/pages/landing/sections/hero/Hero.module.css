@@ -25,10 +25,6 @@
   gap: var(--space-16);
 }
 
-.title {
-  white-space: pre-line;
-}
-
 .actions {
   display: grid;
   gap: var(--space-12);
@@ -73,7 +69,12 @@
   .title {
     font-size: 2.5rem;
     line-height: 1.1;
-    white-space: normal;
+  }
+
+  /* There is no room for three lines. The text wraps as it needs, and stands still. */
+  .title span {
+    display: inline;
+    clip-path: none;
   }
 
   .note {

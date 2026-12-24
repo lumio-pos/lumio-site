@@ -1,6 +1,7 @@
 import { Illustration } from '@/components/illustration'
 import { Reveal, useScene } from '@/components/motion'
 import { Container } from '@/components/ui/Container'
+import { SectionIntro } from '@/components/ui/SectionIntro'
 import { Text } from '@/components/ui/Text'
 import { proof, proofClaims, type ProofClaim } from '@/content/proof'
 import styles from './Proof.module.css'
@@ -18,12 +19,13 @@ export function Proof() {
       <Container>
         <div className={styles.header}>
           <div className={styles.intro}>
-            <Text as="h2" id={headingId} variant="heading" className={styles.heading}>
-              {proof.heading}
-            </Text>
-            <Text variant="lead" className={styles.lead}>
-              {proof.lead}
-            </Text>
+            <SectionIntro
+              headingId={headingId}
+              heading={proof.heading}
+              lead={proof.lead}
+              headingClassName={styles.heading}
+              leadClassName={styles.lead}
+            />
           </div>
           <Illustration
             ref={ref}

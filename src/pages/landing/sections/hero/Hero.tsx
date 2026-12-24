@@ -1,3 +1,4 @@
+import { Lines } from '@/components/motion'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { Container } from '@/components/ui/Container'
 import { Text } from '@/components/ui/Text'
@@ -16,7 +17,7 @@ export function Hero() {
       <Container className={styles.content}>
         <div className={styles.copy}>
           <Text as="h1" id={headingId} variant="display" className={styles.title}>
-            {hero.title}
+            <Lines lines={hero.title.split('\n')} />
           </Text>
           <Text variant="lead">{hero.lead}</Text>
         </div>

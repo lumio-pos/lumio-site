@@ -1,5 +1,6 @@
 export { CountUp } from './CountUp'
 export { formatRupiah } from './format'
 export { Reveal, RevealGroup } from './Reveal'
+export { Lines, RiseLines } from './RiseLines'
 export { useAmbient } from './useAmbient'
 export { useScene } from './useScene'

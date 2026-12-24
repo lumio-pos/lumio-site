@@ -1,6 +1,6 @@
-import { Reveal, useAmbient } from '@/components/motion'
+import { useAmbient } from '@/components/motion'
 import { Container } from '@/components/ui/Container'
-import { Text } from '@/components/ui/Text'
+import { SectionIntro } from '@/components/ui/SectionIntro'
 import { day, dayMoments } from '@/content/day'
 import { sectionIds } from '@/content/navigation'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
@@ -20,14 +20,15 @@ export function DayInShop() {
   return (
     <section ref={ref} id={sectionIds.day} aria-labelledby={headingId} data-ambient={ambient} className={styles.section}>
       <Container>
-        <Reveal className={styles.header}>
-          <Text as="h2" variant="heading" id={headingId} className={styles.title}>
-            {day.title}
-          </Text>
-          <Text variant="lead" className={styles.lead}>
-            {day.lead}
-          </Text>
-        </Reveal>
+        <div className={styles.header}>
+          <SectionIntro
+            headingId={headingId}
+            heading={day.title}
+            lead={day.lead}
+            headingClassName={styles.title}
+            leadClassName={styles.lead}
+          />
+        </div>
       </Container>
 
       <div

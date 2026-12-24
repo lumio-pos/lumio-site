@@ -58,13 +58,13 @@ For buttons, links and cards. CSS only.
 
 Motion tells the story of the shop: it opens, it gets busy, the numbers add up, it closes.
 
-1. One signature moment per section. Everything else is still, or uses the plain reveal.
+1. One signature moment per section. The heading rises line by line, and everything else is still or uses the plain reveal.
 2. An entrance plays once. Scrolling back does not replay it.
 3. One quiet movement at a time. `useAmbient` gives it to the one section in the middle of the screen, and pauses the others. It plays once and ends within five seconds. Longer or endless movement needs a stop button (WCAG 2.2.2). The hero moves for as long as any of it is on screen, also next to that section, and has no such button.
 4. The last frame is the Figma frame. Every movement ends exactly there, and one that repeats passes it in every round.
 5. Illustrations are never redrawn or recolored. A layer gets `transform`, `opacity` or `clip-path`, nothing else, except the order of the two customers in the hero.
 6. Orange marks what matters, so motion does the same: the thing that moves is the point of the section.
-7. The hero headline, text and buttons never start hidden.
+7. In the hero only the headline enters. The text and the buttons never start hidden: the largest paint must not wait for an animation.
 8. A moment starts when most of it is on screen, and shows its result within about a second. At reading speed a card is gone after two.
 9. The footer has no reveal. A thin last block may never reach the trigger line.
 
@@ -85,6 +85,16 @@ A few signature moments are longer than 600ms. Their length is written in the mo
 ## 3. What each section does
 
 Layer names are those in `src/assets/illustrations/`. "Final" means the Figma frame. With reduced motion every section shows "final" from the start. "Share" is how much of the element must be on screen; the lowest 8% of the screen does not count, unless a trigger says otherwise.
+
+### Headings
+
+| | |
+|---|---|
+| What | The large heading of every section, and the headline of the hero. Each line rises from behind its own lower edge. |
+| Trigger | The heading is scrolled into view. In the hero: the first paint, with CSS alone, so it waits for no script. |
+| Timing | 800ms per line, 100ms apart, `--ease-out`. From the sixth line on, lines arrive together. |
+| Text below it | The plain reveal, when it comes into view itself. In the final call to action it is still, like the button next to it. |
+| A phone on its side | The headline of the hero is still. It has no room for its three lines there, so it wraps freely. |
 
 ### Hero
 
@@ -149,7 +159,7 @@ A flicker can be harmful. Keep it to two dips in a second (WCAG 2.3.1 allows thr
 | Signature | From 48rem a line draws from step 1 to step 3 with the scroll. Its end stays at 60% of the screen height. |
 | Trigger | `animation-timeline`, behind `@supports`. Other browsers draw it once, 1.2s. |
 | End point | The code is uncovered from left to right after 150ms, then the "Kasir A terhubung" badge pops at 650ms. Share 60% of the whole screen, without the margin at the bottom, so the empty panel never waits in full view. |
-| Rest | The example panels use the plain reveal. The heading does not, because step 1 stands next to it and is still. |
+| Rest | The example panels use the plain reveal. |
 
 ### Proof
 
@@ -171,6 +181,16 @@ A flicker can be harmful. Keep it to two dips in a second (WCAG 2.3.1 allows thr
 
 Fades in and rises 8px, `--duration-base`, `--ease-out`, once 128px of the footer is on screen, and leaves the same way. A click scrolls smoothly to the top. With reduced motion it jumps.
 
+### Mouse wheel
+
+A wheel moves the page in steps. [Lenis](https://github.com/darkroomengineering/lenis) turns them into one glide (`src/lib/smoothWheel.ts`).
+
+| | |
+|---|---|
+| Where | Only with a mouse or a trackpad, and not with reduced motion. It downloads after the page is ready, and never on a phone. |
+| What ends a glide | A click, a key, the scrollbar, and a new page. |
+| What stays with the browser | Keys, links to a section, sideways movement, the open menu, and every wheel movement while the page is zoomed in with two fingers. |
+
 ### Route changes
 
 The old page fades out above the complete new page, `--duration-base`, `--ease-out`. Pixels that are the same on both pages do not change, so the header stays still. Section links on the same page scroll and do not fade. Styles: `src/components/motion/viewTransitions.css`.
@@ -190,8 +210,8 @@ The old page fades out above the complete new page, `--duration-base`, `--ease-o
 | PIN tiles that can be chosen | It looks like a sign-in and does nothing. A button must do what it promises. |
 | A ripple or glow on the tablet | It would add artwork that Figma does not have. |
 | A strong or steady flicker of the lamps | Unpleasant, and a risk for people sensitive to flashes. The hero has a mild one, see there. |
-| Parallax and pinned sections | They take over the scroll and work badly on phones. |
-| Text split into letters or words | Slower to read, and worse for screen readers. |
+| Parallax and pinned sections | They take over the scroll and work badly on phones. A smooth wheel does not: the page still goes exactly as far as the wheel asks. |
+| Text split into letters or words | Slower to read, and worse for screen readers. Lines are enough, and the text is one piece again after 1 to 1.3 seconds. |
 | Lamps that swing all the time | They would draw the eye away from the coffee. |
 | Hover effects on feature cards | They are not links. |
 | Replaying entrances when scrolling back | The visitor is re-reading and should not wait again. |
@@ -203,6 +223,8 @@ Import from `@/components/motion`. `observe` in `@/lib/observe` tells when an el
 ```tsx
 <Reveal>…</Reveal>             // a div that rises 24px and fades in
 <RevealGroup>…</RevealGroup>   // a ul whose items fade in 80ms apart, up to 8 steps
+<RiseLines>{text}</RiseLines>    // inside a heading: its lines rise one after another
+<Lines lines={lines} />        // the same for lines that are known beforehand, at the first paint
 <CountUp value={1232000} format={formatRupiah} scene={scene} delay={0} duration={600} />
 
 const { ref, scene } = useScene()        // 'idle' | 'waiting' | 'shown', plays once
@@ -232,13 +254,17 @@ How the start state stays safe:
 - After mount the observer measures once. Only a block below the screen becomes `waiting`. A block that is already visible stays `idle`, so it neither flashes nor delays the largest paint.
 - The hidden style also needs `html[data-motion='on']`, which the script in the head of `index.html` sets when reduced motion is off.
 
+`RiseLines` splits its text only for the length of the animation, so the HTML, search engines, copied text and a turned phone never meet the split. `Lines` stays split, so it is only for breaks that belong to the design. A section with a heading and a text below it uses `SectionIntro` from `@/components/ui`, which has both movements.
+
 `CountUp` keeps the final text in the page for screen readers and for the width. The running number is drawn on top, aligned to the right, with tabular numerals, and is hidden from screen readers. It follows the `scene` of its parent, so several parts can start together.
 
-### Why there is only one animation library
+### Why there are only two libraries
 
 CSS does almost all of the plan: keyframes for the lamps, `animation-timeline` for the two scroll-linked moments, `position: sticky` for the receipt on phones, `--ease-spring` for the pops, and one small `requestAnimationFrame` loop in `CountUp`. So there is no `MotionProvider` and no `motion` package.
 
-The exception is the people in the hero. Eyes, arms and steam need shapes that bend and a timeline that someone can edit, and `lottie-web` plays that. The site uses its light build (SVG only, no expressions), and downloads it after the page is ready: about 65 KB compressed, with the three animations and the times of the story.
+The first exception is the people in the hero. Eyes, arms and steam need shapes that bend and a timeline that someone can edit, and `lottie-web` plays that. The site uses its light build (SVG only, no expressions), and downloads it after the page is ready: about 65 KB compressed, with the three animations and the times of the story.
+
+The second is the mouse wheel. CSS cannot smooth it, and `lenis` (7 KB compressed) knows the differences between browsers, wheels and trackpads. It is not used for anything else: links to a section use the smooth scroll of the browser, which also works on a phone.
 
 ## 6. References
 

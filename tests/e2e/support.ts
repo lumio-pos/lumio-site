@@ -69,6 +69,10 @@ export async function open(page: Page, path: string) {
   })
 }
 
+/** Until then the browser scrolls by itself. Never resolves on a phone or with reduced motion. */
+export const smoothWheelReady = (page: Page) =>
+  page.waitForFunction(() => document.documentElement.classList.contains('lenis'))
+
 /** Resolves when the page has not scrolled or changed height for ten frames. */
 export async function settled(page: Page) {
   await page.evaluate(

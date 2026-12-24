@@ -14,6 +14,10 @@
   gap: var(--space-16);
 }
 
+.heading {
+  white-space: pre-line;
+}
+
 .lead {
   color: var(--color-text-secondary);
 }

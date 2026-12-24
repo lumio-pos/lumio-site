@@ -1,6 +1,6 @@
 import printerDesktop from '@/assets/illustrations/cta-receipt-desktop/printer.svg'
 import printerMobile from '@/assets/illustrations/cta-receipt-mobile/printer.svg'
-import { useScene } from '@/components/motion'
+import { RiseLines, useScene } from '@/components/motion'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { Container } from '@/components/ui/Container'
 import { Text } from '@/components/ui/Text'
@@ -28,7 +28,7 @@ export function FinalCta() {
       <Container className={styles.layout}>
         <div className={styles.message}>
           <Text as="h2" id={headingId} variant="display" className={styles.heading}>
-            {finalCta.heading}
+            <RiseLines>{finalCta.heading}</RiseLines>
           </Text>
           <div className={styles.offer}>
             <Text variant="lead">{finalCta.lead}</Text>

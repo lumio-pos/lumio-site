@@ -3,6 +3,7 @@ import { Illustration } from '@/components/illustration'
 import { Reveal, useScene } from '@/components/motion'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { Container } from '@/components/ui/Container'
+import { SectionIntro } from '@/components/ui/SectionIntro'
 import { Text } from '@/components/ui/Text'
 import { how, howSteps, type HowStepId } from '@/content/how'
 import { sectionIds, trialCta } from '@/content/navigation'
@@ -26,12 +27,7 @@ export function HowItWorks() {
     <section id={sectionIds.howToStart} aria-labelledby={headingId} className={styles.section}>
       <Container className={styles.layout}>
         <div className={styles.intro}>
-          <Text as="h2" variant="heading" id={headingId}>
-            {how.title}
-          </Text>
-          <Text variant="lead" className={styles.secondary}>
-            {how.lead}
-          </Text>
+          <SectionIntro headingId={headingId} heading={how.title} lead={how.lead} leadClassName={styles.secondary} />
         </div>
 
         <ol ref={ref} data-scene={scene} className={styles.steps}>

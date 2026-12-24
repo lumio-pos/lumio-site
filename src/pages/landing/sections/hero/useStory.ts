@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { observe } from '@/lib/observe'
+import { whenIdle } from '@/lib/whenIdle'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import type { Story } from './story'
 
@@ -56,20 +57,4 @@ export function useStory(cashierBox: string) {
   }, [story, onScreen])
 
   return { scene, cashier, customer, nextCustomer, onScreen, preparing, playing: story !== undefined }
-}
-
-/** After the page has loaded and the browser has nothing to do, so the story never delays the page itself. */
-function whenIdle(task: () => void) {
-  let stopped = false
-  const run = () => {
-    if (!stopped) task()
-  }
-  // Safari has no requestIdleCallback.
-  const wait = () => ('requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 1500 }) : setTimeout(run, 200))
-  if (document.readyState === 'complete') wait()
-  else window.addEventListener('load', wait, { once: true })
-  return () => {
-    stopped = true
-    window.removeEventListener('load', wait)
-  }
 }
