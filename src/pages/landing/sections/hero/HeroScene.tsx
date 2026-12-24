@@ -4,11 +4,6 @@ import styles from './HeroScene.module.css'
 import type { Crops } from './characters'
 import { useCharacters } from './useCharacters'
 
-interface SceneProps {
-  /** The visitor has stopped the animation. */
-  paused: boolean
-}
-
 /*
  * Both scenes are in the page and CSS shows one. Their images stay lazy, because a browser does not
  * download a lazy image inside `display: none`. With `priority`, every visitor would get both.
@@ -19,8 +14,8 @@ const wideCrops: Crops = { cashier: '6 4 189 280', customer: '8 8 179 430' }
 const compactCrops: Crops = { cashier: '6.12 3.8 188.62 285.3' }
 
 /** The whole shop, behind the text. From 54rem. */
-export function WideScene({ paused }: SceneProps) {
-  const { scene, cashier, customer, onScreen, ready } = useCharacters(paused, wideCrops)
+export function WideScene() {
+  const { scene, cashier, customer, onScreen, ready } = useCharacters(wideCrops)
 
   return (
     <div
@@ -71,9 +66,9 @@ export function WideScene({ paused }: SceneProps) {
 }
 
 /** The cashier behind the counter, below the text. Below 54rem. */
-export function CompactScene({ paused }: SceneProps) {
+export function CompactScene() {
   // On most phones the arm is below the screen when the page opens, so the tap waits for the cashier.
-  const { scene, cashier, onScreen, seen, ready } = useCharacters(paused, compactCrops)
+  const { scene, cashier, onScreen, seen, ready } = useCharacters(compactCrops)
 
   return (
     <div

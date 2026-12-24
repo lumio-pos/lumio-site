@@ -8,6 +8,4 @@ export const hero = {
   secondaryAction: { label: 'Lihat cara mulainya', link: howToStartLink } satisfies NavItem,
   /** Only in the mobile design. */
   note: signUpNote,
-  /** The names of the button that stops the moving scene. */
-  animation: { pause: 'Jeda animasi', play: 'Putar animasi' },
 } as const

@@ -60,7 +60,7 @@ Motion tells the story of the shop: it opens, it gets busy, the numbers add up, 
 
 1. One signature moment per section. Everything else is still, or uses the plain reveal.
 2. An entrance plays once. Scrolling back does not replay it.
-3. One quiet movement at a time. `useAmbient` gives it to the one section in the middle of the screen, and pauses the others. It plays once and ends within five seconds. Longer or endless movement needs a stop button (WCAG 2.2.2). The hero has one, and moves for as long as it is on screen.
+3. One quiet movement at a time. `useAmbient` gives it to the one section in the middle of the screen, and pauses the others. It plays once and ends within five seconds. Longer or endless movement needs a stop button (WCAG 2.2.2). The hero moves for as long as it is on screen, and has no such button.
 4. The last frame is the Figma frame. Every movement ends exactly there, and one that repeats passes it in every round.
 5. Illustrations are never redrawn or recolored. A layer gets `transform`, `opacity` or `clip-path`, nothing else.
 6. Orange marks what matters, so motion does the same: the thing that moves is the point of the section.
@@ -88,14 +88,14 @@ Layer names are those in `src/assets/illustrations/`. "Final" means the Figma fr
 
 ### Hero
 
-The only section that keeps moving, at the request of the owner. So it is also the only one with a stop button.
+The only section that keeps moving. It has no stop button, by choice, so it does not meet WCAG 2.2.2. A visitor who asks the system for less motion gets the still artwork.
 
 | | |
 |---|---|
 | Story | The cashier taps the tablet, turns to the customer and hands over the coffee, and the customer takes it. Then both only blink and move their heads a little. 12s, repeats. The steam rises slowly all the time. |
 | Built with | Two Lottie animations, `src/assets/animations/hero-cashier.json` and `hero-customer.json`, made from the Figma artwork in Lottie Creator. The tap is CSS, because the arm lies over the counter and the tablet. It starts again with every round of the animation. |
 | Start | When half of the cashier is on screen, the page has loaded and the browser is idle. The player and both animations are one file that only this moment downloads. Until then, and when that fails, the still artwork is there. The first and the last frame of the animations are the artwork, so nothing jumps. |
-| Pause | Off screen, and with the button. The button stops everything in the section, also the CSS. |
+| Pause | Off screen. |
 | Tap | 900ms after the start. `tapping-arm` lifts 3° at the shoulder, lands, and presses 2px together with `tablet` and its screen. Lift and landing `--duration-slow` each, press `--duration-base` each way. |
 | Lamps | They sway once: 0°, 1.6°, -1°, 0.5°, 0°. 3s, 150ms apart. Their light goes on with a flicker, then breathes, with one short double dip every 9s. Not in Figma, so it exists only with motion on. |
 | Customers | From 75rem. `customer-back` breathes: 0.5% in height (2px) from the feet, 4s. |

@@ -17,7 +17,7 @@ async function openAtScene(page: Page) {
   })
 }
 
-test('the scene moves until the visitor stops it', async ({ page }) => {
+test('the scene moves while it is on screen', async ({ page }) => {
   await openAtScene(page)
   const cashier = page.locator('[data-animated] svg').first()
   await expect(cashier).toBeAttached()
@@ -27,24 +27,6 @@ test('the scene moves until the visitor stops it', async ({ page }) => {
     await page.waitForTimeout(400)
     return (await frame()) !== before
   }
-  await expect.poll(isMoving).toBe(true)
-
-  await page.getByRole('button', { name: 'Jeda animasi' }).click()
-  const play = page.getByRole('button', { name: 'Putar animasi' })
-  await expect(play).toBeVisible()
-  expect(await isMoving()).toBe(false)
-  const running = await page.evaluate(
-    () =>
-      document.getAnimations().filter((animation) => {
-        const target = (animation.effect as KeyframeEffect | null)?.target
-        return animation.playState === 'running' && target?.closest('[aria-labelledby="hero-heading"]') && !target.closest('button')
-      }).length,
-  )
-  expect(running, 'CSS animations that still run').toBe(0)
-
-  // Safari does not focus a button that is clicked.
-  await play.focus()
-  await page.keyboard.press('Enter')
   await expect.poll(isMoving).toBe(true)
 })
 
@@ -64,7 +46,6 @@ test.describe('reduced motion', () => {
     await openAtScene(page)
     await page.waitForTimeout(2500)
     expect(requests.filter((url) => player.test(url))).toEqual([])
-    await expect(page.getByRole('button', { name: 'Jeda animasi' })).toBeHidden()
     await expect(stillCashier(page)).toBeVisible()
   })
 })

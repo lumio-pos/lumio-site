@@ -107,7 +107,7 @@ The three product screens come from the components `Screenshot/Kasir sell`, `Scr
 - Durations and easings are tokens in `src/styles/motion.css`.
 - With `prefers-reduced-motion: reduce`, every section renders its final state, which is the Figma state. Visual comparison runs in this mode.
 - Content is never hidden when JavaScript is off or late. The hidden start state of a reveal applies only under `html[data-motion='on']`.
-- Ambient movement plays once, ends within five seconds (WCAG 2.2.2), and never runs in two sections at the same time. The hero keeps moving, so it has a stop button.
+- Ambient movement plays once, ends within five seconds (WCAG 2.2.2), and never runs in two sections at the same time. The hero keeps moving without a stop button, by choice.
 
 ## Routing
 

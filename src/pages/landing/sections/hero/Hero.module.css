@@ -13,12 +13,6 @@
   background: var(--orange-50);
 }
 
-/* The button stops all of it, also what CSS moves. */
-.hero[data-paused] *,
-.hero[data-paused] *::before {
-  animation-play-state: paused !important;
-}
-
 .content {
   position: relative;
   display: grid;

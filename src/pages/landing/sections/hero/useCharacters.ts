@@ -7,7 +7,7 @@ import type { Characters, Crops } from './characters'
  * Brings the cashier and the customer of one scene to life, for as long as half of the cashier is on screen.
  * Until then, without motion, and when the download fails, the still artwork is there, so nothing depends on this.
  */
-export function useCharacters(paused: boolean, crops: Crops) {
+export function useCharacters(crops: Crops) {
   const scene = useRef<HTMLDivElement>(null)
   const cashier = useRef<HTMLDivElement>(null)
   const customer = useRef<HTMLDivElement>(null)
@@ -16,7 +16,6 @@ export function useCharacters(paused: boolean, crops: Crops) {
   const [onScreen, setOnScreen] = useState(false)
   const [seen, setSeen] = useState(false)
   const wanted = seen && !reduced
-  const playing = onScreen && !paused
 
   useEffect(() => {
     if (!cashier.current) return
@@ -51,9 +50,9 @@ export function useCharacters(paused: boolean, crops: Crops) {
 
   useEffect(() => {
     if (!characters) return
-    if (playing) characters.play()
+    if (onScreen) characters.play()
     else characters.pause()
-  }, [characters, playing])
+  }, [characters, onScreen])
 
   return { scene, cashier, customer, onScreen, seen, ready: characters !== undefined }
 }
