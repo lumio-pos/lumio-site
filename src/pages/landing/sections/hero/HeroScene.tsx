@@ -11,7 +11,7 @@ import { useStory } from './useStory'
 
 /** The whole shop, behind the text. From 54rem. */
 export function WideScene() {
-  const { scene, cashier, customer, onScreen, preparing, playing } = useStory('6 4 189 280')
+  const { scene, cashier, customer, nextCustomer, onScreen, preparing, playing } = useStory('6 4 189 280')
 
   return (
     <div
@@ -36,8 +36,8 @@ export function WideScene() {
           'counter-top': styles.plant,
           'tapping-arm': styles.arm,
           'customer-front-shadow': classNames(styles.customer, styles.visitor),
-          'customer-back-shadow': styles.customer,
-          'customer-back': classNames(styles.customer, styles.breathing),
+          'customer-back-shadow': classNames(styles.customer, styles.nextVisitor),
+          'customer-back': styles.customer,
           'customer-front': styles.customer,
         }}
         after={{
@@ -50,7 +50,10 @@ export function WideScene() {
           ),
           cashier: <LayerBox ref={cashier} name="hero-desktop" layer="cashier" className={styles.character} />,
           'customer-front': (
-            <LayerBox ref={customer} name="hero-desktop" layer="customer-front" className={classNames(styles.character, styles.visitor)} />
+            <>
+              <LayerBox ref={customer} name="hero-desktop" layer="customer-front" className={classNames(styles.character, styles.visitor)} />
+              <LayerBox ref={nextCustomer} name="hero-desktop" layer="customer-back" className={classNames(styles.character, styles.nextVisitor)} />
+            </>
           ),
         }}
         slots={{
@@ -69,7 +72,7 @@ export function WideScene() {
 /** The cashier behind the counter, below the text. Below 54rem. */
 export function CompactScene() {
   // The same cashier at 64%.
-  const { scene, cashier, customer, onScreen, preparing, playing } = useStory('6.12 3.8 188.62 285.3')
+  const { scene, cashier, customer, nextCustomer, onScreen, preparing, playing } = useStory('6.12 3.8 188.62 285.3')
 
   return (
     <div
@@ -108,8 +111,9 @@ export function CompactScene() {
           ),
         }}
       />
-      {/* Not in this artwork. He comes in from the side, in front of the counter, so he is outside the canvas. */}
-      <div ref={customer} className={classNames(styles.character, styles.compactVisitor)} />
+      {/* Not in this artwork. They come in from the side, in front of the counter, so they are outside the canvas. */}
+      <div ref={customer} className={classNames(styles.character, styles.visitor)} />
+      <div ref={nextCustomer} className={classNames(styles.character, styles.nextVisitor)} />
     </div>
   )
 }

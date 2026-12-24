@@ -13,6 +13,7 @@ export function useStory(cashierBox: string) {
   const scene = useRef<HTMLDivElement>(null)
   const cashier = useRef<HTMLDivElement>(null)
   const customer = useRef<HTMLDivElement>(null)
+  const nextCustomer = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   const [onScreen, setOnScreen] = useState(false)
   /** The page is ready, so the pictures and the player can load. */
@@ -31,8 +32,8 @@ export function useStory(cashierBox: string) {
   }, [onScreen, ready])
 
   useEffect(() => {
-    if (!preparing || !scene.current || !cashier.current || !customer.current) return
-    const cast = { scene: scene.current, cashier: cashier.current, customer: customer.current }
+    if (!preparing || !scene.current || !cashier.current || !customer.current || !nextCustomer.current) return
+    const cast = { scene: scene.current, cashier: cashier.current, customer: customer.current, nextCustomer: nextCustomer.current }
     const controller = new AbortController()
     const { signal } = controller
     const start = async () => {
@@ -54,7 +55,7 @@ export function useStory(cashierBox: string) {
     else story.pause()
   }, [story, onScreen])
 
-  return { scene, cashier, customer, onScreen, preparing, playing: story !== undefined }
+  return { scene, cashier, customer, nextCustomer, onScreen, preparing, playing: story !== undefined }
 }
 
 /** After the page has loaded and the browser has nothing to do, so the story never delays the page itself. */

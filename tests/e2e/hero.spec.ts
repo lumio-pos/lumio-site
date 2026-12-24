@@ -38,8 +38,21 @@ async function holdPicture(page: Page) {
   return release
 }
 
-/** The players of both people, in the scene that this screen size shows. */
+/** The cashier and both customers, in the scene that this screen size shows. */
 const people = (page: Page) => page.locator('[aria-labelledby="hero-heading"] svg[preserveAspectRatio="none"]')
+
+/** The left side of the box of a person and of what is drawn, once the player has drawn it, and the place in the order. */
+async function measure(svg: SVGElement | HTMLElement) {
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+  const isShown = (element: Element | null): boolean =>
+    !element || element === svg || (getComputedStyle(element).opacity !== '0' && getComputedStyle(element).display !== 'none' && isShown(element.parentElement))
+  const shapes = [...svg.querySelectorAll('path')].filter((path) => path.getBoundingClientRect().width > 0 && !path.closest('defs') && isShown(path))
+  return {
+    box: svg.getBoundingClientRect().left,
+    drawing: Math.min(...shapes.map((path) => path.getBoundingClientRect().left)),
+    order: Number(svg.parentElement && getComputedStyle(svg.parentElement).zIndex),
+  }
+}
 
 test('the scene moves while it is on screen', async ({ page }) => {
   await openAtScene(page)
@@ -54,7 +67,7 @@ test('the scene moves while it is on screen', async ({ page }) => {
   await expect.poll(isMoving).toBe(true)
 })
 
-test('the screen shows the sale, and the customer comes and goes', async ({ page }) => {
+test('the screen shows the sale', async ({ page }) => {
   await openAtScene(page)
   const scene = page.locator('[data-animated]')
   await expect(scene).toHaveCount(1)
@@ -70,21 +83,84 @@ test('the screen shows the sale, and the customer comes and goes', async ({ page
       return parts.filter((part) => part.querySelector('img') && isShown(part)).map((part) => part.dataset.part)
     })
   }
-  /** The people in the order of the page: the cashier, then the customer. */
-  const customer = scene.locator('svg').nth(1)
-  const left = () => customer.evaluate((svg) => svg.getBoundingClientRect().left)
-  const width = await page.evaluate(() => document.documentElement.clientWidth)
 
   expect(await at(0)).toEqual([])
   expect(await at(2)).toEqual(['empty', 'qris'])
   expect(await at(4)).toEqual(['empty', 'paid'])
-  expect(await left()).toBeLessThan(width)
   expect(await at(8)).toEqual(['empty'])
-  expect(await left()).toBeGreaterThanOrEqual(width)
   expect(await at(13)).toEqual(['empty', 'es-kopi-susu', 'kopi-susu-oat', 'order-2', 'order-3'])
-  expect(await left()).toBeLessThan(width)
   expect(await at(16)).toEqual(['empty', 'es-kopi-susu', 'kopi-susu-oat', 'croissant', 'aqua', 'order-2', 'order-3', 'order-4', 'order-5'])
   expect(await at(17.9)).toEqual([])
+})
+
+test('both customers get their turn at the counter', async ({ page }) => {
+  await openAtScene(page)
+  const scene = page.locator('[data-animated]')
+  await expect(scene).toHaveCount(1)
+  const width = await page.evaluate(() => document.documentElement.clientWidth)
+  /** Where a customer is at one second. A hand can be left of the box, which `reach` measures. */
+  const at = async (second: number) => {
+    await seek(scene, second)
+    const [first, next] = await Promise.all([1, 2].map((person) => people(page).nth(person).evaluate(measure)))
+    if (!first || !next) throw new Error('A customer is missing.')
+    return {
+      first: first.drawing < width,
+      next: next.drawing < width,
+      atCounter: first.box < next.box ? 'first' : 'next',
+      inFront: first.order > next.order ? 'first' : 'next',
+      nextReachesOut: next.box - next.drawing > 5,
+    }
+  }
+
+  expect(await at(2)).toMatchObject({ atCounter: 'first', inFront: 'first', nextReachesOut: false })
+  expect(await at(4)).toMatchObject({ first: true, atCounter: 'first' })
+  // The first one has left, and the next one orders and pays.
+  expect(await at(8)).toMatchObject({ first: false })
+  expect(await at(13)).toMatchObject({ next: true, atCounter: 'next', inFront: 'next' })
+  expect(await at(20)).toMatchObject({ next: true, atCounter: 'next', inFront: 'next', nextReachesOut: true })
+  // The other way around.
+  expect(await at(26.5)).toMatchObject({ next: false })
+  expect(await at(31)).toMatchObject({ first: true, atCounter: 'first', inFront: 'first' })
+})
+
+test('each round begins with both customers where the artwork has them', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openAtScene(page)
+  const scene = page.locator('[data-animated]')
+  await expect(scene).toHaveCount(1)
+  for (const second of [0, 36]) {
+    await seek(scene, second)
+    for (const [person, layer] of [
+      [1, 'customer-front'],
+      [2, 'customer-back'],
+    ] as const) {
+      const drawn = await people(page).nth(person).boundingBox()
+      const still = await scene.locator(`[data-layer="${layer}"]`).boundingBox()
+      expect(Math.abs((drawn?.x ?? 0) - (still?.x ?? NaN))).toBeLessThan(1)
+      expect(Math.abs((drawn?.y ?? 0) - (still?.y ?? NaN))).toBeLessThan(1)
+    }
+  }
+})
+
+test('the customer walks in once where the artwork has none', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await openAtScene(page)
+  const scene = page.locator('[data-animated]')
+  await expect(scene).toHaveCount(1)
+  const customer = people(page).nth(1)
+  const isHere = async () => (await customer.evaluate(measure)).drawing < 390
+
+  await seek(scene, 0)
+  expect(await isHere()).toBe(false)
+  await seek(scene, 2)
+  expect(await isHere()).toBe(true)
+
+  await scrollTo(page, 3000)
+  await expect(page.locator('[data-on-screen]')).toHaveCount(0)
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await scene.scrollIntoViewIfNeeded()
+  await expect(page.locator('[data-animated][data-on-screen]')).toHaveCount(1)
+  expect(await isHere()).toBe(true)
 })
 
 test('the shadow goes with the customer after the screen is turned', async ({ page }) => {
@@ -103,7 +179,7 @@ test('the scene moves when the screen was turned while it loaded', async ({ page
   await page.setViewportSize({ width: 744, height: 1133 })
   const release = await holdPicture(page)
   await openAtScene(page)
-  await expect(people(page)).toHaveCount(2)
+  await expect(people(page)).toHaveCount(3)
   await page.setViewportSize({ width: 1133, height: 744 })
   release()
   await expect(page.locator('[data-animated]').filter({ visible: true })).toHaveCount(1)
@@ -111,17 +187,17 @@ test('the scene moves when the screen was turned while it loaded', async ({ page
   await expect(page.locator('[data-animated]').filter({ visible: true })).toHaveCount(1)
 })
 
-test('both people are there when motion was off for a moment while the scene loaded', async ({ page }) => {
+test('everybody is there when motion was off for a moment while the scene loaded', async ({ page }) => {
   const release = await holdPicture(page)
   await openAtScene(page)
-  await expect(people(page)).toHaveCount(2)
+  await expect(people(page)).toHaveCount(3)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.locator('[data-part]')).toHaveCount(0)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await expect(page.locator('[data-part]').first()).toBeAttached()
   release()
   await expect(page.locator('[data-animated]')).toHaveCount(1)
-  await expect(people(page)).toHaveCount(2)
+  await expect(people(page)).toHaveCount(3)
 })
 
 test('the scene rests while it is off screen', async ({ page }) => {

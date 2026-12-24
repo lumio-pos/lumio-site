@@ -2,10 +2,16 @@
 .wide,
 .compact {
   --counter: url('@/assets/illustrations/hero-desktop/counter.svg?inline');
+
+  /* The order of the customers stays inside. */
+  isolation: isolate;
 }
 
 /* ---- Wide: --px, --scene-width and --scene-right come from Hero.module.css ---- */
 .wide {
+  --unit: var(--px);
+  --edge: 1440;
+
   display: none;
   position: absolute;
   inset: 0;
@@ -81,15 +87,26 @@
   transform-origin: 94% 62%;
 }
 
-/* From the left side of the customer to the right side of the screen, and a little more. */
-.visitor {
-  --way-out: calc(var(--scene-right) + 0.169 * var(--scene-width) + 12px);
+/*
+ * The two customers. `--left` and `--top` are their place in the wide artwork, `--unit` is one of its pixels, and
+ * `--edge` is the pixel at the right side of the scene. They leave from there to the right side of the screen.
+ */
+.visitor,
+.nextVisitor {
+  /* 24 more, because a hand can be outside the box. */
+  --way-out: calc(var(--scene-right) + (var(--edge) - var(--left) + 24) * var(--unit));
+  /* Where they come from the first time. */
+  --entrance: var(--way-out);
 }
 
-.visitor,
-.compactVisitor {
-  /* Where the first customer comes from. */
-  --entrance: var(--way-out);
+.visitor {
+  --left: 1198;
+  --top: 488;
+}
+
+.nextVisitor {
+  --left: 1359;
+  --top: 500;
 }
 
 /* The player draws as soon as it has loaded, but the story may still wait for a picture, or never start. */
@@ -108,7 +125,7 @@
   transform: none !important;
 }
 
-[data-animated] :is([data-layer='cashier'], [data-layer='customer-front']) {
+[data-animated] :is([data-layer='cashier'], [data-layer='customer-front'], [data-layer='customer-back']) {
   visibility: hidden;
 }
 
@@ -138,7 +155,7 @@
 
 .compactArt,
 .compactCounter,
-.compactVisitor,
+.compact :is(.visitor, .nextVisitor),
 .compact::after {
   --scene-width: min(100cqi, 546px);
   --scene-right: calc((100cqi - var(--scene-width)) / 2);
@@ -151,17 +168,26 @@
   overflow: visible;
 }
 
-/* Beside the cashier as in the wide artwork, at 64%. A phone shows only his hand. */
-.compactVisitor {
-  --way-out: calc(var(--scene-right) + 0.115 * var(--scene-width) + 12px);
+/* Beside the cashier as in the wide artwork, at 64%. A phone shows only an arm. */
+.compact :is(.visitor, .nextVisitor) {
+  --unit: calc(0.64 / 390 * var(--scene-width));
+  --edge: 1268;
 
   position: absolute;
-  z-index: 1;
-  top: calc(210 / 390 * var(--scene-width));
-  left: calc(var(--scene-right) + 0.8854 * var(--scene-width));
-  width: calc(137.6 / 390 * var(--scene-width));
-  aspect-ratio: 215 / 430;
+  top: calc((var(--top) - 160) * var(--unit));
+  /* The scene is 609 of these pixels wide. */
+  left: calc(var(--scene-right) + (var(--left) - var(--edge) + 609) * var(--unit));
   pointer-events: none;
+}
+
+.compact .visitor {
+  width: calc(215 * var(--unit));
+  height: calc(430 * var(--unit));
+}
+
+.compact .nextVisitor {
+  width: calc(137 * var(--unit));
+  height: calc(408 * var(--unit));
 }
 
 /* The same as in the wide scene. The pattern repeats every 39px. */
@@ -236,8 +262,8 @@
     display: block;
   }
 
-  /* The artwork already has him. */
-  .visitor {
+  /* The artwork already has them. */
+  .wide :is(.visitor, .nextVisitor) {
     --entrance: 0px;
   }
 }
@@ -267,14 +293,7 @@
       flicker 9s linear calc(12 * var(--sway-delay)) infinite paused;
   }
 
-  /* The feet stay on the floor. 0.5% of their height is 2px. */
-  .breathing {
-    transform-origin: bottom;
-    animation: breathe 4s ease-in-out infinite paused;
-  }
-
-  [data-on-screen] .light::before,
-  [data-on-screen] .breathing {
+  [data-on-screen] .light::before {
     animation-play-state: running;
   }
 }
@@ -344,11 +363,5 @@
 
   52.5% {
     opacity: 0.26;
-  }
-}
-
-@keyframes breathe {
-  50% {
-    transform: scaleY(1.005);
   }
 }

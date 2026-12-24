@@ -1,17 +1,21 @@
 import lottie from 'lottie-web/build/player/lottie_light'
 import cashierData from '@/assets/animations/hero-cashier.json'
 import customerData from '@/assets/animations/hero-customer.json'
+import nextCustomerData from '@/assets/animations/hero-next-customer.json'
 import { products, x, y, type SalePart } from './sale'
 
 /*
- * The story of one sale, in seconds. Only useStory.ts loads this file, after the page is ready.
+ * The story of the hero, in seconds. Only useStory.ts loads this file, after the page is ready.
  *
- * It begins with the artwork of Figma: the order is complete, and the cashier holds the coffee. Then he pays with his
- * phone (0.5), gets the coffee (4), and leaves (5). The next customer walks in (9), and orders (11.4) what the
- * artwork shows, so the last frame is the first one again.
+ * It begins with the artwork of Figma: the order is complete, the cashier holds the coffee, and somebody waits in line.
+ * The customer pays with a phone (0.5), gets the coffee (4), and leaves (5). The next one steps to the counter (8),
+ * and orders (11.4) what the artwork shows. So the sale starts again after 18 seconds, with the other customer. The
+ * first one is back in line by then (13), and after two sales everybody stands as in the artwork.
  */
 const LENGTH = 18
-/** Of the two characters. */
+/** Both customers do the same, one sale apart. */
+const ROUND = 2 * LENGTH
+/** Of the drawn people. */
 const FPS = 60
 
 const PAY = 0.75
@@ -32,7 +36,10 @@ export interface Story {
 export interface Cast {
   scene: HTMLElement
   cashier: HTMLElement
+  /** The one at the counter in the artwork. */
   customer: HTMLElement
+  /** The one who waits. */
+  nextCustomer: HTMLElement
 }
 
 type Step = readonly [second: number, frame: Keyframe]
@@ -48,12 +55,16 @@ const EASE_IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)'
  * `signal` takes everything away again, also while the story still loads. The player empties its element then, so a
  * new story may only start after that.
  */
-export async function createStory({ scene, cashier, customer }: Cast, cashierBox: string, signal: AbortSignal): Promise<Story> {
+export async function createStory(cast: Cast, cashierBox: string, signal: AbortSignal): Promise<Story> {
+  const { scene, cashier, customer, nextCustomer } = cast
   const characters = [
-    { container: cashier, animationData: cashierData as unknown, viewBoxSize: cashierBox },
-    { container: customer, animationData: customerData as unknown, viewBoxSize: '8 8 215 430' },
-  ].map(({ container, animationData, viewBoxSize }) =>
-    lottie.loadAnimation({
+    { container: cashier, animationData: cashierData as unknown, viewBoxSize: cashierBox, start: 0, length: LENGTH },
+    { container: customer, animationData: customerData as unknown, viewBoxSize: '8 8 215 430', start: 0, length: ROUND },
+    { container: nextCustomer, animationData: nextCustomerData as unknown, viewBoxSize: '69 30 137 408', start: LENGTH, length: ROUND },
+  ].map(({ container, animationData, viewBoxSize, start, length }) => ({
+    start,
+    length,
+    player: lottie.loadAnimation({
       container,
       animationData,
       renderer: 'svg',
@@ -61,23 +72,23 @@ export async function createStory({ scene, cashier, customer }: Cast, cashierBox
       autoplay: false,
       rendererSettings: { preserveAspectRatio: 'none', viewBoxSize },
     }),
-  )
+  }))
   const pictures = scene.querySelectorAll<HTMLImageElement>('[data-part] img')
   let animations: Animation[] = []
   let request = 0
   const destroy = () => {
     cancelAnimationFrame(request)
     animations.forEach((animation) => animation.cancel())
-    characters.forEach((item) => item.destroy())
+    characters.forEach(({ player }) => player.destroy())
   }
   signal.addEventListener('abort', destroy)
   try {
     await Promise.all([
-      ...characters.map((item) => item.isLoaded || new Promise<void>((done) => void item.addEventListener('DOMLoaded', () => done()))),
+      ...characters.map(({ player }) => player.isLoaded || new Promise<void>((done) => void player.addEventListener('DOMLoaded', () => done()))),
       ...[...pictures].map((picture) => picture.decode()),
     ])
     signal.throwIfAborted()
-    animations = [...sale(scene), ...arm(scene), ...walk(scene, customer)]
+    animations = [...sale(scene), ...arm(scene), ...walk(cast)]
   } catch (error) {
     // Without one of its parts the sale makes no sense. The still artwork stays.
     destroy()
@@ -89,7 +100,10 @@ export async function createStory({ scene, cashier, customer }: Cast, cashierBox
   const now = () => Number(clock?.currentTime ?? 0)
 
   // In whole frames, so a screen of 120 Hz does not draw each one twice.
-  const draw = () => characters.forEach((item) => item.goToAndStop(Math.round((now() / 1000) * FPS) % (LENGTH * FPS), true))
+  const draw = () => {
+    const second = now() / 1000
+    for (const { player, start, length } of characters) player.goToAndStop(Math.round((second + start) * FPS) % (length * FPS), true)
+  }
   const tick = () => {
     draw()
     request = requestAnimationFrame(tick)
@@ -100,7 +114,7 @@ export async function createStory({ scene, cashier, customer }: Cast, cashierBox
     play: () => {
       const time = now()
       for (const animation of animations) {
-        // The entrance on a small screen happens once. To play it after its end would start it again.
+        // An entrance on a small screen happens once. To play it after its end would start it again.
         if (time >= Number(animation.effect?.getComputedTiming().endTime)) continue
         animation.currentTime = time
         animation.play()
@@ -120,10 +134,10 @@ function find(scene: HTMLElement, selector: string) {
   return element
 }
 
-/** Repeats with the story. The first step is at 0 and the last one at the end. */
-function track(target: Element, steps: readonly Step[]) {
-  const frames = steps.map(([second, frame]) => ({ easing: EASE_IN_OUT, ...frame, offset: second / LENGTH }))
-  return target.animate(frames, { duration: LENGTH * 1000, iterations: Infinity })
+/** Repeats. The first step is at 0 and the last one at the end. `start` is where in the steps the story begins. */
+function track(target: Element, steps: readonly Step[], { length = LENGTH, start = 0 } = {}) {
+  const frames = steps.map(([second, frame]) => ({ easing: EASE_IN_OUT, ...frame, offset: second / length }))
+  return target.animate(frames, { duration: length * 1000, delay: -start * 1000, iterations: Infinity })
 }
 
 /** There from one second until the order is complete, with a short fade in. */
@@ -262,31 +276,58 @@ function arm(scene: HTMLElement) {
   ]
 }
 
-/** The way of the customer, from his place to outside the screen and back. `--way-out` is its length. */
-function walk(scene: HTMLElement, customer: HTMLElement) {
-  const away = { transform: 'translateX(var(--way-out))' }
-  const here = { transform: 'translateX(0)' }
-  const distance = scene.getBoundingClientRect().right - customer.getBoundingClientRect().left
-  // The drawn legs cover the width of his box in one second. Never so slow that he is late. There is nothing to
-  // measure when the visitor has turned the screen, and now sees the other scene.
-  const seconds = Math.min(Math.max(distance / customer.offsetWidth || 0, 0.8), 2)
+/**
+ * The ways of the customers: out to the right, back into the line, and to the counter. Places are in pixels of the
+ * artwork, from where it shows this customer. `--unit` is one of them, and `--way-out` goes past the screen.
+ */
+function walk({ scene, customer, nextCustomer }: Cast) {
+  const fromCustomer = scene.getBoundingClientRect().right - customer.getBoundingClientRect().left
+  // The drawn legs cover the width of the first customer, 215, in one second. Never so slow that somebody is late.
+  // There is nothing to measure when the visitor has turned the screen, and now sees the other scene.
+  const time = (place: number) => Math.min(Math.max(fromCustomer / customer.offsetWidth - place / 215 || 0, 0.8), 2)
+  const own = { x: 0, y: 0 }
+  const step = { x: 127, y: 10 }
+  const at = ({ x, y }: typeof own) => ({ transform: `translate(calc(${x} * var(--unit)), calc(${y} * var(--unit)))` })
+  const outside = ({ y }: typeof own) => ({ transform: `translate(var(--way-out), calc(${y} * var(--unit)))` })
 
-  const way: Step[] = [
-    [0, here],
-    [5.2, { ...here, easing: 'cubic-bezier(0.4, 0.1, 0.8, 0.9)' }],
-    [5.2 + seconds * 1.1, away],
-    [10.55 - seconds, { ...away, easing: 'cubic-bezier(0.2, 0.1, 0.6, 0.9)' }],
-    [10.55, here],
-    [LENGTH, here],
+  const people = [
+    { person: customer, shadow: 'customer-front-shadow', counter: own, line: { x: step.x, y: -step.y }, start: 0, enters: { from: 0.2, to: 1.4 } },
+    { person: nextCustomer, shadow: 'customer-back-shadow', counter: { x: -step.x, y: step.y }, line: own, start: LENGTH, enters: { from: 8.2, to: 9.6 } },
   ]
-  // Only the wide artwork has one.
-  const shadow = scene.querySelector('[data-layer="customer-front-shadow"]')
-  // Where the artwork has no customer, the first one walks in when it is time to pay. Elsewhere `--entrance` is 0.
-  const outside = { translate: 'var(--entrance)' }
-  const entrance = [outside, { ...outside, offset: 0.15, easing: EASE_OUT }, { translate: '0' }]
-  return [
-    track(customer, way),
-    ...(shadow ? [track(shadow, way)] : []),
-    customer.animate(entrance, { duration: 1400, fill: 'backwards' }),
-  ]
+  return people.flatMap(({ person, shadow, counter, line, start, enters: { from, to } }) => {
+    const options = { length: ROUND, start }
+    const way: Step[] = [
+      [0, at(counter)],
+      [5.2, { ...at(counter), easing: 'cubic-bezier(0.4, 0.1, 0.8, 0.9)' }],
+      [5.2 + time(0) * 1.1, outside(counter)],
+      [13.6 - time(step.x), { ...outside(line), easing: 'cubic-bezier(0.2, 0.1, 0.6, 0.9)' }],
+      [13.6, at(line)],
+      [26.2, at(line)],
+      [27.6, at(counter)],
+      [ROUND, at(counter)],
+    ]
+    // Whoever is at the counter stands in front. It changes while one of them is outside.
+    const depth: Step[] = [
+      [0, { zIndex: 2 }],
+      [9, { zIndex: 2 }],
+      [9.01, { zIndex: 1 }],
+      [26, { zIndex: 1 }],
+      [26.01, { zIndex: 2 }],
+      [ROUND, { zIndex: 2 }],
+    ]
+    // Where the artwork has no customers, they come in when it is their turn. Elsewhere `--entrance` is 0.
+    const enter = [
+      { translate: 'var(--entrance)' },
+      { translate: 'var(--entrance)', offset: from / to, easing: EASE_OUT },
+      { translate: '0' },
+    ]
+    // Only the wide artwork has shadows.
+    const onFloor = scene.querySelector(`[data-layer="${shadow}"]`)
+    return [
+      track(person, way, options),
+      track(person, depth, options),
+      ...(onFloor ? [track(onFloor, way, options)] : []),
+      person.animate(enter, { duration: to * 1000, fill: 'backwards' }),
+    ]
+  })
 }

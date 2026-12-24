@@ -98,14 +98,14 @@ The three product screens come from the components `Screenshot/Kasir sell`, `Scr
 
 The hero also shows one sale, step by step. Its screens are `Screenshot/Kasir sell, empty order`, `Kasir sell, 2 items` to `4 items`, `Kasir pay, QRIS` and `Kasir pay, received`. The design system has no pattern for a payment by QRIS, so the last two are our own layout of its components. They must follow the app when it has these screens. The QR code is a drawing that no reader accepts.
 
-`src/assets/animations/` holds the cashier and the customer of the hero as Lottie files. Their source is the document `lumio-hero` in the Lottie Creator account of the owner. They are drawn over the still artwork, so when that artwork changes in Figma, the animations must be made again. They last as long as the story in `story.ts`, which moves everything else: a change of the times there needs the same change in Lottie Creator. `HeroScene.tsx` says which part of each animation covers its still layer.
+`src/assets/animations/` holds the cashier and the two customers of the hero as Lottie files. Their source is the document `lumio-hero` in the Lottie Creator account of the owner. They are drawn over the still artwork, so when that artwork changes in Figma, the animations must be made again. They last as long as the story in `story.ts`, which moves everything else: a change of the times there needs the same change in Lottie Creator. `HeroScene.tsx` (cashier) and `story.ts` (customers) say which part of each animation covers its still layer.
 
 `public/og-image.png` (1200x630) is a picture of the hero artwork with the logo and the headline. It is made by hand, so replace it when the headline changes. `favicon.svg`, `favicon.ico` (Google does not list SVG among the formats it shows) and `apple-touch-icon.png` come from `src/assets/logo/`.
 
 ## Motion
 
-- CSS, plus the small primitives in `src/components/motion`. Only the two people in the hero use a library, `lottie-web`, which downloads after the page is ready. The plan per section and the reasons are in [MOTION.md](MOTION.md).
-- Animate `transform`, `opacity` and `clip-path` only.
+- CSS, plus the small primitives in `src/components/motion`. Only the people in the hero use a library, `lottie-web`, which downloads after the page is ready. The plan per section and the reasons are in [MOTION.md](MOTION.md).
+- Animate `transform`, `opacity` and `clip-path` only. One exception: the two customers in the hero change their `z-index` when they swap places.
 - Durations and easings are tokens in `src/styles/motion.css`.
 - With `prefers-reduced-motion: reduce`, every section renders its final state, which is the Figma state. Visual comparison runs in this mode.
 - Content is never hidden when JavaScript is off or late. The hidden start state of a reveal applies only under `html[data-motion='on']`.
