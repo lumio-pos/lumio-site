@@ -60,8 +60,8 @@ Motion tells the story of the shop: it opens, it gets busy, the numbers add up, 
 
 1. One signature moment per section. Everything else is still, or uses the plain reveal.
 2. An entrance plays once. Scrolling back does not replay it.
-3. One quiet movement at a time. `useAmbient` gives it to the one section in the middle of the screen, and pauses the others. It plays once and ends within five seconds. Longer or endless movement needs a stop button (WCAG 2.2.2).
-4. The last frame is the Figma frame. Every movement ends exactly there.
+3. One quiet movement at a time. `useAmbient` gives it to the one section in the middle of the screen, and pauses the others. It plays once and ends within five seconds. Longer or endless movement needs a stop button (WCAG 2.2.2). The hero has one, and moves for as long as it is on screen.
+4. The last frame is the Figma frame. Every movement ends exactly there, and one that repeats passes it in every round.
 5. Illustrations are never redrawn or recolored. A layer gets `transform`, `opacity` or `clip-path`, nothing else.
 6. Orange marks what matters, so motion does the same: the thing that moves is the point of the section.
 7. The hero headline, text and buttons never start hidden.
@@ -88,13 +88,19 @@ Layer names are those in `src/assets/illustrations/`. "Final" means the Figma fr
 
 ### Hero
 
+The only section that keeps moving, at the request of the owner. So it is also the only one with a stop button.
+
 | | |
 |---|---|
-| Signature | The cashier taps the tablet, and the tablet answers. `tapping-arm` lifts 3° at the shoulder, lands, and presses 2px together with `tablet` and its screen. |
-| Trigger | From 54rem: page load, after 900ms. Below: when the counter comes on screen, after 200ms, because on a phone the arm starts below the screen. Once. |
-| Tokens | Lift and landing `--duration-slow` each, `--ease-in-out`. Press `--duration-base` each way, `--ease-out`. |
-| Quiet part | The lamps sway: 0°, 1.6°, -1°, 0.5°, 0°. 3s, once, 150ms apart. They start and end at rest. |
-| Ambient | From 75rem: `customer-front` and `customer-back` breathe once, 0.5% in height (2px) from the feet, 4s, 1s apart. `hero-mobile` has no customers, so nothing moves there. |
+| Story | The cashier taps the tablet, turns to the customer and hands over the coffee, and the customer takes it. Then both only blink and move their heads a little. 12s, repeats. The steam rises slowly all the time. |
+| Built with | Two Lottie animations, `src/assets/animations/hero-cashier.json` and `hero-customer.json`, made from the Figma artwork in Lottie Creator. The tap is CSS, because the arm lies over the counter and the tablet. It starts again with every round of the animation. |
+| Start | When half of the cashier is on screen, the page has loaded and the browser is idle. The player and both animations are one file that only this moment downloads. Until then, and when that fails, the still artwork is there. The first and the last frame of the animations are the artwork, so nothing jumps. |
+| Pause | Off screen, and with the button. The button stops everything in the section, also the CSS. |
+| Tap | 900ms after the start. `tapping-arm` lifts 3° at the shoulder, lands, and presses 2px together with `tablet` and its screen. Lift and landing `--duration-slow` each, press `--duration-base` each way. |
+| Lamps | They sway once: 0°, 1.6°, -1°, 0.5°, 0°. 3s, 150ms apart. Their light goes on with a flicker, then breathes, with one short double dip every 9s. Not in Figma, so it exists only with motion on. |
+| Customers | From 75rem. `customer-back` breathes: 0.5% in height (2px) from the feet, 4s. |
+
+A flicker can be harmful. Keep it to two dips in a second (WCAG 2.3.1 allows three flashes), on a small part of the screen, and never darker than half of the light.
 
 ### Problem
 
@@ -175,10 +181,10 @@ The old page fades out above the complete new page, `--duration-base`, `--ease-o
 | Counting "Rp 199.000", "30 hari" and "7 hari" | The section asks for trust. A price should not run through wrong values. |
 | PIN tiles that can be chosen | It looks like a sign-in and does nothing. A button must do what it promises. |
 | A ripple or glow on the tablet | It would add artwork that Figma does not have. |
-| A flickering lamp | Unpleasant, and a risk for people sensitive to flashes. |
+| A strong or steady flicker of the lamps | Unpleasant, and a risk for people sensitive to flashes. The hero has a mild one, see there. |
 | Parallax and pinned sections | They take over the scroll and work badly on phones. |
 | Text split into letters or words | Slower to read, and worse for screen readers. |
-| Lamps that swing all the time | Endless movement needs a stop button, and it would run next to the breathing customers. |
+| Lamps that swing all the time | They would draw the eye away from the coffee. |
 | Hover effects on feature cards | They are not links. |
 | Replaying entrances when scrolling back | The visitor is re-reading and should not wait again. |
 
@@ -221,9 +227,11 @@ How the start state stays safe:
 
 `CountUp` keeps the final text in the page for screen readers and for the width. The running number is drawn on top, aligned to the right, with tabular numerals, and is hidden from screen readers. It follows the `scene` of its parent, so several parts can start together.
 
-### Why there is no animation library
+### Why there is only one animation library
 
-CSS does all of the plan: keyframes for the lamps, `animation-timeline` for the two scroll-linked moments, `position: sticky` for the receipt on phones, `--ease-spring` for the pops, and one small `requestAnimationFrame` loop in `CountUp`. So there is no `MotionProvider` and no `motion` package.
+CSS does almost all of the plan: keyframes for the lamps, `animation-timeline` for the two scroll-linked moments, `position: sticky` for the receipt on phones, `--ease-spring` for the pops, and one small `requestAnimationFrame` loop in `CountUp`. So there is no `MotionProvider` and no `motion` package.
+
+The exception is the two people in the hero. Eyes, arms and steam need shapes that bend and a timeline that someone can edit, and `lottie-web` plays that. The site uses its light build (SVG only, no expressions), about 50 KB compressed with both animations, and downloads it after the page is ready.
 
 ## 6. References
 

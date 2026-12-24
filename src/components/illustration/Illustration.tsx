@@ -43,6 +43,18 @@ const place = ({ x, y, width, height }: Box): CSSProperties => ({
   '--h': `${height}%`,
 })
 
+interface LayerBoxProps<N extends IllustrationName> extends Omit<ComponentPropsWithRef<'div'>, 'children' | 'style'> {
+  name: N
+  layer: LayerName<N>
+}
+
+/** An empty box in the place of one layer, for something that moves along with it. Goes into `after`. */
+export function LayerBox<N extends IllustrationName>({ name, layer, className, ...rest }: LayerBoxProps<N>) {
+  const art: Manifest = illustrations[name]
+  const box = art.layers.find(({ id }) => id === layer)
+  return <div {...rest} className={classNames(styles.layer, className)} style={box && place(box)} />
+}
+
 /** Figma artwork as a stack of layers on the original canvas. Takes the width of its parent. Always decorative. */
 export function Illustration<N extends IllustrationName>({
   name,

@@ -69,6 +69,35 @@
   display: none;
 }
 
+/* ---- The animated cashier and customer. The still layers go once they are there. ---- */
+.character svg {
+  /* The coffee and the steam go past the box of the still layer. */
+  overflow: visible;
+  /* The player sets one that can move the drawing by half a pixel. */
+  transform: none !important;
+}
+
+[data-animated] :is([data-layer='cashier'], [data-layer='customer-front']) {
+  visibility: hidden;
+}
+
+/*
+ * The light under a lamp, in the shape of the one in the problem scene. Not in Figma: it is there only
+ * while the scene moves. The box is the lamp, so the light hangs and sways with it.
+ */
+.light::before {
+  content: '';
+  position: absolute;
+  top: 97%;
+  left: 50%;
+  width: 300%;
+  aspect-ratio: 292 / 230;
+  background: linear-gradient(var(--orange-300), transparent 92%);
+  clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  translate: -50%;
+}
+
 /* ---- Compact ---- */
 .compact {
   position: relative;
@@ -77,24 +106,39 @@
 }
 
 .compactArt,
-.compactCounter {
+.compactCounter,
+.compact::after {
   --scene-width: min(100cqi, 546px);
   --scene-right: calc((100cqi - var(--scene-width)) / 2);
 }
 
 .compactArt {
   width: var(--scene-width);
-  /* Figma cuts the canvas of 470 at 408, where the facts begin. */
-  margin: 0 auto calc(-62 / 390 * var(--scene-width));
+  /* Figma cuts the canvas of 470 at 364, right above the ornament. */
+  margin: 0 auto calc(-106 / 390 * var(--scene-width));
   overflow: visible;
 }
 
 /* The same as in the wide scene. The pattern repeats every 39px. */
 .compactCounter {
   position: absolute;
-  inset: calc(340 / 408 * 100%) 0 0;
+  inset: calc(340 / 453 * 100%) 0 0;
   background: url('@/assets/illustrations/hero-mobile/counter.svg?inline') repeat-x
     calc(50cqi) top / var(--scene-width) auto;
+}
+
+/*
+ * The front of the counter with its ornament and foot, from one edge of the screen to the other. The compact
+ * artwork has one row and no foot. The wide one has the same pattern with two rows and a foot, on tiles of 72px
+ * instead of 39px, so its canvas of 1440 is 780 here: twice the scene. Its ornament starts 28px below the top.
+ */
+.compact::after {
+  content: '';
+  position: relative;
+  display: block;
+  height: calc(89 / 390 * var(--scene-width));
+  background: url('@/assets/illustrations/hero-desktop/counter.svg?inline') repeat-x
+    center calc(-28 * 39 / 72 / 390 * var(--scene-width)) / calc(2 * var(--scene-width)) auto;
 }
 
 /* The lamps hang where the header has room: between the links and "Masuk", and beside the last button. */
@@ -150,25 +194,31 @@
 
 /* ---- Motion: the end of every movement is the Figma frame ---- */
 :global(html[data-motion='on']) {
-  .lamp {
+  .lamp,
+  .light {
     transform-origin: top;
-    animation: sway 3s var(--ease-in-out) 200ms;
+    animation: sway 3s var(--ease-in-out) var(--sway-delay, 200ms);
   }
 
   .second {
-    animation-delay: 350ms;
+    --sway-delay: 350ms;
   }
 
   .third {
-    animation-delay: 500ms;
+    --sway-delay: 500ms;
   }
 
-  .wide {
+  .wide,
+  .compact {
+    /* The cashier looks at the tablet first. */
     --tap-delay: 900ms;
   }
 
-  .compact {
-    --tap-delay: 200ms;
+  /* On with a flicker, and now and then a short one. Never darker than half, and never more than two in a second. */
+  .light::before {
+    animation:
+      light-on 1.4s linear var(--sway-delay, 200ms) both paused,
+      flicker 9s linear calc(12 * var(--sway-delay, 200ms)) infinite paused;
   }
 
   /* Lift, land, and press together with the tablet. */
@@ -187,15 +237,11 @@
   /* The feet stay on the floor. 0.5% of their height is 2px. */
   .breathing {
     transform-origin: bottom;
-    animation: breathe 4s ease-in-out paused;
+    animation: breathe 4s ease-in-out infinite paused;
   }
 
-  /* A delay, not a negative one, so it also starts from rest. All of it ends within 5s (WCAG 2.2.2). */
-  .later {
-    animation-delay: 1s;
-  }
-
-  :global([data-ambient='on']) .breathing {
+  [data-on-screen] .light::before,
+  [data-on-screen] .breathing {
     animation-play-state: running;
   }
 }
@@ -211,6 +257,60 @@
 
   78% {
     transform: rotate(0.5deg);
+  }
+}
+
+@keyframes light-on {
+  0% {
+    opacity: 0;
+  }
+
+  12%,
+  30% {
+    opacity: 0.4;
+  }
+
+  40% {
+    opacity: 0.15;
+  }
+
+  62% {
+    opacity: 0.5;
+  }
+
+  74% {
+    opacity: 0.32;
+  }
+
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  46%,
+  56%,
+  100% {
+    opacity: 0.5;
+  }
+
+  /* Breathes a little in between. */
+  24%,
+  80% {
+    opacity: 0.42;
+  }
+
+  48.5% {
+    opacity: 0.28;
+  }
+
+  50.5% {
+    opacity: 0.46;
+  }
+
+  52.5% {
+    opacity: 0.26;
   }
 }
 

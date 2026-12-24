@@ -14,6 +14,7 @@ Measured from Figma `Site Lumio` (`rxeRIw6wfwE05GZaNxiDE2`), page `0:1`, with re
 - **No raw hex exists on page `0:1`.** Every solid fill and stroke is bound to a variable, artwork included.
 - No annotations and no hidden layers on the page.
 - Checked again on 24 December 2026, after an update of the Figma file: logo in header, receipt and footer, shorter final section with new artwork, light footer, name in the PIN row. All other texts and sizes are the same. The site differs only in the mobile sign-up note, see A1 and A2 in section 12.
+- Changed in Figma on 24 December 2026, at the request of the owner: the three fact cards on the counter of the mobile hero are gone and the counter shows its ornament. The hero is 251 shorter, so every mobile section below it moved up by 251. The version before it is saved in Figma as "Before: remove fact cards from mobile hero".
 
 ### Text styles
 
@@ -40,15 +41,15 @@ Plus Jakarta Sans. All page text uses a style, there are no local overrides.
 
 | Section | D y | D height | M y | M height | Surface |
 |---|---|---|---|---|---|
-| Hero | 0 | 940 | 0 | 1274 | `orange/50` |
-| Problem and solution | 940 | 1084 | 1274 | 1624 | `bg/inverse`, then D `bg/app` |
-| Features | 2024 | 2224 | 2898 | 3237.2 | `bg/app` |
-| A day in the shop | 4248 | 864 | 6135.2 | 765.33 | `bg/surface` |
-| How it works | 5112 | 971.41 | 6900.53 | 1479.12 | `bg/app` |
-| Social proof | 6083.41 | 1212 | 8379.65 | 1720.31 | `bg/surface` |
-| Final call to action | 7295.41 | 766 | 10099.96 | 1162 | `orange/500` |
-| Footer | 8061.41 | 292 | 11261.96 | 588 | `orange/50` |
-| Page | | 8353.41 | | 11849.96 | |
+| Hero | 0 | 940 | 0 | 1023 | `orange/50` |
+| Problem and solution | 940 | 1084 | 1023 | 1624 | `bg/inverse`, then D `bg/app` |
+| Features | 2024 | 2224 | 2647 | 3237.2 | `bg/app` |
+| A day in the shop | 4248 | 864 | 5884.2 | 765.33 | `bg/surface` |
+| How it works | 5112 | 971.41 | 6649.53 | 1479.12 | `bg/app` |
+| Social proof | 6083.41 | 1212 | 8128.65 | 1720.31 | `bg/surface` |
+| Final call to action | 7295.41 | 766 | 9848.96 | 1162 | `orange/500` |
+| Footer | 8061.41 | 292 | 11010.96 | 616 | `orange/50` |
+| Page | | 8353.41 | | 11626.96 | |
 
 ### Interactions wired in Figma
 
@@ -126,7 +127,7 @@ D `8:157`, M `12:1743`. Surface `orange/50`, clips.
 
 | | D | M |
 |---|---|---|
-| Component | `Illustration/Site/Hero desktop` 1440x940 at 0,0, scale 1 | `Illustration/Site/Hero mobile` 390x470 at 0,0 of a **390x408 clip frame** at section 0,570 |
+| Component | `Illustration/Site/Hero desktop` 1440x940 at 0,0, scale 1 | `Illustration/Site/Hero mobile` 390x470 at 0,0 of a **390x364 clip frame** at section 0,570. Below it comes the counter front, see there |
 | Order back to front | wall, backdrop, lamps, shelves, cashier, counter, floor, counter-top, tablet, Tablet screen, tapping-arm, customers | backdrop, lamps, shelves, cashier, counter, tablet, Tablet screen, tapping-arm |
 | Tablet screen | 669,481 282x176.25, r9*, clips, holds `Screenshot/Kasir sell` | 21,209 174x108, r9*, holds the screenshot at 174x108.75 |
 
@@ -156,27 +157,29 @@ M positions, illustration space (add 570 for section y):
 | shelves | 24,110.7 | 136x73.05 |
 | cashier | 248.4,169.2 | 120.4x289.9 |
 | counter top `neutral/900` | 0,340 | 390x18 |
-| counter front `orange/500` | 0,358 | 390x112, ornament 1.34,365.34 387.32x36.32 |
+| counter front `orange/500` | 0,358 | 390x112, ornament 1.34,365.34 387.32x36.32. Only the first 6 show |
 | tablet | 12,200 | 192x140 |
 | tapping-arm | 167.77,264.89 | 97.36x51.89 |
 
 Overlaps: the counter covers the lower body of the cashier. The tapping arm lies over the tablet screen. D: customers stand in front of the counter and floor. The header lies over the lamp cables.
 
-### Facts on the counter (**M only**, `12:2000`)
+### Counter front (**M only**, `72:2952`)
 
-Section 0,978, 390x296, `orange/500`, padding 8/16/24/16, gap 12. The fill continues the counter front (same color), so there is no visible seam.
+Section 0,934, 390x89, `orange/500`, clips. It continues the counter of the illustration above it, so there is no visible seam.
 
-Each card: 358x80, `orange/400`, r12*, padding 16, gap 16, centered vertically. Icon 24, `text/primary`. Text column gap 4.
+It holds a second instance of `Illustration/Site/Hero desktop` (`72:2953`) at -195,-388.92, scaled by 39/72 to 780x509.17, because the mobile artwork has one row of ornament and no foot. The pattern is the same one, on tiles of 72 on D and 39 on M. What shows:
 
-| Icon | Title (`title-m`, `text/primary`) | Text (`body-m`, `text/primary`) |
+| Part | Section y | Height |
 |---|---|---|
-| WifiSlash | Tetap jualan saat offline | Sampai 7 hari, lalu data terkirim sendiri |
-| Money | Tunai, QRIS, kartu, transfer | Bisa digabung dalam satu transaksi |
-| CheckCircle | Satu harga, semua fitur | Rp 199.000 per outlet per bulan |
+| Ornament, two rows of 39, `orange/400` and `orange/600` | 934 | 78 |
+| Rest of the front, `orange/500` | 1012 | 1.08 |
+| Foot `orange/600` | 1013.08 | 9.92 |
+
+The next section follows directly at 1023.
 
 ### D and M differ
 
-- M only: the note, the three fact cards, the menu button. D only: nav links, Masuk, customers, floor, plant.
+- M only: the note, the menu button. D only: nav links, Masuk, customers, floor, plant.
 
 ---
 
@@ -742,7 +745,7 @@ In A1, the M text says email is enough. How it works, step 1, asks for "nama usa
 | D3 | Problem text is `title-l` on D and `title-m` on M. Receipt numbers in Offline do the same |
 | D4 | Solution cards have a border on D (over `bg/app`) and none on M (over `bg/inverse`) |
 | D5 | Icon to text gap in the screen captions: 16 on D, 12 on M |
-| D6 | Text on `orange/500`, `orange/200` and the fact cards is `text/primary`. On `bg/surface`, `bg/app` and `bg/subtle` it is `text/secondary`, except the ledger's lead text, which is `text/primary` |
+| D6 | Text on `orange/500` and `orange/200` is `text/primary`. On `bg/surface`, `bg/app` and `bg/subtle` it is `text/secondary`, except the ledger's lead text, which is `text/primary` |
 
 ### E. Small things
 

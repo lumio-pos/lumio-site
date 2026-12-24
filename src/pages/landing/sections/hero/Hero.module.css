@@ -1,9 +1,9 @@
 /*
- * Two compositions. Below 54rem, where the header is also compact: text, artwork, facts, from top to bottom.
+ * Two compositions. Below 54rem, where the header is also compact: text, then artwork, from top to bottom.
  * From 54rem: the text stands in the shop, and the artwork is the background of the whole section.
  * Below 480px of height, a phone on its side, the first one is used at every width: it starts with the text,
- * so the first button is on screen. In px, or a large font size would count as a low screen. HeroScene and
- * HeroFacts have the same condition.
+ * so the first button is on screen. In px, or a large font size would count as a low screen. HeroScene has
+ * the same condition.
  */
 .hero {
   position: relative;
@@ -11,6 +11,12 @@
   margin-top: calc(-1 * var(--site-header-height));
   overflow: clip;
   background: var(--orange-50);
+}
+
+/* The button stops all of it, also what CSS moves. */
+.hero[data-paused] *,
+.hero[data-paused] *::before {
+  animation-play-state: paused !important;
 }
 
 .content {
