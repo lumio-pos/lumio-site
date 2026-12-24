@@ -1,21 +1,13 @@
 .button {
+  --button-height: var(--control-48);
+
   position: fixed;
   z-index: 5;
   /* In line with the content, and as high as the padding of the footer. */
   right: max(var(--gutter), (100% - var(--content-width)) / 2);
   bottom: max(var(--footer-padding), env(safe-area-inset-bottom));
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  min-height: var(--control-48);
-  padding: 0 calc(var(--space-20) - 1px) 0 calc(var(--space-16) - 1px);
-  /* Only high contrast mode shows it, because that drops the background. */
-  border: 1px solid transparent;
+  padding-inline: calc(var(--space-16) - var(--border-width)) calc(var(--space-20) - var(--border-width));
   border-radius: var(--radius-full);
-  font: var(--text-label);
-  color: var(--color-text-on-inverse);
-  background: var(--color-bg-inverse);
-  cursor: pointer;
   /* `visibility` also takes the button out of the tab order. It changes after the button has faded out. */
   visibility: hidden;
   opacity: 0;
@@ -33,14 +25,9 @@
   transform: none;
 }
 
-@media (hover: hover) {
-  .button:hover {
-    background: var(--neutral-800);
-  }
-}
-
-.button:active {
-  background: var(--neutral-700);
+/* The usual ring. The dark one of the variant is for a button on the orange surface. */
+.button:focus-visible {
+  outline-color: var(--color-border-focus);
 }
 
 /* A fixed box is printed on every page. */

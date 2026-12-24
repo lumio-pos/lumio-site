@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { backToTop } from '@/content/navigation'
 import { observe } from '@/lib/observe'
@@ -25,9 +26,10 @@ export function BackToTop() {
   }, [])
 
   return (
-    <button
+    <Button
       ref={ref}
-      type="button"
+      variant="on-brand"
+      size="small"
       aria-label={backToTop.accessibleName}
       data-visible={isVisible}
       className={styles.button}
@@ -35,6 +37,6 @@ export function BackToTop() {
     >
       <Icon name="ArrowUp" />
       {backToTop.label}
-    </button>
+    </Button>
   )
 }
