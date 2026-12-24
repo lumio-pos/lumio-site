@@ -539,7 +539,7 @@ Check box: "Cara ceknya" `label` `text/brand`, then text `body-l` `text/primary`
 |---|---|---|
 | 30 hari | Semua fitur terbuka sejak hari pertama, tanpa kartu kredit. | Daftar, lalu lihat tanggal akhir masa coba di menu Langganan. |
 | 7 hari | Kasir tetap bisa menjual tanpa internet sama sekali. | Matikan Wi-Fi tablet, lalu buat satu transaksi. |
-| Rp 199.000 | Per outlet per bulan. Hanya ada satu paket, semua fitur termasuk. | Buka menu Langganan. Harganya sama dengan di halaman ini. |
+| Rp 50.000 | Per outlet per bulan. Hanya ada satu paket, semua fitur termasuk. | Buka menu Langganan. Harganya sama dengan di halaman ini. |
 | Datamu | Laporan bisa kamu unduh kapan saja, dan tetap bisa dibuka kalau langganan berhenti. | Buka Laporan, lalu tekan Unduh CSV. |
 
 ---
@@ -603,8 +603,8 @@ D: section 796,102, 308x448. M: frame 44,68, 302x448. Gap 20 between blocks. Sam
 | | Stok, shift, dan laporan | termasuk |
 | Dashed line | | |
 | Lines, gap 12 | Setelah 30 hari, per outlet | (empty) |
-| | Bulanan | Rp 199.000 |
-| | Tahunan, hemat 2 bulan | Rp 1.990.000 |
+| | Bulanan | Rp 50.000 |
+| | Tahunan, hemat 2 bulan | Rp 500.000 |
 | Dashed line | | |
 | Total, centered vertically | Total hari ini, `title-l` | Rp 0, **28/36 on D and M** |
 

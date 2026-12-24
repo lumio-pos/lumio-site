@@ -4,13 +4,7 @@ Points that are not decided yet. How an open question is handled is set in [CONT
 
 ## The owner decides
 
-Release 0.1.0 waits for all three.
-
-### O1. What does Lumio cost?
-
-- **Options:** The amounts on the page now, Rp 199.000 a month and Rp 1.990.000 a year for each outlet (`src/content/offer.ts`), or other amounts.
-- **Recommendation:** None. The owner has not confirmed the amounts on the page (24 December 2026).
-- **Waits on it:** The price on the page, in its description and in the structured data for search engines.
+Release 0.1.0 waits for both.
 
 ### O2. What do the terms of service and the privacy policy say?
 
