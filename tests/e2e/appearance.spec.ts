@@ -5,7 +5,11 @@ const widths = [320, 390, 768, 820, 1024, 1200, 1440, 1920]
 for (const width of widths) {
   test(`${width}px: every page is complete and fits`, async ({ page }) => {
     const failed: string[] = []
-    page.on('requestfailed', (request) => failed.push(`${request.url()} ${request.failure()?.errorText}`))
+    page.on('requestfailed', (request) => {
+      const error = request.failure()?.errorText
+      // Chromium cancels what is still loading when the test opens the next page.
+      if (error !== 'net::ERR_ABORTED') failed.push(`${request.url()} ${error}`)
+    })
     page.on('response', (response) => {
       // The not-found page may come with the status 404.
       if (response.status() >= 400 && !response.request().isNavigationRequest()) failed.push(`${response.url()} ${response.status()}`)
